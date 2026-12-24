@@ -1,0 +1,10 @@
+{
+  "comment": "Every sound in the garden is synthesised by src/audio.js. To replace one, put a file in game/audio/ and give its name here. A slot left null uses the synthesised sound. See docs/AUDIO_SLOTS.md.",
+  "slots": {
+    "music.garden": null, "amb.garden": null,
+    "knock.wood": null, "knock.stone": null, "knock.metal": null, "knock.clay": null, "knock.hedge": null, "knock.cloth": null, "knock.lawn": null, "knock.water": null,
+    "reply.tap": null, "reply.scrape": null, "reply.far": null, "rim.appear": null, "route.join": null,
+    "tray.rattle": null, "tray.lift": null, "door.stone": null, "door.wood": null, "shutter": null,
+    "step.paving": null, "step.lawn": null, "step.wood": null, "crawl": null, "climb": null, "leaf": null, "pot.move": null, "paper": null, "eye": null, "vane": null, "peep": null, "giggle": null, "flap": null
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "who": {
+    "nell": ["Nell", "#a9c1ff"], "door": ["Behind the door", "#ffd9a0"], "gate": ["The gate", "#d9b48c"], "nobody": ["Nobody in particular", "#e9dcc6"],
+    "plumb": ["Plumb", "#ffb27a"], "haw": ["Haw", "#ff9fae"], "tansy": ["Tansy", "#ffe08a"],
+    "dibber": ["Dibber", "#c9b2ff"], "osk": ["Osk", "#ff9a80"], "nim": ["Nim", "#f3e6cf"], "fennel": ["Mrs. Fennel", "#a8dcb8"],
+    "res": ["Somebody indoors", "#cbb8f0"]
+  },
+  "objective": "the garden, then whatever's on the far side of that gate",
+  "intro": [
+    ["door", "Out through the garden, if you would. Mind the crew. They're putting the shadows away."],
+    ["door", "And take the knocker. If you don't know what a thing is, knock on it. That's only manners."],
+    ["nell", "What if somebody answers?"],
+    ["door", "Then you'll know what it is."]
+  ],
+  "shopdoor": [
+    [["door", "Still five minutes."]],
+    [["door", "You're very welcome, but we're closed. Try something that isn't us."]],
+    [["door", "Is that you being thorough? I do like that."]]
+  ],
+  "gate": [
+    [["gate", "We're closed on that side."], ["nell", "Which side is open?"], ["gate", "This one."]],
+    [["gate", "I could be opened. From in here. By somebody who was already in here."]],
+    [["gate", "I don't know who shut me. They did it beautifully."]]
+  ],
+  "gateInside": [
+    [["gate", "Oh, you're in. Would you like to be let out?"], ["nell", "Could you?"], ["gate", "No. I've only ever been asked to shut."]],
+    [["gate", "It's just the same from this side, isn't it. I've often thought so."]]
+  ],
+  "nobody": [
+    [["nobody", "Not today, thank you."]],
+    [["nobody", "I'm between plinths."], ["nell", "You're on one."], ["nobody", "It's temporary."]],
+    [["nobody", "They wanted somebody important. There was a budget."]],
+    [["nobody", "Mm? No. Wrong head."]]
+  ],
+  "windows": {
+    "0": [["We're having soup."], ["It's still soup."], ["If you're the soup, we've got some."]],
+    "1": [["He's moved."], ["He's moved back, but he's lying down."], ["He says who is it. I said it's nobody. He says ask them in."]],
+    "2": [["Is it about the noise?"], ["The noise is next door's tray. We just live with it."], ["You could knock less. Or more. It's the in-between we don't care for."]],
+    "2_heard": [["That's not our crockery. That's round by the pond, on the other side of all this."], ["There it goes again. Every time anybody touches that shed."]],
+    "3": [["Did you want something, or were you only being friendly?"], ["Friendly. Good. We had one of those in the spring."]],
+    "3_heard": [["You can't come through. Everybody thinks they can. Go round the water, like the ducks."]],
+    "4": [["Wrong floor."], ["It's the right floor for some people."], ["Still the ground floor, I'm afraid. We've asked."]],
+    "5": [["That tray's been there since the last people. They said they'd be back for it."], ["Nobody's drunk any. It didn't seem right."]],
+    "5_lifted": [["Oh, is that what was under it. We thought it was a stain."], ["We never liked to look. In case it was private."]],
+    "5_joined": [["So that's where the draught comes from."], ["You'll be wanting a doormat."]],
+    "6": [["You're on the inside now. It's much the same."], ["We watched you come out of the shed. Do you do children's parties?"], ["If you're going up to the terrace, tell the town we said hello. It never says it first."]]
+  },
+  "plumb": {
+    "knock": [["plumb", "Shh. I've knocked."]],
+    "leaf": [["plumb", "There. Thank you."]],
+    "talk": [
+      [["plumb", "You can't just take one. It was using it."]],
+      [["plumb", "You knock, and then you wait. If it's convenient, it lets one go."], ["nell", "And if it isn't?"], ["plumb", "Then it wasn't convenient. You come back."]],
+      [["plumb", "Four hundred and six so far. We don't hurry them. They've been up there since April."]],
+      [["plumb", "Oh, the gate's shut. It's very good at it."]],
+      [["plumb", "I don't knock on the shed. It isn't that I'm frightened of it."], ["plumb", "It's that it knocks back."]]
+    ],
+    "after": [
+      [["plumb", "You went in the bench and you came out of the shed? With your shoes on?"]],
+      [["plumb", "Well, I shall have to tell the trees. They'll want to know there's a way round."]]
+    ],
+    "rushed": [["plumb", "Let it get its coat on."]],
+    "polite": [["plumb", "There. You've got the hang of it."]],
+    "knocked": [["plumb", "Come in."]]
+  },
+  "shadow": {
+    "talk": [
+      [["haw", "Mind the edge. It creases."]],
+      [["tansy", "You can't leave them out. The frost gets in and they go brittle."], ["haw", "We had a man leave his out till March. Came up all speckled."]],
+      [["haw", "That's a nice long one you've got."], ["tansy", "Are you using it this winter?"], ["nell", "I think so. Probably."], ["tansy", "Only asking."]],
+      [["tansy", "That's the hare's. He sits very still for us. He's a hedge."]],
+      [["haw", "Ears are the worst. You think you're done, and there's ears."]]
+    ],
+    "after": [
+      [["haw", "Is it dark, in the bench?"], ["nell", "A bit."], ["tansy", "Whose is it, do you think? It'll want folding."]]
+    ],
+    "knocked": [["tansy", "We're not in. We're out here."]]
+  },
+  "row": {
+    "arrive1": [["osk", "There's somebody in the shed."], ["fennel", "There's nobody in the shed."]],
+    "pot": [["dibber", "I'll just—"]],
+    "arrive2": [["fennel", "You've come out of the shed."], ["nell", "Sorry. I went in the bench."], ["osk", "We thought it was mice."], ["fennel", "Mice with a service for six."]],
+    "again": [
+      [["osk", "Shed."], ["fennel", "Yes, I saw."]],
+      [["nim", "She did it again!"]],
+      [["fennel", "We'd have put a cloth down, if you'd said."]],
+      [["osk", "I keep my good trowel in there. That's all I'll say."]]
+    ],
+    "dibber": [
+      [["dibber", "I only moved it the once. I can move it again, if you like."]],
+      [["dibber", "It's a very good pot. It doesn't mind where it is, as long as it's told."]],
+      [["dibber", "It used to be over there. We don't talk about it."]]
+    ],
+    "osk": [
+      [["osk", "Thirty years I've kept tools in that shed. Nobody said."], ["osk", "The shed might have said."]],
+      [["osk", "I went to school with a lad who came out of a wardrobe. Did very well for himself."]]
+    ],
+    "fennel": [
+      [["fennel", "We've had soil come out of it, and spiders, and once a letter. You're the first with a coat."]],
+      [["fennel", "There's a good view off the terrace, if you like looking at places you're not."]]
+    ],
+    "nim": [
+      [["nim", "Do it again."]],
+      [["nim", "I knocked on a wall once and it said later."]],
+      [["nim", "Is there one of those on me?"], ["nell", "One of what?"], ["nim", "A knocking place. I've looked."]]
+    ],
+    "knocked": [["osk", "Occupied."]]
+  },
+  "tray": {
+    "lift": [["nell", "All right. All right. You're all coming with me."]],
+    "down": [["nell", "There. Nobody spilled."]],
+    "look": [["nell", "Six cups' worth of tea and it's still warm. Whoever they are, they're not far."]]
+  },
+  "label": [["nell", "“Do not fold along the ears.”"]],
+  "clue": [["nell", "However large. That's a funny thing to promise."]],
+  "terrace": [["nell", "There's a whole town at the end of all that."]],
+  "bell": [["nell", "…That was miles away."]],
+  "materials": {
+    "wood": ["A dry, friendly knock.", "Toc. Toc. It has been a tree and it remembers.", "Good solid nobody.", "Something small on the other side moves over."],
+    "stone": ["A short, cool sort of knock.", "The stone considers it.", "Click. Click. It has heard that one before.", "Solid all the way through, and rather proud of it."],
+    "metal": ["A long thin note.", "It rings, and goes on ringing slightly after it has stopped.", "Ting. Somewhere a moth looks up."],
+    "clay": ["A hollow clop.", "The pot says pot.", "Somebody's roots stop what they were doing."],
+    "hedge": ["Leaves. Then more leaves, further in.", "A rustle, and a small door closing.", "Something in there puts a finger to its lips.", "Soft all the way in, and slightly carpeted."],
+    "cloth": ["Fwump.", "It gives, and slowly comes back.", "The dark in it is very soft."],
+    "lawn": ["A small damp thud.", "The lawn is asleep.", "Two floors down, somebody looks at the ceiling."],
+    "paving": ["Tock. Tock. The next stone along answers too, out of politeness.", "A flat, sunny sort of knock.", "It was warm all day and it still is."],
+    "water": ["Every ring goes out to look, and every ring comes back.", "The lilies shut up at once."],
+    "tree": ["A round knock. High up, something thinks about it.", "It heard. Give it a moment."],
+    "treequiet": ["It isn't convenient just now."],
+    "bench": ["Stone, but not all the way down. The cups don't like it.", "Under the tray, something hollow."],
+    "benchbare": ["Hollow, on this side of the mark."],
+    "lamp": ["Ting. The light holds its breath."],
+    "press": ["Several folded evenings shift in their sleep."],
+    "shedside": ["Tools, talking among themselves."]
+  },
+  "sounds": {
+    "crockery": "Past the wall, crockery.",
+    "vane": "Over the wall, the shed's weathervane goes round and round.",
+    "benchopens": "Over the wall, stone doors swing open.",
+    "shedopens": "Somewhere behind the gate, a door gives up.",
+    "farlight": "Down in the town, one window lights."
+  },
+  "places": { "lane": "back of the shop", "pond": "lilies (shy)", "shed": "BACK of a shed", "bench": "tray!", "gate": "shut. very.", "tree": "knock & wait", "nobody": "nobody", "roll": "hare's shadow", "row": "the other side!", "terrace": "whole town", "label": "a promise" }
+}

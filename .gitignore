@@ -1,0 +1,16 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+art/preview/
+out/
+*.log
+.DS_Store
+
+# never save keys or passwords
+.env
+.env.*
+*.pem
+*.key

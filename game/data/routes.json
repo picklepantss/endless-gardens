@@ -1,0 +1,37 @@
+{
+  "comment": "Every place where the world used to join up. IDs are permanent: saves refer to them. First contact at either end wakes the mate, second contact at the opposite end joins them. A route whose far end is not in this build lists only the ends that exist and is marked unfinished: it answers, and stays heard.",
+  "routes": [
+    {
+      "id": "teaspoon",
+      "ends": ["m_shed", "m_bench"],
+      "stamp": "a crooked teaspoon",
+      "reply": {
+        "caption": "Two quick taps, then a scrape.",
+        "rhythm": [ { "t": 0.0, "k": "tap" }, { "t": 0.19, "k": "tap" }, { "t": 0.58, "k": "scrape", "d": 0.62 } ],
+        "voice": "crockery"
+      },
+      "passage": {
+        "m_bench": { "from": [[11.2, 0, -4.05], [11.2, 0, -5.9]], "face": 3.14159, "out": [[11.2, 0, -5.9], [11.2, 0, -3.95]], "outFace": 0, "doors": ["bdoor_L", "bdoor_R"] },
+        "m_shed": { "from": [[5.08, 0, -4.75], [5.08, 0, -2.75]], "face": 0, "out": [[5.08, 0, -2.75], [5.08, 0, -4.95]], "outFace": 3.14159, "doors": ["door_low"] }
+      },
+      "map": { "m_bench": "the bench", "m_shed": "the shed" }
+    },
+    {
+      "id": "bell",
+      "unfinished": true,
+      "ends": ["m_terrace"],
+      "stamp": "a small cracked bell",
+      "reply": {
+        "caption": "Three slow knocks, from a long way down the hill.",
+        "rhythm": [ { "t": 0.0, "k": "far" }, { "t": 0.85, "k": "far" }, { "t": 1.7, "k": "far" } ],
+        "voice": "far"
+      },
+      "map": { "m_terrace": "?" }
+    }
+  ],
+  "marks": {
+    "m_shed": { "side": "public", "material": "wood", "reach": 1.55 },
+    "m_bench": { "side": "public", "material": "stone", "reach": 1.5, "under": "tray" },
+    "m_terrace": { "side": "private", "material": "stone", "reach": 1.5 }
+  }
+}

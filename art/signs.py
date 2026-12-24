@@ -1,0 +1,33 @@
+"""Hand-lettered signs and tags, drawn with fonts and then roughed up."""
+from lib import *
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+F = lambda n, s: ImageFont.truetype(os.path.join(ROOT, 'art', 'fonts', n + '.ttf'), s)
+def text(d, box, s, font, size, fill, gap=1.12, seed=0):
+    r = random.Random(seed); lines = s.split('\n'); f = F(font, size); H = size * gap * len(lines); y = (box[1] + box[3]) / 2 - H / 2
+    for ln in lines:
+        w = d.textlength(ln, font=f); d.text(((box[0] + box[2]) / 2 - w / 2 + r.uniform(-2, 2), y + r.uniform(-1.5, 1.5)), ln, font=f, fill=fill); y += size * gap
+def panel(w, h, bg, ink, items, seed=0, border=True, wear=.5):
+    k = 2; im = Image.new('RGB', (w * k, h * k), bg); d = ImageDraw.Draw(im)
+    if border: d.rounded_rectangle((9 * k, 9 * k, (w - 9) * k, (h - 9) * k), 9 * k, outline=ink, width=2 * k)
+    for (x0, y0, x1, y1), s, font, size in items: text(d, (x0 * k, y0 * k, x1 * k, y1 * k), s, font, size * k, ink, seed=seed)
+    a = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float) / 255; n = 512
+    z = spectral(n, 2.0, 2, 200, seed + 60)[:h, :w] if max(w, h) <= n else np.kron(spectral(n, 2.0, 2, 200, seed + 60), np.ones((2, 2)))[:h, :w]
+    a = a * (.86 + .28 * z[..., None]); m = np.clip((z - .66) * 12, 0, 1)[..., None] * wear; a = mix(a, a * .55 + np.array([.55, .42, .36]) * .45, m); return np.clip(a, 0, 1)
+CR, TE, RO, IN, PA = '#f0dfb8', '#2f5f5c', '#a8516c', '#3a2a38', '#ecd9b0'
+A = np.ones((1024, 1024, 3)) * .5; UV = {}
+def put(n, x, y, p): h, w = p.shape[:2]; A[y:y + h, x:x + w] = p; UV[n] = (x / 1024, 1 - (y + h) / 1024, (x + w) / 1024, 1 - y / 1024)
+def build():
+    put('gate', 0, 0, panel(512, 200, CR, TE, [((0, 0, 512, 200), 'PLEASE SHUT\nTHE GATE', 'goudy-bookletter-1911', 68)], 1))
+    put('gate2', 512, 0, panel(400, 110, CR, RO, [((0, 0, 400, 110), 'it has been shut', 'milonga', 46)], 2))
+    put('back', 0, 200, panel(400, 130, TE, CR, [((0, 0, 400, 130), 'BACK OF SHED', 'goudy-bookletter-1911', 48)], 3))
+    put('five', 400, 200, panel(340, 210, PA, IN, [((0, 0, 340, 210), 'back in\nfive minutes', 'reenie-beanie', 78)], 4, False))
+    put('nobody', 0, 330, panel(400, 120, '#c9a45c', '#4a3420', [((0, 0, 400, 120), 'NOBODY\nIN PARTICULAR', 'goudy-bookletter-1911', 38)], 5))
+    put('shadows', 0, 450, panel(400, 110, CR, IN, [((0, 0, 400, 110), 'SHADOWS (SUMMER)', 'goudy-bookletter-1911', 32)], 6))
+    put('num1', 740, 200, panel(130, 130, TE, CR, [((0, 0, 130, 130), '12½', 'milonga', 46)], 7)); put('num2', 870, 200, panel(130, 130, RO, CR, [((0, 0, 130, 130), '9', 'milonga', 78)], 8))
+    put('num3', 740, 330, panel(130, 130, CR, TE, [((0, 0, 130, 130), '31', 'milonga', 72)], 9)); put('keep', 400, 410, panel(330, 150, CR, TE, [((0, 0, 330, 150), 'KEEP OFF\nTHE EVENING', 'goudy-bookletter-1911', 42)], 10))
+    put('tag', 740, 460, panel(260, 150, PA, IN, [((0, 0, 260, 150), 'HARE\n(sitting)', 'reenie-beanie', 62)], 11, False))
+    # the plant label, big enough to read in the hand
+    f = panel(512, 330, '#efe2bf', IN, [((0, 14, 512, 100), 'SHADOW, COMMON', 'goudy-bookletter-1911', 42), ((0, 90, 512, 140), 'umbra vulgaris', 'kotta-one', 28), ((0, 160, 512, 300), 'Lift before first frost.\nStore flat. Do not fold\nalong the ears.', 'kotta-one', 30)], 12); put('label_a', 0, 620, f)
+    b = panel(512, 330, '#efe2bf', RO, [((0, 12, 512, 62), 'LOST PROPERTY OFFICE', 'goudy-bookletter-1911', 34), ((0, 56, 512, 104), 'our guarantee', 'milonga', 34), ((0, 110, 512, 310), 'Anything left in our care\nwill be kept quite safe until\nits owner comes back for it.\nHowever long. However large.', 'kotta-one', 30)], 13); put('label_b', 512, 620, b)
+    save_img(os.path.join(TEX, 'signs.png'), A); return UV
+if __name__ == '__main__': build(); print('SIGNS')

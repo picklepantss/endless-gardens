@@ -1,0 +1,12 @@
+{
+  "name": "kingdom-of-lost-things",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Kingdom of Lost Things. Part one: the tea tray.",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "node tests/all.mjs",
+    "test:rules": "node --test tests/routes.test.mjs tests/set.test.mjs"
+  }
+}
