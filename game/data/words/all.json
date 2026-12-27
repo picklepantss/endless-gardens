@@ -1,0 +1,132 @@
+{
+ "who": {
+  "nell": [
+   "Nell",
+   "#a9c1ff"
+  ],
+  "door": [
+   "Behind the door",
+   "#ffd9a0"
+  ],
+  "gate": [
+   "The gate",
+   "#d9b48c"
+  ],
+  "nobody": [
+   "Nobody in particular",
+   "#e9dcc6"
+  ],
+  "plumb": [
+   "Plumb",
+   "#ffb27a"
+  ],
+  "haw": [
+   "Haw",
+   "#ff9fae"
+  ],
+  "tansy": [
+   "Tansy",
+   "#ffe08a"
+  ],
+  "dibber": [
+   "Dibber",
+   "#c9b2ff"
+  ],
+  "osk": [
+   "Osk",
+   "#ff9a80"
+  ],
+  "nim": [
+   "Nim",
+   "#f3e6cf"
+  ],
+  "fennel": [
+   "Mrs. Fennel",
+   "#a8dcb8"
+  ],
+  "res": [
+   "Somebody indoors",
+   "#cbb8f0"
+  ]
+ },
+ "materials": {
+  "wood": [
+   "A dry, friendly knock.",
+   "Toc. Toc. It has been a tree and it remembers.",
+   "Good solid nobody.",
+   "Something small on the other side moves over."
+  ],
+  "stone": [
+   "A short, cool sort of knock.",
+   "The stone considers it.",
+   "Click. Click. It has heard that one before.",
+   "Solid all the way through, and rather proud of it."
+  ],
+  "metal": [
+   "A long thin note.",
+   "It rings, and goes on ringing slightly after it has stopped.",
+   "Ting. Somewhere a moth looks up."
+  ],
+  "clay": [
+   "A hollow clop.",
+   "The pot says pot.",
+   "Somebody's roots stop what they were doing."
+  ],
+  "hedge": [
+   "Leaves. Then more leaves, further in.",
+   "A rustle, and a small door closing.",
+   "Something in there puts a finger to its lips.",
+   "Soft all the way in, and slightly carpeted."
+  ],
+  "cloth": [
+   "Fwump.",
+   "It gives, and slowly comes back.",
+   "The dark in it is very soft."
+  ],
+  "lawn": [
+   "A small damp thud.",
+   "The lawn is asleep.",
+   "Two floors down, somebody looks at the ceiling."
+  ],
+  "paving": [
+   "Tock. Tock. The next stone along answers too, out of politeness.",
+   "A flat, sunny sort of knock.",
+   "It was warm all day and it still is."
+  ],
+  "water": [
+   "Every ring goes out to look, and every ring comes back.",
+   "The lilies shut up at once."
+  ],
+  "tree": [
+   "A round knock. High up, something thinks about it.",
+   "It heard. Give it a moment."
+  ],
+  "treequiet": [
+   "It isn't convenient just now."
+  ],
+  "bench": [
+   "Stone, but not all the way down. The cups don't like it.",
+   "Under the tray, something hollow."
+  ],
+  "benchbare": [
+   "Hollow, on this side of the mark."
+  ],
+  "lamp": [
+   "Ting. The light holds its breath."
+  ],
+  "press": [
+   "Several folded evenings shift in their sleep."
+  ],
+  "shedside": [
+   "Tools, talking among themselves."
+  ]
+ },
+ "ways": {
+  "garden": [
+   "Somebody is unlocking the garden."
+  ]
+ },
+ "still": {
+  "garden": "Nell is still in the garden"
+ }
+}

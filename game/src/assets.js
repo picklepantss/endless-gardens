@@ -1,20 +1,34 @@
+// Fetching and dressing. The shelf (textures, people) is shared by every place; a set is fetched when somebody is on the way to it.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
-import { loadTextures, textures, setMaterial, groundMaterial, shadeMaterial, waterMaterial, puppetMaterial } from './look.js';
-const PUPPETS = ['nell', 'plumb', 'haw', 'tansy', 'dibber', 'osk', 'nim', 'res_a', 'res_b', 'knocker'];
-export async function load(renderer, onProgress) {
-  const man = new THREE.LoadingManager(); man.onProgress = (u, a, b) => onProgress(a / b); const base = new URL('../assets/', import.meta.url).href; loadTextures(man, base, renderer); const gl = new GLTFLoader(man); const ready = new Promise(r => { man.onLoad = r; });
+import { MeshoptDecoder } from '../vendor/meshopt_decoder.js';
+import * as SK from '../vendor/utils/SkeletonUtils.js';
+import { openTextures, fetchTexture, texturesReady, textures, setMaterial, groundMaterial, shadeMaterial, waterMaterial, puppetMaterial } from './look.js';
+const BASE = new URL('../assets/', import.meta.url).href, WORDS = new URL('../data/words/', import.meta.url).href, bare = n => n.replace(/\.\d+$/, '');
+export class Assets {
+  constructor(renderer) { openTextures(renderer, BASE); this.gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.people = {}; this.todo = 0; this.done = 0; this.onProgress = null; }
+  async track(p) { this.todo++; try { return await p; } finally { this.done++; this.onProgress?.(this.done / this.todo); } }
+  async get(u) { const q = await fetch(u); if (!q.ok) throw new Error(u); return q; }
+  json(u) { return this.track(this.get(u).then(q => q.json())); }
   // tools/pack.mjs can turn the models into text, for hosts that won't hand out .glb files
-  const glb = !document.documentElement.dataset.pack ? n => gl.loadAsync(base + n + '.glb') : async n => { const u = base + n + '.glb.txt'; man.itemStart(u); const q = await fetch(u); if (!q.ok) throw new Error(n); const t = atob(await q.text()), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); const g = await gl.parseAsync(a.buffer, base); man.itemEnd(u); return g; };
-  const fl = new THREE.FileLoader(man).setResponseType('json'); const [L, garden, ...pup] = await Promise.all([fl.loadAsync(base + 'layout.json'), glb('garden'), ...PUPPETS.map(glb)]); await ready;
-  const mats = {}, get = n => mats[n] ||= setMaterial(n, L.gain[n] || 1, L.scale); const nodes = {};
-  garden.scene.traverse(o => { if (o.name && !nodes[o.name]) nodes[o.name] = o; if (!o.isMesh) return; const n = o.material.name.replace(/\.\d+$/, ''), nm = o.name; o.matrixAutoUpdate = true;
-    if (nm.startsWith('ground')) o.material = groundMaterial(L); else if (n === 'water') { o.material = waterMaterial(); } else if (n === 'shade') { o.material = shadeMaterial(textures.shade_lawn, .74, false); o.renderOrder = 2; } else if (n === 'shade_cloth') { o.material = shadeMaterial(textures.shades, .90, true); o.material.uniforms.uPh.value = Math.random() * 6; o.renderOrder = 3; } else o.material = get(n); });
-  const P = {}; pup.forEach((g, i) => { P[PUPPETS[i]] = g.scene; }); return { L, garden: garden.scene, nodes, puppets: P, mats: get, fresh: n => setMaterial(n, L.gain[n] || 1, L.scale) };
+  glb(n) { const pack = !!document.documentElement.dataset.pack; return this.track(this.get(BASE + n + (pack ? '.glb.txt' : '.glb')).then(async q => { let b; if (pack) { const t = atob(await q.text()), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); b = a.buffer; } else b = await q.arrayBuffer(); return this.gl.parseAsync(b, BASE); })); }
+  person(n) { return this.people[n] ||= this.glb('people/' + n).then(g => g.scene); }
+  async core() { this.gain = await this.json(BASE + 'people/gain.json'); const [nell, knocker] = await Promise.all([this.person('nell'), this.person('knocker')]); return { nell, knocker }; }
+  // one place: its set, its plan, its words, and everybody who lives there
+  async place(def) {
+    const dir = def.id + '/', cast = {}, own = {}, bits = [this.json(BASE + dir + 'layout.json'), this.glb(dir + def.id), this.json(WORDS + def.id + '.json').catch(() => ({})), ...(def.people || []).map(n => this.person(n).then(s => { cast[n] = s; }))];
+    const [L, set, words] = await Promise.all(bits); for (const n of L.own || def.own || []) own[n] = fetchTexture(n, dir); await texturesReady(); Object.assign(textures, own);
+    const nodes = {}, mats = {}, lk = def.look || {}, make = n => setMaterial(n, L.gain[n] || 1, L.scale, lk.coat), get = n => mats[n] ||= make(n);
+    set.scene.traverse(o => { if (o.name && !nodes[o.name]) nodes[o.name] = o; if (!o.isMesh) return; const n = bare(o.material.name);
+      if (o.name.startsWith('ground')) o.material = groundMaterial(L, lk.ground); else if (n === 'water') o.material = waterMaterial(lk.sky?.map); else if (n === 'shade') { o.material = shadeMaterial(textures.shade_lawn, .74, false); o.renderOrder = 2; } else if (n === 'shade_cloth') { o.material = shadeMaterial(textures.shades, .90, true); o.material.uniforms.uPh.value = Math.random() * 6; o.renderOrder = 3; } else o.material = get(n); });
+    await texturesReady(); return { L, words, root: set.scene, nodes, own, cast, fresh: make, clone: n => SK.clone(cast[n]) };
+  }
+  // let go of a set nobody is in
+  free(A) { A.root.traverse(o => { o.geometry?.dispose(); if (o.material && !Array.isArray(o.material)) o.material.dispose(); }); for (const n in A.own) A.own[n].dispose(); }
 }
-export function dressPuppet(root, L, tint) { const probe = { amb: { value: new THREE.Color(.4, .35, .4) }, sun: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) } }; if (tint) probe.tint.value.set(tint); root.traverse(o => { if (!o.isMesh) return; const n = o.material.name.replace(/\.\d+$/, ''); o.material = puppetMaterial(n, L.gain[n] || 1, probe); o.frustumCulled = false; o.layers.enable(1); }); root.userData.probe = probe; return probe; }
+export function dressPuppet(root, gain, tint) { const probe = { amb: { value: new THREE.Color(.4, .35, .4) }, sun: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) } }; if (tint) probe.tint.value.set(tint); root.traverse(o => { if (!o.isMesh) return; const n = bare(o.material.name); o.material = puppetMaterial(n, gain[n] || 1, probe); o.frustumCulled = false; o.layers.enable(1); }); root.userData.probe = probe; return probe; }
 // read the baked ground light under somebody's feet, so they belong to the place they stand in
-export class Probe { constructor(L) { this.L = L; const im = textures.ground_light.image, c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 256, 256); this.d = x.getImageData(0, 0, 256, 256).data; }
+export class Probe { constructor(L, im) { this.L = L; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 256, 256); this.d = x.getImageData(0, 0, 256, 256).data; }
   at(x, z) { const B = this.L.bounds, u = Math.min(255, Math.max(0, (x - B[0]) / (B[1] - B[0]) * 255)) | 0, v = Math.min(255, Math.max(0, (B[3] + z) / (B[3] - B[2]) * 255)) | 0, i = (v * 256 + u) * 4, f = c => { c /= 255; return (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4) * this.L.scale; }; return [f(this.d[i]), f(this.d[i + 1]), f(this.d[i + 2])]; }
-  sample(x, z) { let r = 0, g = 0, b = 0; for (const [a, c] of [[0, 0], [.3, 0], [-.3, 0], [0, .3], [0, -.3]]) { const q = this.at(x + a, z + c); r += q[0]; g += q[1]; b += q[2]; } r /= 5; g /= 5; b /= 5; const s = Math.min(1, Math.max(0, (r - b * .95) / .46)); return { s, r: Math.max(.17, r - .70 * s), g: Math.max(.17, g - .48 * s), b: Math.max(.21, b - .27 * s) }; }
-  apply(probe, x, z, k = 1, dy = 0) { const q = dy > .5 ? { s: .85, r: .36, g: .29, b: .27 } : this.sample(x, z); probe.sun.value += (q.s - probe.sun.value) * k; const a = probe.amb.value; a.r += (Math.max(q.r, .30) - a.r) * k; a.g += (Math.max(q.g, .25) - a.g) * k; a.b += (Math.max(q.b, .25) - a.b) * k; } }
+  sample(x, z) { let r = 0, g = 0, b = 0; for (const [a, c] of [[0, 0], [.3, 0], [-.3, 0], [0, .3], [0, -.3]]) { const q = this.at(x + a, z + c); r += q[0]; g += q[1]; b += q[2]; } r /= 5; g /= 5; b /= 5; if (this.L.lit) { const k = this.L.lit; return { s: 0, r: Math.max(k[0], r), g: Math.max(k[1], g), b: Math.max(k[2], b) }; } const s = Math.min(1, Math.max(0, (r - b * .95) / .46)); return { s, r: Math.max(.17, r - .70 * s), g: Math.max(.17, g - .48 * s), b: Math.max(.21, b - .27 * s) }; }
+  apply(probe, x, z, k = 1, dy = 0) { const q = dy > .5 && !this.L.lit ? { s: .85, r: .36, g: .29, b: .27 } : this.sample(x, z), lo = this.L.lit || [.30, .25, .25]; probe.sun.value += (q.s - probe.sun.value) * k; const a = probe.amb.value; a.r += (Math.max(q.r, lo[0]) - a.r) * k; a.g += (Math.max(q.g, lo[1]) - a.g) * k; a.b += (Math.max(q.b, lo[2]) - a.b) * k; } }

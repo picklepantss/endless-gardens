@@ -1,6 +1,6 @@
 // The walls, checked by flood fill at Nell's own width.   node --test tests/set.test.mjs
-import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import { World } from '../game/src/collide.js'; import { isPrivate, SAFE } from '../game/src/save.js';
-const L = JSON.parse(fs.readFileSync(new URL('../game/assets/layout.json', import.meta.url))), w = new World(L), st = .1, R = .24, B = L.bounds;
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import { World } from '../game/src/collide.js'; import { isPrivate, SAFE } from '../game/src/areas/garden.plan.js';
+const L = JSON.parse(fs.readFileSync(new URL('../game/assets/garden/layout.json', import.meta.url))), w = new World(L), st = .1, R = .24, B = L.bounds;
 const free = (x, z) => { for (const c of w.list) { if (c.climb || c.z1 <= .4 || c.z0 > 1.3) continue; if (c.t === 'c') { if (Math.hypot(x - c.x, z - c.z) < c.r + R) return false; } else { const [u, v] = w.local(c, x, z); if (Math.hypot(Math.max(0, Math.abs(u) - c.hw), Math.max(0, Math.abs(v) - c.hd)) < R) return false; } } return x > B[0] + 1 && x < B[1] - 1 && z > -B[3] + 1 && z < -B[2] - 1; };
 const flood = (x, z) => { const S = new Map(), q = [[Math.round(x / st), Math.round(z / st)]]; S.set(q[0].join(), q[0]); while (q.length) { const [i, j] = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [i + a, j + b], k = n.join(); if (!S.has(k) && free(n[0] * st, n[1] * st)) { S.set(k, n); q.push(n); } } } return S; };
 const pub = flood(SAFE.public.x, SAFE.public.z), priv = flood(SAFE.private.x, SAFE.private.z), at = n => [n[0] * st, n[1] * st];

@@ -1,6 +1,6 @@
-// The garden as the game understands it: upright boxes and cylinders, a height field, one pond.
+// A place as the game understands it: upright boxes and cylinders, a height field, and any water.
 export class World {
-  constructor(L) { this.L = L; this.list = L.colliders.map((c, i) => ({ ...c, i, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), on: true })); this.H = L.height; this.pond = L.pond; }
+  constructor(L) { this.L = L; this.list = L.colliders.map((c, i) => ({ ...c, i, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), on: true })); this.H = L.height; this.ponds = L.ponds || (L.pond ? [L.pond] : []); }
   byId(id) { return this.list.find(c => c.id === id); }
   add(c) { const o = { on: true, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), ...c, i: this.list.length }; this.list.push(o); return o; }
   ground(x, z) { const H = this.H, fx = Math.min(Math.max((x - H.x0) / H.st, 0), H.nx - 1.001), fy = Math.min(Math.max((-z - H.y0) / H.st, 0), H.ny - 1.001), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = j * H.nx + i, h = H.h;
@@ -16,7 +16,7 @@ export class World {
       if (d >= r) continue; let nu, nv, push;
       if (d > 1e-5) { nu = du / d; nv = dv / d; push = r - d; } else { const ex = c.hw - Math.abs(u), ez = c.hd - Math.abs(v); if (ex < ez) { nu = Math.sign(u) || 1; nv = 0; push = ex + r; } else { nu = 0; nv = Math.sign(v) || 1; push = ez + r; } }
       const nx = nu * c.ca + nv * c.sa, nz = -nu * c.sa + nv * c.ca; p.x += nx * push; p.z += nz * push; hits.push({ c, nx, nz }); }
-    const [px, pz, a, b] = this.pond, ex = (p.x - px) / a, ez = (p.z - pz) / b, q = Math.hypot(ex, ez); if (q < 1.03) { const k = 1.03 / (q || 1e-3); p.x = px + ex * k * a; p.z = pz + ez * k * b; hits.push({ c: { m: 'water', id: 'pond' }, nx: ex, nz: ez }); }
+    for (const [px, pz, a, b] of this.ponds) { const ex = (p.x - px) / a, ez = (p.z - pz) / b, q = Math.hypot(ex, ez); if (q < 1.03) { const k = 1.03 / (q || 1e-3); p.x = px + ex * k * a; p.z = pz + ez * k * b; hits.push({ c: { m: 'water', id: 'pond' }, nx: ex, nz: ez }); } }
     const B = this.L.bounds; p.x = Math.min(Math.max(p.x, B[0] + 1), B[1] - 1); p.z = Math.min(Math.max(p.z, -B[3] + 1), -B[2] - 1); return hits; }
   // nearest solid thing along a ray. rad fattens everything, for cameras
   ray(o, d, max, rad = 0, skip = null) { let best = null, bt = max;
