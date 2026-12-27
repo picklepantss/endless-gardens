@@ -1,0 +1,246 @@
+{
+ "intro": [["nell", "How far does it go?"], ["pell", "Four inches."], ["nell", "It looks further."], ["pell", "I ran out of linen."]],
+ "aims": {
+  "walk": "there’s a way off this. I keep nearly seeing it",
+  "yard": "up there. if only somebody had some stairs",
+  "top": "along the walls, and down into the hedges",
+  "hedge": "the town’s just through here (it says)",
+  "done": "the Crooked Borough, through the door"
+ },
+ "laps": [
+  [["pell", "We've passed that tuft."], ["nell", "It might be a different tuft."], ["pell", "I know that tuft, Miss Vale."]],
+  [["nell", "The town isn't getting any nearer."], ["pell", "No. It's very good at that."]],
+  [["pell", "It's a perfectly good map. It's the maze that's wrong."]],
+  [["nell", "What if it just doesn't end?"], ["pell", "Then we've made excellent progress."]]
+ ],
+ "missed": [[["nell", "There was a light there. Just now."]], [["nell", "It was open, and now it's a wall."]], null, [["nell", "It's doing it on purpose."]]],
+ "shy": [[["shy", "Nobody's here."]], [["shy", "Please don't look."], ["nell", "At what?"], ["shy", "At all."]], [["shy", "You're still doing it."]]],
+ "osk": [
+  [["osk", "Evening. After you."], ["nell", "After me what?"], ["osk", "After you've finished looking."]],
+  [["osk", "Evening again."], ["nell", "Is it the same evening?"], ["osk", "Should think so. It's the same wall."]]
+ ],
+ "oskTalk": [
+  [["nell", "What are you waiting for?"], ["osk", "It's shy, this one. I don't mind. I've got till the petals go brown."]],
+  [["osk", "My old dad used to whistle and look at the sky. Straight through, barrow and all."]],
+  [["osk", "You're still looking, miss. It's all right. Most people do."]]
+ ],
+ "oskGone": [["nell", "He was right there."]],
+ "oskKnock": [["osk", "Not me, miss. The wall."]],
+ "yard": [["nell", "Is that a staircase?"], ["pell", "It's always a staircase. It's never anywhere."]],
+ "carry": {
+  "go": [
+   [["left", "Mind the step."], ["right", "Which?"], ["left", "All of them."]],
+   [["right", "Left a bit."], ["left", "Is that left, or Left?"], ["right", "Yes."]],
+   [["right", "Have we been past this wall?"], ["left", "It's a popular wall."]],
+   [["right", "How long have we had this?"], ["left", "Since it was a ladder."]],
+   [["left", "Whose is it?"], ["right", "Ours, till somebody says."]],
+   [["right", "I thought it'd be nearer."], ["left", "What?"], ["right", "Wherever it goes."]]
+  ],
+  "down": [
+   [
+    ["left", "There's somebody there."],
+    ["right", "Don't say anything."],
+    ["left", "I wasn't going to say anything."],
+    ["right", "We'll put it down and look as if we meant to."]
+   ],
+   [["right", "Nice spot."], ["left", "I was about to say."]],
+   [["left", "Somebody there again."], ["right", "Lovely to see people."]],
+   [["right", "This'll do for a bit."]]
+  ],
+  "wait": [
+   [["left", "No hurry."], ["right", "None at all."], ["left", "We're only carrying a staircase."]],
+   [["right", "Is it rude to ask?"], ["left", "It's always rude to ask."]],
+   [["left", "Good wall, that."], ["right", "Very upright."]]
+  ],
+  "on": [
+   [["right", "Left. She's on it."], ["left", "Don't say anything."]],
+   [["right", "She's on it again."], ["left", "Perhaps she likes it."]],
+   [["left", "Evening."]]
+  ],
+  "lift": [
+   [["left", "Ready?"], ["right", "It's got heavier."], ["left", "Don't say that, either."]],
+   [["right", "Up she comes."], ["left", "The stairs. He means the stairs."]],
+   [["left", "And up."]]
+  ]
+ },
+ "up": [
+  ["left", "She's gone up it."],
+  ["right", "Up it?"],
+  ["left", "Up it, and off at the top."],
+  ["right", "…Is that what it's for?"],
+  ["left", "All this time."],
+  ["right", "Somebody must be wanting this."],
+  ["left", "Somebody with an upstairs."]
+ ],
+ "people": {
+  "left": [
+   [["nell", "Where are you taking it?"], ["left", "Round."], ["nell", "Round where?"], ["left", "It's a very good yard for it."]],
+   [
+    ["nell", "Could you put it down over there? By the gap?"],
+    ["left", "We put it down where people are, miss. It wouldn't be polite to put it down where they aren't."]
+   ],
+   [["left", "We had a delivery note. It got wet. It's either upstairs or upstream."]]
+  ],
+  "right": [
+   [["right", "I'm Right. He's Left. It saves time."]],
+   [["nell", "Isn't it heavy?"], ["right", "You get used to it. It was only a ladder when we started."]],
+   [["right", "He won't say, so I will. We don't know where it goes."], ["nell", "Stairs go up."], ["right", "That's what I said."]]
+  ]
+ },
+ "knocked": {"left": [["left", "Come in. No, that's not right."]], "right": [["right", "Wrong one. You want Left."]]},
+ "round": [["nell", "How did you get up here?"], ["pell", "I came round."], ["nell", "Round what?"], ["pell", "I'm a mapmaker, Miss Vale."]],
+ "post": [
+  {
+   "if": "back:borough !ma_told",
+   "set": "ma_told",
+   "say": [
+    [
+     ["nell", "I've been in. There's a sandwich shop."],
+     ["post", "Is there."],
+     ["nell", "She only sells the corners."],
+     ["post", "The corners."],
+     ["post", "Two hundred years I've been pointing at corners."]
+    ]
+   ]
+  },
+  {
+   "if": "ma_told",
+   "say": [[["post", "That way. It's got corners."]], [["post", "I've been standing a bit straighter. I don't know if you can tell."]]]
+  },
+  {
+   "say": [
+    [["post", "One at a time, please."], ["nell", "There's only me."], ["post", "Good. That's about what I can manage."]],
+    [["nell", "Which way's the town?"], ["post", "That way."], ["nell", "You've got four arms."], ["post", "I like to be thorough."]],
+    [
+     ["post", "Are you going in? To the town?"],
+     ["nell", "If it'll let us."],
+     ["post", "Two hundred years I've pointed at it. What's it like?"],
+     ["nell", "I'll tell you, if I come back."],
+     ["post", "That's what they all say. It's very nice of them."]
+    ],
+    [["post", "That way, not that way, back if you must, and you were just there."]]
+   ]
+  }
+ ],
+ "postKnock": [[["post", "I'm a post. It's not that sort of wood."]], [["post", "Yes, yes. That way."]]],
+ "sleeper": [
+  [["sleeper", "Mm? Is it here?"], ["nell", "Is what here?"], ["sleeper", "The rest of me."]],
+  [["sleeper", "They said to stay there. So I've stayed."]],
+  [["sleeper", "If you meet some feet, be civil. They'll be mine."]],
+  [["sleeper", "Mm."]]
+ ],
+ "front": [
+  [["small", "Is it about the hedge?"], ["nell", "No."], ["small", "It's always about the hedge."]],
+  [["small", "We're not part of it. There's a sign."]],
+  [["small", "If you've lost your way, we've found several. They're in the shed."]]
+ ],
+ "fish": [["fish", "Haaaaah."], ["fish", "Is it over?"], ["nell", "Is what over?"], ["fish", "I don't know. Somebody said hold your breath."]],
+ "hatch": {
+  "ask": [["hatch", "Business, pleasure, or lost?"]],
+  "pick": ["Business.", "Pleasure.", "Lost."],
+  "say": [
+   [
+    ["nell", "Business. I'm putting something back."],
+    ["hatch", "What sort of something?"],
+    ["nell", "A street."],
+    ["hatch", "Got it on you?"],
+    ["nell", "I haven't found it yet."],
+    ["hatch", "That's lost, then. I'll put lost."]
+   ],
+   [
+    ["nell", "Pleasure, I suppose. I walked along the tops of the walls."],
+    ["hatch", "There's a notice about that."],
+    ["nell", "I already was."],
+    ["hatch", "Fair. I've no box for it, though. I'll put lost."]
+   ],
+   [["nell", "Lost."], ["hatch", "You, or something of yours?"], ["nell", "Both, I think."], ["hatch", "That's the best sort."]]
+  ],
+  "pell": [["hatch", "And him?"], ["pell", "Surveying."], ["hatch", "Lost."]],
+  "in": [["hatch", "Everybody who ever did this town any good came in under lost."], ["hatch", "Mind the houses."]]
+ },
+ "hear": {"again": ["Two bolts and a chain, saying hello."], "fish": ["It bubbles, gratefully."]},
+ "things": {
+  "nowalk": [[["nell", "“No walking on the walls. Unless you already are.”"], ["nell", "That's all right, then."]]],
+  "dial": [[["nell", "It says it's later."], ["nell", "It isn't wrong."]], [["nell", "Still later."]]],
+  "urn": [[["nell", "Is anybody sitting here?"], ["nell", "…I think the urn is."]]],
+  "board": [
+   [["nell", "It's the dark one's turn."]],
+   [["nell", "Somebody's moved. I didn't see anybody."]],
+   [["nell", "Dark's losing. Dark doesn't seem to mind."]]
+  ],
+  "live": [[["nell", "“Not part of the maze. We only live here.”"]]],
+  "sleeper": [
+   [["nell", "He's only a head."], ["nell", "He's a very comfortable head."]],
+   [["nell", "He's got a daisy in his ear. I'm not going to be the one to tell him."]]
+  ],
+  "below": [
+   [["nell", "An umbrella, and a ball, and a chair. Somebody got as far as that and sat down."]],
+   [["nell", "And somebody still does their washing here."]]
+  ],
+  "trunk": [[["nell", "“L. and R. Not wanted on the stairs.”"]]]
+ },
+ "pal": {
+  "pell": [
+   {
+    "if": "in:walk !ma_door",
+    "say": [
+     [["nell", "You've been this way before. How did you get off it?"], ["pell", "By accident. It's not a thing one can put on a map."]],
+     [["pell", "There are doors. I've heard them. I have never once seen one."]],
+     [["pell", "My grandmother used to say that some doors are like deer. You don't go straight at them."]]
+    ]
+   },
+   {"if": "in:walk", "say": [[["pell", "I'm not looking. Look at me not looking."]]]},
+   {
+    "if": "in:yard !ma_stairs",
+    "say": [
+     [["pell", "Left and Right. They've been carrying that since it was a ladder."]],
+     [["pell", "They can't bring themselves to say excuse me. It's an affliction. They simply stop."]],
+     [
+      ["nell", "I need it over there, by the gap."],
+      ["pell", "Then that's where I'd be in the way, if I were you. I'm often in the way. I recommend it."]
+     ],
+     [["pell", "If you're going to ride on it, I shall look at my map until it's over."]]
+    ]
+   },
+   {"if": "in:yard", "say": [[["pell", "They've left us the ladder. I call that handsome."]]]},
+   {
+    "if": "in:top",
+    "say": [
+     [["pell", "You can see all of it from up here. That's cheating, so I don't draw it."]],
+     [["nell", "Is that it? The town?"], ["pell", "The Crooked Borough. They never could agree which way was up."]],
+     [["pell", "Don't ask the post. It'll tell you."]]
+    ]
+   },
+   {
+    "if": "!ma_town",
+    "say": [
+     [["pell", "I like this bit. Nobody's ever finished it."]],
+     [["pell", "There's a draught. Hedges don't have draughts. Ways out do."]],
+     [["pell", "I had it down as straight on. It's been rather rude about that."]]
+    ]
+   },
+   {"say": [[["pell", "My shop's just inside. Mind the step. There isn't one, and people are always stepping."]]]}
+  ]
+ },
+ "remarks": {
+  "pell": {
+   "sleeper": [["pell", "They went to fetch the rest of him. Before my time."]],
+   "front": [["pell", "They've asked not to be on the map. So there's a very small hole in it, just here."]],
+   "board": [["pell", "It's been somebody's turn since Thursday."]]
+  }
+ },
+ "places": {
+  "walk": "and so on",
+  "yard": "stairs (moving)",
+  "notch": "up!",
+  "top": "NOT for walking",
+  "post": "opinions",
+  "hedge": "hedges. quiet",
+  "sleeper": "head. asleep",
+  "front": "somebody's house",
+  "board": "whose go?",
+  "dial": "later",
+  "urn": "the urn's bench",
+  "town": "THE TOWN"
+ }
+}

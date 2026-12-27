@@ -7,7 +7,7 @@
   ],
   [
    "door",
-   "And take the knocker. If you don't know what a thing is, knock on it. That's only manners."
+   "And if you don't know what a thing is, knock on it. That's only manners."
   ],
   [
    "nell",
@@ -600,6 +600,294 @@
   "roll": "hare's shadow",
   "row": "the other side!",
   "terrace": "whole town",
-  "label": "a promise"
+  "label": "a promise",
+  "tgate": "way down"
+ },
+ "aims": [
+  "the garden, then whatever's on the far side of that gate",
+  "up the steps. you can see the whole town from there",
+  "somebody with a beak. he knows my name",
+  "the little gate, the maze, the town. Pell's coming. he's cross with me"
+ ],
+ "things": {
+  "tgate": [
+   [
+    [
+     "nell",
+     "A little gate. Somebody's asked it to stay shut, and it's being very good."
+    ]
+   ]
+  ]
+ },
+ "pell": {
+  "up": [
+   [
+    "pell",
+    "Don't tell me. It's a finger's width to the left."
+   ],
+   [
+    "nell",
+    "What is?"
+   ],
+   [
+    "pell",
+    "The town. It was exactly there on Tuesday. I've stitched it."
+   ],
+   [
+    "nell",
+    "…You're upside down."
+   ],
+   [
+    "pell",
+    "Naturally. I'm checking."
+   ]
+  ],
+  "oh": [
+   [
+    "pell",
+    "Oh."
+   ],
+   [
+    "pell",
+    "You've got taller."
+   ],
+   [
+    "pell",
+    "I call that inconsiderate."
+   ]
+  ],
+  "cold": [
+   [
+    "nell",
+    "Sorry. Do I know you?"
+   ],
+   [
+    "pell",
+    "No. Evidently."
+   ],
+   [
+    "pell",
+    "Pell. Maps. Linen, mostly. Good evening, Miss Vale."
+   ],
+   [
+    "nell",
+    "How do you know my name?"
+   ],
+   [
+    "pell",
+    "It's sewn into your collar. I can read a label."
+   ]
+  ],
+  "photo1": [
+   [
+    "nell",
+    "Is this you?"
+   ],
+   [
+    "pell",
+    "It's somebody with a beak."
+   ],
+   [
+    "nell",
+    "And that's this wall. It was taken from down there, on the grass."
+   ],
+   [
+    "pell",
+    "I dare say. People will put walls anywhere."
+   ]
+  ],
+  "photo2": [
+   [
+    "pell",
+    "Left a bit."
+   ],
+   [
+    "nell",
+    "I'm only looking."
+   ],
+   [
+    "pell",
+    "No, my left. There. Now hold it up. If you're going to compare, compare properly."
+   ]
+  ],
+  "lift": "hold it against the hill until it fits",
+  "tryagain": [
+   [
+    [
+     "pell",
+     "You didn't get it level. Roofs on the roofs, Miss Vale."
+    ]
+   ],
+   [
+    [
+     "pell",
+     "The sun's the easy part. Start with the sun."
+    ]
+   ],
+   [
+    [
+     "pell",
+     "It doesn't matter. I know what you'd see."
+    ]
+   ]
+  ],
+  "gone": [
+   [
+    "nell",
+    "There's a street in this one."
+   ],
+   [
+    "pell",
+    "Yes."
+   ],
+   [
+    "nell",
+    "There isn't one up there."
+   ],
+   [
+    "pell",
+    "No. There isn't."
+   ]
+  ],
+  "space": [
+   [
+    "pell",
+    "I've left a space for it. Seven editions."
+   ],
+   [
+    "pell",
+    "People ask me what the space is for. I say it's a space."
+   ],
+   [
+    "nell",
+    "It's called Lantern Row. I've got to put it back, before the shop shuts."
+   ]
+  ],
+  "back": [
+   [
+    "pell",
+    "Have you."
+   ],
+   [
+    "pell",
+    "…Then you'll want the town. The archive writes down everything that was ever lost. It can't help itself."
+   ],
+   [
+    "nell",
+    "How do I get there?"
+   ],
+   [
+    "pell",
+    "Through the maze. I've a perfectly good map of the maze."
+   ],
+   [
+    "pell",
+    "It's the maze that's wrong."
+   ]
+  ]
+ },
+ "people": {
+  "pell": [
+   {
+    "if": "!gap",
+    "say": [
+     [
+      [
+       "pell",
+       "If you've something to show me, Miss Vale, show me. I'm very busy being unsurprised."
+      ]
+     ],
+     [
+      [
+       "pell",
+       "I've never been to a wedding. I only mention it."
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "pal": {
+  "pell": [
+   {
+    "if": "!back:maze",
+    "say": [
+     [
+      [
+       "pell",
+       "Down the steps, through the gate. I'd go first, but I'm being cold."
+      ]
+     ],
+     [
+      [
+       "nell",
+       "Have we met before? Properly?"
+      ],
+      [
+       "pell",
+       "Ask me on a day when I'm not cross."
+      ],
+      [
+       "nell",
+       "When's that?"
+      ],
+      [
+       "pell",
+       "I'm hoping to find out."
+      ]
+     ],
+     [
+      [
+       "pell",
+       "That's the hedge I had down as a hill. It's sat up since."
+      ]
+     ]
+    ]
+   },
+   {
+    "say": [
+     [
+      [
+       "pell",
+       "I've got this bit right. I shan't be touching it."
+      ]
+     ],
+     [
+      [
+       "pell",
+       "They put the shadows away beautifully here. It plays havoc with my contours."
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "remarks": {
+  "pell": {
+   "pond": [
+    [
+     "pell",
+     "I drew that pond with nine lilies. They've not all kept still for it."
+    ]
+   ],
+   "nobody": [
+    [
+     "pell",
+     "I've got him down as “Nobody”. He asked me to."
+    ]
+   ],
+   "tgate": [
+    [
+     "pell",
+     "Mind the steps. There are nine, or on a wet day, eight."
+    ]
+   ],
+   "roll": [
+    [
+     "pell",
+     "That's a good shadow. You don't often see the ears done so well."
+    ]
+   ]
+  }
  }
 }

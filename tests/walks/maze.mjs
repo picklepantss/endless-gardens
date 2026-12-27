@@ -1,0 +1,14 @@
+// The Long Walk, the yard with the staircase, the wall tops, the hedges, the hatch.
+export const flags = { gap: 1, linen: 1 }, pal = 'pell', at = 'garden';
+const LOOK_EAST = 'G.cam.yaw = -Math.PI / 2; 0', LOOK_NORTH = 'G.cam.yaw = 0; 0';
+export default async ({ go, path, act, until, ok, ev, wait, choose, knock, face }) => {
+  await ok('she can walk along it', go(.2, -12)); await ok('and along it', until('G.area.laps >= 1', 60, { to: [.2, -200] })); await ok('for ever', until('G.area.laps >= 2', 60, { to: [.2, -200], run: true }));
+  await ok('somebody comes the other way with a barrow', until('(o => o.st !== "away" && Math.abs(o.z - G.pl.p.z) < 6)(G.area.osk)', 90, { to: [.7, -200] })); await ok('and waits', until('G.area.osk.st === "wait"', 30)); const z = await ev('G.area.osk.door.z'); await go(-.2, z + 1.4, { secs: 20, run: true }); await ev(LOOK_EAST); await ok('and is gone as soon as she looks away', until('G.area.osk.st === "away"', 12));
+  await ev(LOOK_EAST); await go(-.7, z); await ev(LOOK_EAST); await ok('a doorway opens behind her back', until(`G.area.shy.some(d => d.open && Math.abs(d.z - (${z})) < .1)`, 12)); await ok('and she can go through it', until('G.area.region === "yard" && !G.co && G.iris < .1', 20, { to: [-4, z] }));
+  // the staircase, by being in its way
+  await ok('a staircase stops for her', until('G.area.carry.st === "wait"', 70)); const p = async (s, c) => ev(`(q => [q.x, q.z])(G.area.carry.at(${s}, ${c}, 0))`);
+  await path([await p(2.6, -1.9), await p(-.5, -1.9), await p(-1.2, -.3), await p(-.75, .1)], { near: .3, secs: 8 }); await ok('she can walk up it', path([await p(.6, .05), await p(2.7, .05)], { near: .2, secs: 8 })); await ok('and is standing on it', ev('G.area.carry.on()'));
+  await ok('and they carry on, with her on it', until('G.area.carry.st === "go"', 20)); await ok('round to the gap', until('(q => q.x > -9.9 && q.x < -7.9 && q.z < -21)(G.area.carry.at(2.8, 0, 0)) && G.pl.p.y > 2.4', 60)); await ok('where she steps off on to the wall', go(-9.1, -24.0, { near: .4, secs: 6 })); await ok('high up', ev('G.pl.p.y > 2.3'));
+  await ok('along the top', path([[-9.1, -30], [-9.1, -34.4]])); await ok('past the signpost, with Pell', until('G.state.pal === "pell" && G.pals.g?.id === "pell"', 5)); await ok('it has something to say', act('say hello')); await ok('and she can go down the other end', path([[-12, -35], [-20.6, -35], [-21.4, -36.4], [-21.4, -39.4]], { secs: 20 })); await ok('the brothers have gone, and left a ladder', ev('G.state.flags.ma_stairs === 1 && G.area.N.ladder.visible'));
+  const W = await ev('G.area.L.way'); await ok('there is a way through the hedges', path(W.slice(1, -1), { secs: 14 })); await go(-15.9, -60.9, { near: .3 }); await ok('she can knock at the town', act('knock')); await ok('somebody asks a question', choose(2)); await ok('and lets her in', until('G.going?.id === "borough"', 60));
+};

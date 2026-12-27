@@ -38,6 +38,6 @@ def mesh_glb(name, parts, org):
     o = mesh_obj(name, np.concatenate(V) - org, F, np.concatenate(C), smooth=True); o.data.uv_layers.new(name='UVMap').data.foreach_set('uv', np.concatenate(U).ravel().astype(np.float32)); o.data.materials.append(tex_material(parts[0][1])); o.location = org; bake_ao(o, .03, .45); return o
 if __name__ == '__main__':
     O = sys.argv[1]; reset(); a = [resident(n, o).build(ao_dist=.12, ao_floor=.35) for n, o in RES.items()]
-    for x, n in zip(a, RES): export_glb([x], os.path.join(ASSETS, n + '.glb'))
-    k = knocker(); export_glb([k], os.path.join(ASSETS, 'knocker.glb')); a[0].location = (-.35, 0, 0); a[1].location = (.35, 0, 0); k.location = (0, -.55, .16); k.scale = (1.6,) * 3
+    for x, n in zip(a, RES): export_glb([x], os.path.join(ASSETS, 'people', n + '.glb'))
+    k = knocker(); export_glb([k], os.path.join(ASSETS, 'people', 'knocker.glb')); a[0].location = (-.35, 0, 0); a[1].location = (.35, 0, 0); k.location = (0, -.55, .16); k.scale = (1.6,) * 3
     bpy.ops.wm.save_as_mainfile(filepath=ROOT + '/art/smalls.blend'); studio((.15, -2.4, .5), (0, 0, .24), 70, 900, 560, O + '/smalls.png', 12)

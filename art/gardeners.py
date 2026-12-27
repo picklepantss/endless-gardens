@@ -156,5 +156,5 @@ if __name__ == '__main__':
     import sys
     name = sys.argv[1]; O = sys.argv[2] if len(sys.argv) > 2 else PREV
     reset(); P = build(name, CREW[name]); a = P.build(ao_dist=.2, ao_floor=.35)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'art', f'{name}.blend')); export_glb([a], os.path.join(ASSETS, f'{name}.glb'))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'art', f'{name}.blend')); export_glb([a], os.path.join(ASSETS, 'people', f'{name}.glb'))
     studio((1.05, -2.5, .95), (0, 0, .50), 74, 420, 540, f'{O}/{name}.png', 8)

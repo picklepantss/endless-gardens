@@ -1,37 +1,335 @@
 {
-  "comment": "Every place where the world used to join up. IDs are permanent: saves refer to them. First contact at either end wakes the mate, second contact at the opposite end joins them. A route whose far end is not in this build lists only the ends that exist and is marked unfinished: it answers, and stays heard.",
-  "routes": [
-    {
-      "id": "teaspoon",
-      "ends": ["m_shed", "m_bench"],
-      "stamp": "a crooked teaspoon",
-      "reply": {
-        "caption": "Two quick taps, then a scrape.",
-        "rhythm": [ { "t": 0.0, "k": "tap" }, { "t": 0.19, "k": "tap" }, { "t": 0.58, "k": "scrape", "d": 0.62 } ],
-        "voice": "crockery"
-      },
-      "passage": {
-        "m_bench": { "from": [[11.2, 0, -4.05], [11.2, 0, -5.9]], "face": 3.14159, "out": [[11.2, 0, -5.9], [11.2, 0, -3.95]], "outFace": 0, "doors": ["bdoor_L", "bdoor_R"] },
-        "m_shed": { "from": [[5.08, 0, -4.75], [5.08, 0, -2.75]], "face": 0, "out": [[5.08, 0, -2.75], [5.08, 0, -4.95]], "outFace": 3.14159, "doors": ["door_low"] }
-      },
-      "map": { "m_bench": "the bench", "m_shed": "the shed" }
+ "comment": "Every place where the world used to join up. IDs are permanent: saves refer to them. First contact at either end wakes the mate, second contact at the opposite end joins them. Each mark says which place it is in; the two ends of a route need not be in the same one.",
+ "routes": [
+  {
+   "id": "teaspoon",
+   "ends": [
+    "m_shed",
+    "m_bench"
+   ],
+   "stamp": "a crooked teaspoon",
+   "reply": {
+    "caption": "Two quick taps, then a scrape.",
+    "rhythm": [
+     {
+      "t": 0.0,
+      "k": "tap"
+     },
+     {
+      "t": 0.19,
+      "k": "tap"
+     },
+     {
+      "t": 0.58,
+      "k": "scrape",
+      "d": 0.62
+     }
+    ],
+    "voice": "crockery"
+   },
+   "passage": {
+    "m_bench": {
+     "from": [
+      [
+       11.2,
+       0,
+       -4.05
+      ],
+      [
+       11.2,
+       0,
+       -5.9
+      ]
+     ],
+     "face": 3.14159,
+     "out": [
+      [
+       11.2,
+       0,
+       -5.9
+      ],
+      [
+       11.2,
+       0,
+       -3.95
+      ]
+     ],
+     "outFace": 0,
+     "doors": [
+      "bdoor_L",
+      "bdoor_R"
+     ]
     },
-    {
-      "id": "bell",
-      "unfinished": true,
-      "ends": ["m_terrace"],
-      "stamp": "a small cracked bell",
-      "reply": {
-        "caption": "Three slow knocks, from a long way down the hill.",
-        "rhythm": [ { "t": 0.0, "k": "far" }, { "t": 0.85, "k": "far" }, { "t": 1.7, "k": "far" } ],
-        "voice": "far"
-      },
-      "map": { "m_terrace": "?" }
+    "m_shed": {
+     "from": [
+      [
+       5.08,
+       0,
+       -4.75
+      ],
+      [
+       5.08,
+       0,
+       -2.75
+      ]
+     ],
+     "face": 0,
+     "out": [
+      [
+       5.08,
+       0,
+       -2.75
+      ],
+      [
+       5.08,
+       0,
+       -4.95
+      ]
+     ],
+     "outFace": 3.14159,
+     "doors": [
+      "door_low"
+     ]
     }
-  ],
-  "marks": {
-    "m_shed": { "side": "public", "material": "wood", "reach": 1.55 },
-    "m_bench": { "side": "public", "material": "stone", "reach": 1.5, "under": "tray" },
-    "m_terrace": { "side": "private", "material": "stone", "reach": 1.5 }
+   },
+   "map": {
+    "m_bench": "the bench",
+    "m_shed": "the shed"
+   }
+  },
+  {
+   "id": "bell",
+   "ends": [
+    "m_terrace",
+    "m_bell"
+   ],
+   "stamp": "a small cracked bell",
+   "reply": {
+    "caption": "Three slow knocks, from a long way down the hill.",
+    "rhythm": [
+     {
+      "t": 0.0,
+      "k": "far"
+     },
+     {
+      "t": 0.85,
+      "k": "far"
+     },
+     {
+      "t": 1.7,
+      "k": "far"
+     }
+    ],
+    "voice": "far"
+   },
+   "map": {
+    "m_terrace": "the terrace",
+    "m_bell": "the bell"
+   }
+  },
+  {
+   "id": "piano",
+   "ends": [
+    "m_wall",
+    "m_flat"
+   ],
+   "stamp": "a small key",
+   "reply": {
+    "caption": "One tap, a long think, and one more.",
+    "rhythm": [
+     {
+      "t": 0,
+      "k": "tap"
+     },
+     {
+      "t": 1.15,
+      "k": "tap"
+     }
+    ],
+    "voice": "piano"
+   },
+   "map": {
+    "m_wall": "the wall",
+    "m_flat": "upstairs"
+   }
+  },
+  {
+   "id": "drawer",
+   "ends": [
+    "m_desk",
+    "m_cabinet"
+   ],
+   "stamp": "a drawer, slightly open",
+   "reply": {
+    "caption": "A scrape, then two taps, like a drawer that sticks.",
+    "rhythm": [
+     {
+      "t": 0,
+      "k": "scrape",
+      "d": 0.5
+     },
+     {
+      "t": 0.72,
+      "k": "tap"
+     },
+     {
+      "t": 0.92,
+      "k": "tap"
+     }
+    ],
+    "voice": "drawer"
+   },
+   "map": {
+    "m_desk": "the desk",
+    "m_cabinet": "the high cabinet"
+   }
+  },
+  {
+   "id": "thimble",
+   "ends": [
+    "m_cracked",
+    "m_chimney"
+   ],
+   "stamp": "a thimble",
+   "reply": {
+    "caption": "Four very small taps, in a hurry.",
+    "rhythm": [
+     {
+      "t": 0,
+      "k": "tap"
+     },
+     {
+      "t": 0.13,
+      "k": "tap"
+     },
+     {
+      "t": 0.26,
+      "k": "tap"
+     },
+     {
+      "t": 0.39,
+      "k": "tap"
+     }
+    ],
+    "voice": "small"
+   },
+   "map": {
+    "m_cracked": "the cracked bell",
+    "m_chimney": "Morrow's chimney"
+   }
+  },
+  {
+   "id": "lantern",
+   "ends": [
+    "m_arch",
+    "m_tram"
+   ],
+   "stamp": "a street lantern",
+   "reply": {
+    "caption": "Two slow, three quick. Somebody is still in.",
+    "rhythm": [
+     {
+      "t": 0.0,
+      "k": "tap"
+     },
+     {
+      "t": 0.55,
+      "k": "tap"
+     },
+     {
+      "t": 1.2,
+      "k": "tap"
+     },
+     {
+      "t": 1.38,
+      "k": "tap"
+     },
+     {
+      "t": 1.56,
+      "k": "tap"
+     }
+    ],
+    "voice": "row"
+   },
+   "map": {
+    "m_arch": "the arch",
+    "m_tram": "the tram stop"
+   }
   }
+ ],
+ "marks": {
+  "m_shed": {
+   "side": "public",
+   "material": "wood",
+   "reach": 1.55,
+   "place": "garden"
+  },
+  "m_bench": {
+   "side": "public",
+   "material": "stone",
+   "reach": 1.5,
+   "under": "tray",
+   "place": "garden"
+  },
+  "m_terrace": {
+   "side": "private",
+   "material": "stone",
+   "reach": 1.5,
+   "place": "garden"
+  },
+  "m_bell": {
+   "place": "borough",
+   "side": "public",
+   "material": "stone",
+   "reach": 1.5
+  },
+  "m_wall": {
+   "place": "borough",
+   "side": "public",
+   "material": "brick",
+   "reach": 1.5
+  },
+  "m_flat": {
+   "place": "borough",
+   "side": "public",
+   "material": "wood",
+   "reach": 1.5
+  },
+  "m_desk": {
+   "place": "archive",
+   "side": "public",
+   "material": "wood",
+   "reach": 1.5
+  },
+  "m_cabinet": {
+   "place": "archive",
+   "side": "public",
+   "material": "wood",
+   "reach": 1.5
+  },
+  "m_cracked": {
+   "place": "valley",
+   "side": "public",
+   "material": "metal",
+   "reach": 1.5
+  },
+  "m_chimney": {
+   "place": "valley",
+   "side": "public",
+   "material": "stone",
+   "reach": 1.5
+  },
+  "m_arch": {
+   "place": "borough",
+   "side": "public",
+   "material": "metal",
+   "reach": 1.5
+  },
+  "m_tram": {
+   "place": "sea",
+   "side": "public",
+   "material": "stone",
+   "reach": 1.5
+  }
+ }
 }

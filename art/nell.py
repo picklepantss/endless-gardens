@@ -201,7 +201,7 @@ if __name__ == '__main__':
     import sys
     reset(); P = build(); a = P.build(ao_dist=.16, ao_floor=.32, soft={'face_nell': .64, 'eye_nell': .35, 'plaster': .40})
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'art', 'nell.blend'))
-    export_glb([a], os.path.join(ASSETS, 'nell.glb'))
+    export_glb([a], os.path.join(ASSETS, 'people', 'nell.glb'))
     O = sys.argv[1] if len(sys.argv) > 1 else PREV
     if not os.environ.get('QUICK'):
       for i, (c, l, ln) in enumerate([((1.5, -2.6, 1.3), (0, 0, .75), 62), ((-1.0, 2.7, 1.5), (0, 0, .75), 62), ((.35, -.95, 1.38), (0, 0, 1.26), 70)]): studio(c, l, ln, 620, 900, f'{O}/nell{i}.png', 16)

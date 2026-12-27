@@ -16,6 +16,17 @@ def panel(w, h, bg, ink, items, seed=0, border=True, wear=.5):
 CR, TE, RO, IN, PA = '#f0dfb8', '#2f5f5c', '#a8516c', '#3a2a38', '#ecd9b0'
 A = np.ones((1024, 1024, 3)) * .5; UV = {}
 def put(n, x, y, p): h, w = p.shape[:2]; A[y:y + h, x:x + w] = p; UV[n] = (x / 1024, 1 - (y + h) / 1024, (x + w) / 1024, 1 - y / 1024)
+def atlas(name, items, k=1.):
+    """one sheet of lettering for one place. items: (name, w, h, paper, ink, lines[(text, font, size)] or text, font, size, extra). packed in rows"""
+    global A
+    A = np.ones((1024, 1024, 3)) * .5; UV.clear(); rows = []; y = 0
+    for i, (n, w, h, bg, ink, lines, *o) in enumerate(sorted(items, key=lambda q: -q[2])):
+        o = o[0] if o else {}; w, h = int(w * k), int(h * k); lines = [(t, f, s * k) for t, f, s in ([lines] if isinstance(lines, tuple) else lines)]; tot = sum(s * 1.12 * (t.count('\n') + 1) for t, _, s in lines); gap = o.get('gap', 6); y0 = (h - tot - gap * (len(lines) - 1)) / 2; it = []
+        for t, f, s in lines: e = s * 1.12 * (t.count('\n') + 1); it.append(((0, y0, w, y0 + e), t, f, s)); y0 += e + gap
+        r = next((q for q in rows if q[2] + w <= 1024 and h <= q[1]), None)
+        if r is None: assert y + h <= 1024, (name, n, 'does not fit'); r = [y, h, 0]; rows.append(r); y += h
+        put(n, r[2], r[0], panel(w, h, bg, ink, it, i + 20, o.get('border', True), o.get('wear', .5))); r[2] += w
+    save_img(os.path.join(TEX, f'signs_{name}.png'), A); return UV
 def build():
     put('gate', 0, 0, panel(512, 200, CR, TE, [((0, 0, 512, 200), 'PLEASE SHUT\nTHE GATE', 'goudy-bookletter-1911', 68)], 1))
     put('gate2', 512, 0, panel(400, 110, CR, RO, [((0, 0, 400, 110), 'it has been shut', 'milonga', 46)], 2))

@@ -13,7 +13,7 @@ export class Assets {
   // tools/pack.mjs can turn the models into text, for hosts that won't hand out .glb files
   glb(n) { const pack = !!document.documentElement.dataset.pack; return this.track(this.get(BASE + n + (pack ? '.glb.txt' : '.glb')).then(async q => { let b; if (pack) { const t = atob(await q.text()), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); b = a.buffer; } else b = await q.arrayBuffer(); return this.gl.parseAsync(b, BASE); })); }
   person(n) { return this.people[n] ||= this.glb('people/' + n).then(g => g.scene); }
-  async core() { this.gain = await this.json(BASE + 'people/gain.json'); const [nell, knocker] = await Promise.all([this.person('nell'), this.person('knocker')]); return { nell, knocker }; }
+  async core() { this.gain = await this.json(BASE + 'people/gain.json'); const [nell, knocker, keep] = await Promise.all([this.person('nell'), this.person('knocker'), this.person('keepsakes')]); return { nell, knocker, keep }; }
   // one place: its set, its plan, its words, and everybody who lives there
   async place(def) {
     const dir = def.id + '/', cast = {}, own = {}, bits = [this.json(BASE + dir + 'layout.json'), this.glb(dir + def.id), this.json(WORDS + def.id + '.json').catch(() => ({})), ...(def.people || []).map(n => this.person(n).then(s => { cast[n] = s; }))];
@@ -26,7 +26,7 @@ export class Assets {
   // let go of a set nobody is in
   free(A) { A.root.traverse(o => { o.geometry?.dispose(); if (o.material && !Array.isArray(o.material)) o.material.dispose(); }); for (const n in A.own) A.own[n].dispose(); }
 }
-export function dressPuppet(root, gain, tint) { const probe = { amb: { value: new THREE.Color(.4, .35, .4) }, sun: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) } }; if (tint) probe.tint.value.set(tint); root.traverse(o => { if (!o.isMesh) return; const n = bare(o.material.name); o.material = puppetMaterial(n, gain[n] || 1, probe); o.frustumCulled = false; o.layers.enable(1); }); root.userData.probe = probe; return probe; }
+export function dressPuppet(root, gain, tint, solid) { const probe = { solid, amb: { value: new THREE.Color(.4, .35, .4) }, sun: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) } }; if (tint) probe.tint.value.set(tint); root.traverse(o => { if (!o.isMesh) return; const n = bare(o.material.name); if (n === 'lamp') { o.material = setMaterial('lamp', 1, 1); return; } o.material = puppetMaterial(n, gain[n] || 1, probe); o.frustumCulled = false; o.layers.enable(1); }); root.userData.probe = probe; return probe; }
 // read the baked ground light under somebody's feet, so they belong to the place they stand in
 export class Probe { constructor(L, im) { this.L = L; const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 256, 256); this.d = x.getImageData(0, 0, 256, 256).data; }
   at(x, z) { const B = this.L.bounds, u = Math.min(255, Math.max(0, (x - B[0]) / (B[1] - B[0]) * 255)) | 0, v = Math.min(255, Math.max(0, (B[3] + z) / (B[3] - B[2]) * 255)) | 0, i = (v * 256 + u) * 4, f = c => { c /= 255; return (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4) * this.L.scale; }; return [f(this.d[i]), f(this.d[i + 1]), f(this.d[i + 2])]; }

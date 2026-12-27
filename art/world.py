@@ -490,9 +490,23 @@ TZ = 1.05
 for i in range(18): x = -12.2 + i * 1.0; [K.add('st_stone', slab((x + (.5 if j % 2 else 0), 16.1, .17 + j * .35), (rnd.uniform(.9, 1.04), .42, .36), .06, (4, 2, 3), rotm(0, 0, rnd.normal(0, .02)), STONE * rnd.uniform(.85, 1.03), .018, .6, i * 5 + j), 'stone', True) for j in range(3)]
 K.add('st_terr', sheet_uv(lambda u, v: (-12.8 + 18.6 * u, 15.98 + 5.0 * v, TZ + .02 + .012 * math.sin(u * 40) * math.sin(v * 13)), 40, 12, np.array([1., .96, .95]), lambda u, v: (18.6 * u * .36, 5.0 * v * .36)), 'paving', True); K.box(-3.5, 18.6, 9.4, 2.6, 0, -1, TZ, 'stone', id='terrace', climb=1)
 for i in range(4): z = TZ * (i + 1) / 5; K.add('st_stone', slab((-3.4, 15.75 - (3 - i) * .36, z / 2), (2.3, .40, z), .04, (7, 2, 3), None, STONE * rnd.uniform(.95, 1.05), .012, .6, 90 + i), 'stone', True); K.box(-3.4, 15.75 - (3 - i) * .36, 1.15, .2, 0, -1, z, 'stone', id='step')
+GX0, GX1 = -11.95, -10.75                                                # the way down: a small gate at the west end
 for i in range(15):                                                  # parapet: bulbous balusters
-    x = -12.2 + i * 1.22; K.add('st_stone', lathe((x, 20.55, TZ), [(.12, 0), (.12, .07), (.07, .11), (.15, .30), (.13, .40), (.06, .56), (.10, .64), (.11, .70)], STONE * rnd.uniform(.9, 1.05), 10, (1, 1)), 'stone', True)
-K.add('st_stone', slab((-3.5, 20.55, TZ + .78), (18.6, .46, .16), .05, (26, 3, 2), None, STONE * 1.05, .02, .6, 99), 'stone', True); K.box(-3.5, 20.6, 9.4, .26, 0, -1, TZ + .86, 'stone', id='parapet')
+    x = -12.2 + i * 1.22
+    if GX0 - .25 < x < GX1 + .25: continue
+    K.add('st_stone', lathe((x, 20.55, TZ), [(.12, 0), (.12, .07), (.07, .11), (.15, .30), (.13, .40), (.06, .56), (.10, .64), (.11, .70)], STONE * rnd.uniform(.9, 1.05), 10, (1, 1)), 'stone', True)
+K.add('st_stone', slab(((GX1 + 5.8) / 2, 20.55, TZ + .78), (5.8 - GX1, .46, .16), .05, (24, 3, 2), None, STONE * 1.05, .02, .6, 99), 'stone', True); K.box((GX1 + 5.9) / 2, 20.6, (5.9 - GX1) / 2, .26, 0, -1, TZ + .86, 'stone', id='parapet')
+K.add('st_stone', slab(((GX0 - 12.8) / 2, 20.55, TZ + .78), (GX0 + 12.8, .46, .16), .05, (3, 3, 2), None, STONE * 1.05, .02, .6, 98), 'stone', True); K.box((GX0 - 12.9) / 2, 20.6, (GX0 + 12.9) / 2, .26, 0, -1, TZ + .86, 'stone', id='parapet')
+for x in (GX0 - .10, GX1 + .10): K.add('st_stone', slab((x, 20.55, TZ + .62), (.42, .52, 1.26), .05, (3, 3, 6), None, STONE * 1.03, .015, .6, int(x * 9) + 200), 'stone', True); K.add('st_stone', slab((x, 20.55, TZ + 1.29), (.52, .62, .12), .04, (3, 3, 2), None, STONE * 1.08, .01, .6, int(x * 9) + 210), 'stone', True); K.add('st_stone', ball((x, 20.55, TZ + 1.51), .175, STONE * 1.06, 14, 10), 'stone', True); K.box(x, 20.55, .22, .27, 0, -1, TZ + 1.3, 'stone', id='gatepost')
+def tgate():
+    w = GX1 - GX0 - .24; o = np.array([GX0 + .12, 20.55, TZ + .06]); g = K.group('tgate', o); Q = lambda x, z: o + [x, 0, z]
+    for z in (.08, .86): K.add(g, plank(Q(0, z), Q(w, z), .045, .03, (0, 1, 0), IRON * 1.1, n=4), 'metal', True)
+    for i in range(7): x = .05 + (w - .1) * i / 6; top = 1.02 + .16 * math.sin(math.pi * i / 6); K.add(g, tube([Q(x, .02), Q(x, top)], [.013, .011], 6, IRON), 'metal', True); K.add(g, ball(Q(x, top + .02), .024, BRASS * .9, 7, 5), 'metal', True)
+    for s in (-1, 1): c = Q(w / 2 + s * w * .21, .47); K.add(g, tube([c + [s * .17 * math.cos(t) * (1 - t / 9), 0, .17 * math.sin(t) * (1 - t / 9)] for t in np.linspace(0, 7.2, 22)], [.011] * 22, 5, IRON * 1.1), 'metal', True)
+    K.add(g, ball(Q(w - .06, .60) - [0, .05, 0], .030, BRASS, 8, 6), 'metal', True); K.anchors.setdefault('doors', {})['tgate'] = dict(p=(o + [0, 0, 0]).tolist(), d=[1, 0, 0], w=round(w, 3))
+    for i in range(9): z = TZ - .02 - i * .155; y = 20.98 + i * .31; K.add('st_stone', slab(((GX0 + GX1) / 2, y, z - .5), (1.5, .36, 1.), .04, (5, 2, 3), None, STONE * rnd.uniform(.92, 1.04), .014, .6, 240 + i), 'stone', True); K.box((GX0 + GX1) / 2, y, .60, .20, 0, -3, z, 'stone', id='down')
+    for s, x in ((-1, GX0 - .28), (1, GX1 + .28)): K.add('st_stone', slab((x, 22.4, -.10), (.34, 3.3, 1.7), .06, (2, 8, 5), rotm(-.44, 0, 0), STONE * .95, .03, .6, 260 + s), 'stone', True)
+tgate()
 for x in (-9.2, 1.8): K.add('st_stone', slab((x, 20.5, TZ + .5), (.8, .8, 1.02), .06, (4, 4, 4), None, STONE, .015, .6, int(x) + 80), 'stone', True); pot('st_props', x, 20.5, TZ + 1.0, .24, TERRA, 'c_fox')
 K.anchors['far_mark'] = 1; 
 def bell_mark():

@@ -1,0 +1,331 @@
+{
+ "objective": "the palace isn’t all here. the table is",
+ "intro": {
+  "pell": [["pell", "“The Palace of Unfinished.”"], ["nell", "Unfinished what?"], ["pell", "It doesn't say."]],
+  "brindle": [["nell", "“The Palace of Unfinished.” Unfinished what?"], ["brindle", "I shall reserve judgement until there's some more of it."]],
+  "morrow": [["nell", "“The Palace of Unfinished.” Unfinished what?"], ["morrow", "…Mm. Listen. Hundreds of people, all about to say something."]],
+  "none": [["nell", "“The Palace of Unfinished.” …Unfinished what?"]]
+ },
+ "aims": {
+  "hall": "the palace isn’t all here. the table is",
+  "turn": "the table turns. the town outside doesn’t",
+  "party": "one chair, and nobody in it",
+  "wait": "sing up",
+  "stairs": "some stairs, looking for a gap. a gap, looking for some stairs",
+  "up": "up. it goes up now",
+  "view": "a window on wheels. everything out there is in bits",
+  "doors": "all these doors. somebody must be in",
+  "marks": "the one with my name up the side",
+  "tea": "the tea’s still hot",
+  "house": "a paper house, on the table",
+  "side": "the side door. the one I used to use",
+  "sea": "it isn’t the bins out there"
+ },
+ "places": { "land": "tram stop (he’s waiting)", "stairtop": "stairs, up to the phone", "hall": "EVERYWHERE, on a table", "ball": "the party", "gap": "THE stairs", "logg": "window (on wheels)", "doors": "doors!", "kitchen": "GRAN’S" },
+ "remarks": {
+  "pell": {
+   "hall": [["pell", "Somebody has made a model of everywhere. …Miss Vale, would you hold my maps."]],
+   "ball": [["pell", "I'm not dressed for it. Is one ever?"]],
+   "logg": [["pell", "A view one can push along. I've dreamt of it."], ["nell", "Perhaps it's yours."]],
+   "doors": [["pell", "Nobody ever draws a door on a map. One draws a gap, and hopes."]],
+   "stairtop": [["pell", "This is how most of my journeys go."]]
+  },
+  "brindle": {
+   "hall": [["brindle", "I can't see myself on it. I must be indoors."]],
+   "ball": [["brindle", "There's nobody in that chair. I noticed it at once. One does."]],
+   "logg": [["brindle", "I've been told not to look down. I was told by me."]],
+   "doors": [["brindle", "So many doors, and nobody guarding a single one. I shan't sleep."]],
+   "stairtop": [["brindle", "It stops. …I've made speeches like that."]]
+  },
+  "morrow": {
+   "hall": [["morrow", "Mm. It's got all its sounds on, if you put your head down. Very small ones."]],
+   "ball": [["morrow", "…They've all breathed in. Careful. It's been in there for years."]],
+   "logg": [["morrow", "Big dark, that. Full of halves."]],
+   "doors": [["morrow", "Somebody's in. Somebody's in. Somebody's out. …Somebody's got a wireless on."]],
+   "stairtop": [["morrow", "Listen. You can hear where the rest of it was going to be."]]
+  },
+  "thimble": {
+   "land": [["thimble", "They've left the edges off. Anybody could walk out with this."]],
+   "gap": [["thimble", "Somebody's had the stairs away. Wasn't me. I couldn't lift it."]]
+  }
+ },
+ "pal": {
+  "pell": [
+   {"if": "in:land !pa_met", "say": [[["pell", "I have it down as Palace, brackets, to follow."]], [["pell", "After you. I like to know what I'm drawing before I'm standing in it."]]]},
+   {"if": "in:hall !pa_wing", "say": [[["pell", "There's nothing wrong with it. I've looked. It's most upsetting."]], [["pell", "Stand at this end and one sees the town through that arch. The real one. And in front of it, the other one. They do so nearly agree."]], [["pell", "If it were mine I should turn it until they did. But one doesn't like to touch."]]]},
+   {"if": "in:ball !pa_sung", "say": [[["pell", "One chair free. I shouldn't dream of it. …I do beg their pardon."]], [["pell", "Do sit down, Miss Vale. You'd be doing them a kindness, and I'd so like to hear how it ends."]]]},
+   {"if": "pa_sung !pa_stairs", "say": [[["pell", "They've been looking for upstairs since before I was a surveyor. I don't believe anybody has shown it to them."]], [["pell", "They can only put it down where they'd be putting it down on somebody. So one has to be somebody, in the right place."]], [["pell", "There's a hole over there, exactly the shape of what they're carrying. I say no more."]]]},
+   {"if": "in:logg !pa_view", "say": [[["pell", "It's all there, you know. A path, a porch, a knob on top. It's merely all over the place."]], [["pell", "I should push it along to the middle, and see what lines up. It's how I do most things."]]]},
+   {"if": "in:doors !pa_gran", "say": [[["pell", "I've surveyed eleven of these. It's the same door eleven times, until one knocks."]], [["pell", "That one's got your name on. Up the side. In pencil."]]]},
+   {"if": "in:kitchen clue:notice", "say": [[["pell", "It's an awful lot of street, for somebody of eight."], ["nell", "I took it in two goes."]]]},
+   {"if": "in:kitchen pa_asked", "say": [[["pell", "I've wiped my feet twice."]], [["pell", "It's three paces by four. I've never surveyed anywhere so large."]]]},
+   {"if": "in:kitchen", "say": [[["pell", "I'm perfectly happy here. I can see the teapot."]]]},
+   {"say": [[["pell", "I've found a corridor with a beginning. I've marked it, in case we need one."]], [["pell", "Somebody dreamt this, and then the milk came."]]]}
+  ],
+  "brindle": [
+   {"if": "in:land !pa_met", "say": [[["brindle", "There are no guards. I looked. One wonders who's not letting people in."]]]},
+   {"if": "in:hall !pa_wing", "say": [[["brindle", "It says NOT YET. I've read it carefully. It doesn't say when."]], [["brindle", "That little town and the big town aren't facing the same way. I'd have words with one of them. The little one."]]]},
+   {"if": "in:ball !pa_sung", "say": [[["brindle", "Somebody ought to sit in that. I can't. I clank."]], [["brindle", "They all look at you, and then they look at the chair. I'd call that an order."]]]},
+   {"if": "pa_sung !pa_stairs", "say": [[["brindle", "They'll never ask you to move. They'll simply put it down. So I should choose my spot, and look sorry."]], [["brindle", "There's a piece out of that staircase. Stand in it. It worked for me with a hedge."]]]},
+   {"if": "in:logg !pa_view", "say": [[["brindle", "There's a path out there in nine pieces. I know how it feels."]], [["brindle", "It looked better from the middle, when we went past. Most things do."]]]},
+   {"if": "in:doors !pa_gran", "say": [[["brindle", "The enormous one's afraid of the little one. I found that very encouraging."]], [["brindle", "I should try the one with the pencil on. Whoever measured that child stood up very straight to do it."]]]},
+   {"if": "in:kitchen clue:notice", "say": [[["brindle", "You carried a street. By yourself. Past your bedtime."], ["brindle", "I've got a medal at home I've never known what it was for."]]]},
+   {"if": "in:kitchen pa_asked", "say": [[["brindle", "I'm standing by. It smells of toast. I'm standing by the toast."]]]},
+   {"if": "in:kitchen", "say": [[["brindle", "All quiet at the door. Take as long as you like. I do a very good long time."]]]},
+   {"say": [[["brindle", "I'd got myself all ready to be brave, and there's nobody here to be brave at."]], [["brindle", "Lead on. I'll look behind us. Nobody ever thanks one for behind."]]]}
+  ],
+  "morrow": [
+   {"if": "in:land !pa_met", "say": [[["morrow", "It's all right. It isn't sad, it's only stopped."]]]},
+   {"if": "in:hall !pa_wing", "say": [[["morrow", "…The room next door's holding its breath. Only there isn't a room next door."]], [["morrow", "Stand at this end, and look through. Mm. It's a bit out. Like two people humming the same thing."]]]},
+   {"if": "in:ball !pa_sung", "say": [[["morrow", "They've got as far as the breath, all of them. Somebody ought to let them sing."]], [["morrow", "You'd fit that chair. I'd only fit it once."]]]},
+   {"if": "pa_sung !pa_stairs", "say": [[["morrow", "Hear them? Four feet, and a lot of stairs. Looking for a hole."], ["morrow", "…There's a hole over there."]], [["morrow", "Stand where you want them. They'll do the rest. They're very shy, for the size of it."]]]},
+   {"if": "in:logg !pa_view", "say": [[["morrow", "It's one thing, that. It's only been said in pieces."]], [["morrow", "Push the window along. It'll stop rattling when it's right."]]]},
+   {"if": "in:doors !pa_gran", "say": [[["morrow", "Most of them answer. That one at the end's just humming. …It's a wireless."]], [["morrow", "Go on. It knows your knock."]]]},
+   {"if": "in:kitchen clue:notice", "say": [[["morrow", "…You were keeping it warm. That's all I ever do."]]]},
+   {"if": "in:kitchen", "say": [[["morrow", "That clock's stopped, and it's still ticking. I like it in here."]], [["morrow", "Mm. No hurry. There's none kept here."]]]},
+   {"say": [[["morrow", "Everybody's in the middle of something. I'm not keeping any. It wouldn't be fair."]], [["morrow", "…There's a tune under this floor. Just the first half."]]]}
+  ]
+ },
+ "people": {
+  "usher": [
+   {"if": "!pa_met", "set": "pa_met", "say": [[["guest", "Name, and woken by?"], ["nell", "Nell. I haven't been. Woken, I mean."], ["guest", "Are you asleep?"], ["nell", "I don't think so."], ["guest", "That's all right. There isn't a column for it."]]]},
+   {"if": "!pa_wing", "say": [
+    [["nell", "What is this place?"], ["guest", "It's where they keep the ones you didn't get to the end of."], ["nell", "Dreams?"], ["guest", "Somebody has to. You can't leave people standing in the dark, holding a tray."]],
+    [["guest", "There's a party through there. There's going to be. It hasn't been put back since they last had the table round."]],
+    [["guest", "I was going to be a policeman, or a heron. He woke up before he'd settled it."]]]},
+   {"if": "!pa_sung", "say": [
+    [["guest", "They're only waiting for the one chair. They've been very good about it."]],
+    [["guest", "It's nearly always stairs, you know. People get as far as the stairs, and it's Monday."]]]},
+   {"if": "!pa_stairs", "say": [[["guest", "Was that singing? It had an end on it, and everything. I've written it in."]]]},
+   {"say": [
+    [["guest", "We've had stairs. Real ones. People will start arriving at things."]],
+    [["guest", "Somebody got to the end of one last night. All the way down, and out at the bottom. We'd no idea there was a bottom."]]]}
+  ],
+  "host": [
+   {"if": "!pa_sung", "say": [
+    [["host", "Is it you?"], ["nell", "I don't think so."], ["host", "No. No, you'd know. Carry on, everybody."], ["guest", "This is us carrying on."]],
+    [["host", "Eight for cake and one for the chair. I had it all worked out, and then he sat up in bed."]],
+    [["host", "You could keep it warm for them. If you weren't in a hurry."]]]},
+   {"if": "!pa_stairs", "say": [[["host", "I've never been afterwards before. What do people do?"], ["nell", "They say they must be going, and then they don't."], ["host", "Oh, that's very good."]]]},
+   {"say": [[["host", "There's a floor above us, you know. I'd always been told not to mention it."]], [["host", "Come again. It'll be just as long, but there's an end on it now."]]]}
+  ],
+  "ga": [
+   {"if": "!pa_sung", "say": [[["guest", "Shh. We're just about to start."], ["nell", "How long have you been just about to start?"], ["guest", "Since the breath in."]], [["guest", "It's nearly now. It's been nearly now for ages."]]]},
+   {"say": [[["guest", "What happens next?"], ["nell", "Everybody looks for their coat."], ["guest", "Their coat. …I can't wait."]], [["guest", "I've had an afterwards. I'm having it now."]]]}
+  ],
+  "gb": [
+   {"if": "!pa_sung", "say": [[["guest", "I'm holding mine at the top. It's the hardest bit."]], [["guest", "I know the words. I know the words. I know the words."]]]},
+   {"say": [[["guest", "I've let go of it. I feel about a stone lighter."]], [["guest", "I came in a bit flat. Nobody minded. That's parties for you."]]]}
+  ],
+  "gc": [
+   {"if": "!pa_sung", "say": [[["guest", "I came as somebody's uncle. I've no idea whose."]], [["guest", "He woke up before he got to my legs. I don't mind. I was never going to be asked to dance."]]]},
+   {"say": [[["guest", "Somebody called me Uncle. I said yes. I think that was right."]], [["guest", "I've told them the one about the horse. It turns out it's got a funny part."]]]}
+  ],
+  "gd": [
+   {"if": "!pa_sung", "say": [[["guest", "I'm the friend you haven't seen since school. Which school was it?"], ["nell", "I don't think I've left yet."], ["guest", "Then I'm early."]], [["guest", "Don't look at the candles. They're only waiting to be looked at."]]]},
+   {"say": [[["guest", "It's got jam in. All this time, and it had jam in."]], [["guest", "We must do this again. That's what one says, isn't it? We must do this again."]]]}
+  ],
+  "ge": [
+   {"if": "!pa_sung", "say": [[["guest", "I was going to turn into my own aunt, and then a dustbin lorry went by."]], [["guest", "There's a present for them under the table. It's a surprise. I've no idea what it is, either."]]]},
+   {"say": [[["guest", "They opened it. It was a dustbin lorry. Everybody cheered."]], [["guest", "I'm still not my aunt. I've gone off it."]]]}
+  ],
+  "left": [
+   {"if": "!pa_stairs", "say": [[["left", "Can't stop, miss. Well. We can always stop. It's starting again."]]]},
+   {"say": [[["left", "Mind the step."], ["nell", "Which one?"], ["left", "…That one. It's got a name now."]], [["left", "It doesn't go along any more. It only goes up."], ["left", "I could look at it all day."]], [["left", "Somebody walked up it. Just now. Without us."]]]}
+  ],
+  "right": [
+   {"if": "!pa_stairs", "say": [[["right", "I can't see you from here. Hello."]]]},
+   {"say": [[["right", "My arms keep going up by themselves."]], [["right", "I've had a sit down. You put yourself on a chair, and then you don't do anything. He'd never told me."]], [["right", "We've been asked if we do pianos."], ["right", "We said we'd have to think of a way to say no."]]]}
+  ],
+  "pell": [
+   {"if": "!pa_wing", "say": [
+    [["pell", "I've been round it twice, and there's nothing wrong with it."], ["nell", "Isn't that good?"], ["pell", "It's a map, Miss Vale. There's always something wrong with it. It's how one knows who drew it."]],
+    [["pell", "Whoever made this did it from down here. With the chin on the table. Look, the far side's all guessed."], ["pell", "…Rather well guessed."]],
+    [["pell", "From that end one sees the town through the arch, and this one in front of it. I keep wanting to turn it a little."]]]},
+   {"if": "!pa_gran", "say": [
+    [["pell", "You turned it. I'd stood next to it for an hour, and it never crossed my mind that one might simply turn it."]],
+    [["pell", "There's a person in the palace, looking at a table."], ["nell", "Is there a person in that one?"], ["pell", "I haven't liked to look."]]]},
+   {"if": "pa_asked", "say": [[["pell", "I've wiped my feet twice."]], [["pell", "One comes all this way, and it's three paces by four, and there's a chair."]]]},
+   {"say": [[["pell", "Take as long as you like. I'm surveying the mat."]]]}
+  ],
+  "brindle": [
+   {"if": "!pa_wing", "say": [
+    [["brindle", "It says NOT YET, so I'm waiting with it. We've become quite close."]],
+    [["brindle", "Nobody has tried to get past me. One likes to think that's why."]],
+    [["brindle", "There's nothing behind this rope, you know. I'm guarding it very carefully."]]]},
+   {"if": "!pa_sung", "say": [[["nell", "Are you guarding a chair?"], ["brindle", "It's taken. I don't know by whom. But they'll want it, and it'll be here."]], [["brindle", "It's a good chair. It hasn't given me a moment's trouble."]]]},
+   {"if": "!pa_gran", "say": [[["brindle", "It was yours. I knew it was somebody's."], ["nell", "You kept it very well."], ["brindle", "I did, didn't I."]], [["brindle", "I've had cake. I'd rather not say how much. There's a limit to a breastplate."]]]},
+   {"if": "pa_asked", "say": [[["brindle", "It's very brave, how tidy it is."]], [["brindle", "I'm standing by the toast."]]]},
+   {"say": [[["brindle", "I shall stand here. Somebody ought to. It's a door."]]]}
+  ],
+  "morrow": [
+   {"if": "!pa_view", "say": [
+    [["morrow", "I'm keeping him company. He isn't used to stopping."]],
+    [["morrow", "…It's so quiet out here you can hear the arches holding up."]]]},
+   {"if": "!pa_gran", "say": [
+    [["nell", "How did you get up here?"], ["morrow", "…I stepped."]],
+    [["morrow", "I've been going along them. That one's asleep. That one's only pretending. That one's got a wireless on, and nobody listening to it."]]]},
+   {"say": [[["morrow", "…It smells like your coat did."]], [["morrow", "I'd only fill it up. I can hear it all from here."]]]}
+  ]
+ },
+ "knocked": {
+  "usher": [["guest", "Come in! …No. That's not me. I must stop doing that."]],
+  "host": [["host", "No speeches. Not yet."]],
+  "ga": [["guest", "Mind. I'm only tacked."]], "gb": [["guest", "Don't make me laugh. I'll lose my place."]], "gc": [["guest", "Is that my cue?"]], "gd": [["guest", "Nobody in. I'm out here."]], "ge": [["guest", "I'm not that sort of door."]],
+  "left": [["left", "That's me, miss. The stairs are behind."]], "right": [["right", "Ooh. Was that a wall?"]],
+  "pell": [["pell", "One is already out, thank you."]], "brindle": [["brindle", "Who goes — oh. You do."]], "morrow": [["morrow", "…Come in."]]
+ },
+ "things": {
+  "nine": [[["nell", "You're waiting there, aren't you?"]], [["nell", "I won't be long. …I might be long."]]],
+  "sign": [[["nell", "They ran out of sign. Or of palace."]]],
+  "stop": [[["nell", "“Palace. All change.” And underneath, “Changes in progress.”"]]],
+  "cases": [[["nell", "“Wherever it was. Urgent.”"]], [["nell", "“Contents: I had it a minute ago.”"]]],
+  "phone": [[["nell", "It goes up, and up, and then the telephone rang."]], [["nell", "There's a chair. Somebody's waiting for the rest of the stairs."]]],
+  "arches": [[["nell", "There's a light on behind it. There isn't a behind."]]],
+  "book": [[["nell", "“Name. Woken by.” “M. Pargeter, alarm clock.” “Tim, dog.” “J. Osei, alarm clock.”"]], [["nell", "“Mrs. Hill, fell off a kerb.” “Nobody, needed the loo.”"]]],
+  "needle": [[["nell", "It's still doing the ceiling. It's got as far as the left-hand side."]], [["nell", "It's stopped to lick the end of the thread."]]],
+  "chain": [[["nell", "The lamps are hanging off a drawing of a chain."], ["nell", "Nobody tell it."]]],
+  "cotton": [[["nell", "They've only tacked the stairs on. The banister's real, though."]]],
+  "way": [[["nell", "“Crooked Borough. Down. Some of the stairs are stairs.”"]]],
+  "rope": [{"if": "!pa_wing", "say": [[["nell", "“Not yet.”"]], [["nell", "There's the town, a long way down, with all its lamps on. That's not a party. That's outside."]]]}, {"say": [[["nell", "“Oh, go on then.”"]]]}],
+  "model": [[["nell", "It's everywhere. Somebody's done all the windows."]], [["nell", "The sea's about as deep as a saucer. It's got a tide in."]], [["nell", "There's a bit that says “the long way”. It's got knee marks on it."]]],
+  "me": [[["nell", "That's me. Looking at something. About that big."]], [["nell", "I waved. She'd already started."]]],
+  "minitown": [[["nell", "There's a hole in the town. Somebody's stuck a pin in it. “Sorry.”"], ["nell", "There's one lamp on, though. In the hole."]]],
+  "banner": [{"if": "!pa_sung", "say": [[["nell", "“Happy birthday, dear.” Then it's only tacked."]]]}, {"say": [[["nell", "It still says Nell."]]]}],
+  "cake": [{"if": "!pa_sung", "say": [[["nell", "Somebody lit those a long time ago. They haven't gone down at all."]]]}, {"say": [[["nell", "There's a slice gone. And another slice gone, very carefully, from the back."]]]}],
+  "hers": [[["nell", "“Whoever's next.”"]]],
+  "gap": [{"if": "!pa_sung", "say": [[["nell", "“Grand staircase, nearly.” It's got a top and a bottom."]]]}, {"say": [[["nell", "It wants about ten steps. I know somebody with ten steps."]]]}],
+  "spare": [[["nell", "“View.” And in smaller letters, “spare”."]]],
+  "bits": [{"if": "!pa_view", "say": [[["nell", "It's all bits. They look like the right bits."]]]}, {"say": [[["nell", "It wasn't far away at all. It was only in the wrong order."]]]}],
+  "fly": [[["nell", "You'd have to have been flying."]], [["nell", "I suppose somebody was."]]],
+  "marks": [
+   [["nell", "“Nell, five.” “Nell, six.” I went up on my toes for that one, and she made me do it again."]],
+   [["nell", "“Nell, seven.” “Nell, eight. Thirty-first of August.”"]],
+   [["nell", "There's a lot of room above it."]]],
+  "note": [[["nell", "“Back by seven. Tea's in the pot. G.”"], ["nell", "She put the G in case I thought it was somebody else."]], [["nell", "She's only popped out."]]],
+  "clock": [[["nell", "Twenty-five past six. It's got all evening to get to seven."]], [["nell", "Still twenty-five past. …Good."]]],
+  "calendar": [{"if": "!clue:notice", "say": [[["nell", "August, 1982. There's a ring round the last one."]]]}, {"say": [[["nell", "That was the last one. The thirty-first."], ["nell", "There isn't a September. She must have needed the back of it for a list."]]]}],
+  "drawing": [[["nell", "“Me, Pell, Brindl, Moro, Thimbel.” I've done everybody's hands."]], [["nell", "She thought I'd made you all up. She put you on the wall anyway."]]],
+  "list": [[["nell", "“Eggs. String. Blue wool. Nell's tea. Stamps.”"]], [["nell", "String. There was always string."]]],
+  "boxes": [{"if": "!clue:notice", "say": [[["nell", "“Kitchen, mostly.” “Nell's, keep.” “String, lots.”"]]]}, {"say": [[["nell", "She'd started packing with the things I never looked at. So I wouldn't look."]]]}],
+  "tins": [[["nell", "Tea. Sugar. Buttons. You only get that wrong once."]]],
+  "plates": [[["nell", "The one with the chip's mine. It tells you where to start."]]],
+  "mitten": [[["nell", "It's the other mitten. She'd got as far as the thumb."], ["nell", "So it isn't lost. It's only not finished."]]],
+  "cardigan": [[["nell", "Lavender, and toast."]], [["nell", "There's a tissue up the sleeve. There's always a tissue up the sleeve."]]],
+  "key": [[["nell", "My key. It's got my name on, so nobody else could be me."]]],
+  "crossword": [[["nell", "“Four across. Lost. Five letters.”"], ["nell", "She's put FOUND. It's wrong, but it fits."]]],
+  "sill": [[["nell", "She used to talk to them. She said it was only manners, if you were going to share a window."]], [["nell", "It always took longer to get dark in here."]]],
+  "kettle": [[["nell", "It's nearly there."]], [["nell", "It's still nearly there."]]],
+  "radio": [[["nell", "It always had that crackle. You have to put your hand on top."], ["nell", "…There."]]],
+  "socks": [[["nell", "Those are mine. I had very small feet, and they were always wet."]]],
+  "shell": [[["nell", "Sand. And a shell, on the mat."], ["nell", "Gran's house wasn't anywhere near the sea."]]],
+  "cups": [[["nell", "Two cups. She always put two out, in case."]]],
+  "side": [[["nell", "It goes to the passage with the bins. That's where it goes for everybody else."]], [["nell", "It's bolted. …I'd rather not go yet."]]]
+ },
+ "turn": {
+  "note": "left and right turn the table. back lets go",
+  "first": { "pell": [["pell", "It turns. Miss Vale, that is a scale model. …Do it again."]], "brindle": [["brindle", "The whole kingdom just went past me. I didn't salute in time."]], "morrow": [["morrow", "Mm. Somebody in there's just said “whoops”."]] },
+  "fit": [["guest", "Ah. There it is. We'd wondered where that had been put."], ["nell", "Was it there all the time?"], ["guest", "Only from where you were standing."]]
+ },
+ "party": {
+  "ask": ["Sit down, just to keep it warm", "Not yet"],
+  "seat": [["nell", "It's only to keep it warm."], ["host", "That's all it wants. There. That's better already."]],
+  "look": [["nell", "What does it say up there?"], ["guest", "“Happy birthday, dear.” That's as far as he'd got. The rest's only tacked on."], ["nell", "…It says Nell."]],
+  "name": [["host", "Does it? Nobody told us there was going to be a name."], ["host", "Well, that's rather got it started, hasn't it."]],
+  "breath": "Everybody lets go of the same breath.",
+  "sing1": [["guest", "—ppy birthday to you,"], ["guest", "Happy birthday, dear…"]],
+  "sing2": [["guest", "NELL,"], ["guest", "Happy birthday to you!"]],
+  "end": [["guest", "…Is that it?"], ["host", "That's the end of it."], ["guest", "It's got an end! Nobody said."], ["nell", "You missed out the beginning."], ["guest", "We did the beginning. We did it for years."]],
+  "blow": [["host", "Now you blow. I ought to say, we've all had a go. They come back."]],
+  "how": ["Blow", "Wish first, then blow"],
+  "out": "All of them, at once. They don't come back.",
+  "never": [["guest", "They've never done that."], ["host", "What did you wish?"]],
+  "wish": ["I'm not telling you", "It was for somebody else", "I've forgotten it already"],
+  "wished": [[["host", "Quite right. It's rude to ask."]], [["host", "Ah. Those are the heavy ones. They do go further."]], [["host", "Then it's gone in. That's how you can tell."]]],
+  "cake": [["guest", "It's cake."], ["guest", "It's cake all the way through!"], ["nell", "What did you think it was?"], ["guest", "We'd only ever had the outside."]],
+  "up": [["nell", "You can have your chair back now."], ["host", "Leave it out, dear. There's a card goes on it."]]
+ },
+ "bring": {
+  "door": [["left", "Have they sung?"], ["guest", "They've sung."], ["right", "We can come in, then."], ["left", "You don't walk in on a breath."]],
+  "know": [["right", "Is that her? The one who's always in the way?"], ["left", "Evening, miss. It's been ever so dull since."]],
+  "go": [
+   [["left", "What we want is somewhere with no stairs."], ["right", "Everywhere's got no stairs. That's the trouble with everywhere."]],
+   [["right", "That's a funny sort of shelf, over there."], ["left", "Which?"], ["right", "The one with all the air under it."]],
+   [["left", "Mind the cake."], ["right", "I am minding it. I've been minding it since we came in."]],
+   [["right", "It's a nice room, this."], ["left", "It's got a floor all the way along. That's no use to us."]],
+   [["right", "What did the note say, again?"], ["left", "It got wet. “Up”, it says. Then there's a lot of weather."]]],
+  "down": [[["left", "There's somebody there."], ["right", "Lovely to see people."]], [["right", "This'll do for a bit."]], [["left", "No hurry, miss. It isn't going anywhere."], ["right", "That's what's wrong with it."]]],
+  "lift": [[["left", "Ready?"], ["right", "It's got heavier."]], [["left", "And up."]]],
+  "there": [["left", "There's somebody there."], ["right", "Don't say anything."], ["left", "I wasn't going to say anything."], ["right", "We'll put it down and look as if we meant to."]],
+  "in": [["right", "…It's gone in."], ["left", "It's stopped wobbling."], ["right", "It's never stopped wobbling."], ["nell", "I think this is where it goes."], ["left", "What, all of it?"]],
+  "note": [["right", "“Up…stairs.” Upstairs! It was upstairs."], ["left", "I said upstairs."], ["right", "You said upstream."]],
+  "hands": [["right", "What do we do with our hands?"], ["left", "You could put them in your pockets."], ["right", "Have we got pockets?"], ["left", "…There's a toffee in mine."]],
+  "cake": [["host", "Sit down, the pair of you. There's cake."], ["right", "Sit down?"], ["left", "On purpose?"]]
+ },
+ "view": {
+  "first": [["nell", "Today it's the round window."]],
+  "note": "it slides along. back lets go",
+  "fit": [["nell", "There. …It was only in the wrong order."]],
+  "bridge": [["nell", "Through the round window, then."]]
+ },
+ "slide": { "nell": [[["nell", "Again."]], [["nell", "That's the best thing anybody ever didn't finish."]]], "pell": [["pell", "I took the other way down. There isn't one. I'd rather not discuss it."]], "brindle": [["brindle", "I have arrived. Kindly don't ask how."]], "morrow": [["morrow", "…Whee."]] },
+ "doors": {
+  "mouse": [
+   {"if": "pa_big", "say": [[["small", "He's come! He's got one elbow in. Could you come back later, there's no room for the door."]], [["small", "He's having the crumbs. He says he's never had a crumb. He's ever so moved."]]]},
+   {"set": "pa_mouse", "say": [[["small", "Is he in? Him opposite. The big one."], ["nell", "He's on a chair."], ["small", "Oh dear. We only want to ask him to tea. We've made a cake. He could have it in one go."]], [["small", "Tell him four o'clock. Tell him not to wipe his feet, we'd never find the mat."]]]}],
+  "big": [
+   {"if": "pa_big", "say": [[["nell", "Nobody in. He's left his slippers. You could go to sea in one."]]]},
+   {"if": "pa_mouse", "set": "pa_big", "say": [[["nell", "The mouse says, would you like to come to tea."], ["door", "…DID IT SAY THAT?"], ["nell", "It's made a cake."], ["door", "IS IT A LARGE CAKE?"], ["nell", "No."], ["door", "OH, THANK GOODNESS. I NEVER KNOW WHERE TO LOOK WITH A LARGE CAKE."]]]},
+   {"say": [[["door", "WHO IS IT? …IS IT SMALL?"], ["nell", "Medium."], ["door", "THEN COME IN. NO. DON'T. I'M ON A CHAIR."]], [["door", "THERE'S A MOUSE LIVES OPPOSITE. IT LOOKED AT ME."]]]}],
+  "fridge": [[["door", "Quickly. You're letting the light out."]], [["nell", "What's it like in there?"], ["door", "No idea. It's only ever on when somebody looks."]], [["door", "There's half a lemon in charge. I'd ask him."]]],
+  "exam": [[["door", "You may turn over your papers."], ["nell", "I haven't done the reading."], ["door", "Nobody has, dear. That's the whole exam."]], [["door", "Question one. Where are your shoes?"], ["nell", "On my feet."], ["door", "…Full marks. We've never had to give full marks. Has anybody got a pen?"]]],
+  "ward": [[["door", "Nobody in here but coats."], ["nell", "Which one of you said that?"], ["door", "The grey one."]], [["door", "Shh. We're hanging."]]],
+  "cat": [[["door", "He's not coming in. He only wants it open."]], [["door", "Now he's in, and he wants it shut."]], [["door", "He'd like it noted that he was here first."]]],
+  "lift": [[["door", "Going up. Still going up. He nodded off on the bus, you see, and nobody's told the lift."], ["nell", "Where does it stop?"], ["door", "It doesn't. It nearly does. That's the bit he likes."]], [["door", "Four thousand and eleventh floor. Haberdashery."]]],
+  "sea": [[["door", "Are you the lifeguard?"], ["nell", "No."], ["door", "Oh, good. I'm not supposed to be able to breathe down here."]], [["door", "Don't mention it, and I'll be all right."]]],
+  "star": [[["door", "Two minutes!"], ["nell", "Two minutes till what?"], ["door", "Till you're on. Do you know your words?"], ["nell", "No."], ["door", "Perfect. Go out there and look as though you've forgotten them."]], [["door", "One minute fifty-nine! It's a very long two minutes. You've time for a bun."]]],
+  "late": [[["door", "Is that you?"], ["nell", "…No. Sorry."], ["door", "That's all right, love. I like it when somebody knocks."]], [["door", "I'll leave the light on. It's no trouble."]]],
+  "hut": [[["door", "Occupied."], ["nell", "How long will you be?"], ["door", "Till the tide's in. I've been getting changed since 1911."]], [["door", "Is it in yet?"], ["nell", "I think it's about to be."], ["door", "Then I'd better find the other sleeve."]]],
+  "trap": [[["res", "Some of us are trying to sleep!"]], [["res", "I've had you on my ceiling all night as it is."]], [["res", "…Is it nice up there?"], ["nell", "It's mostly doors."], ["res", "Same here."]]]
+ },
+ "hear": {
+  "cat": ["The flap opens, thinks about it, and shuts.", "The flap opens. Two green lights. It shuts."],
+  "trap": ["Three bangs back, with a broom."],
+  "lift": ["Something goes up, and up, and nearly stops."],
+  "sea": ["Bubbles."], "tea": ["A very small cup is put down on a very small saucer."],
+  "nine": ["One bell. That's a yes."],
+  "latch": "Nobody says anything. The latch lifts by itself.",
+  "bolt": "The bolt slides back as if it had been used this morning.",
+  "sea2": "Sea air."
+ },
+ "gran": {
+  "hand": [["nell", "You always had to knock. She liked to be able to say “come in”."]],
+  "in": [["nell", "“Come in, come in, you're letting the warm out.”"], ["nell", "…That's what she'd say."]],
+  "warm": [["nell", "It's warm."]],
+  "wait": { "pell": [["pell", "I'll be here. One doesn't walk into a kitchen."]], "brindle": [["brindle", "I shall stand here. Somebody ought to. It's a door."]], "morrow": [["morrow", "…I'd only fill it up. You go on."]] },
+  "ask": [["nell", "You can come in. You have to be asked, that's all."]],
+  "come": { "pell": [["pell", "So this is where you went home to. You'd say you had to be back for your tea."], ["pell", "We did wonder what sort of tea."]], "brindle": [["brindle", "It's very brave, how tidy it is."]], "morrow": [["morrow", "…It smells like your coat did."]] },
+  "thimble": [["thimble", "Can I have a biscuit? I asked. Did everybody hear? I asked."]],
+  "pour": [["nell", "Milk first. She was very firm about it."]],
+  "poured": [["nell", "And one for when she's back."]],
+  "sit": ["Drink your tea", "Do nothing for a bit", "Get up"],
+  "sit0": ["Do nothing for a bit", "Get up"],
+  "drink": [[["nell", "It's still hot."]], [["nell", "“Is it all right?” she'd say. And it was always all right."]], [["nell", "It doesn't go down. I'm not going to say anything."]]],
+  "nothing": ["The wireless finds a tune, and stays on it.", "The kettle ticks. It's in no hurry.", "Somebody goes by outside, whistling. They don't stop.", "Nothing happens. It goes on happening.", "The tap says “nearly”. Then it doesn't."]
+ },
+ "house": {
+  "take": [["nell", "I made this. For her. I told her she could keep it, and then she'd always have one."], ["nell", "…There's printing on the roof."]],
+  "text": "“This house will be taken down on the first of September.” I'd folded it out of the letter.",
+  "told": [["nell", "She'd told me at teatime. A smaller place, with a lift. And this one would come down."], ["nell", "And I thought, then there won't be a side door. And nobody will ever be able to find them."], ["nell", "So I put it somewhere safe. The whole street."], ["nell", "I was being careful."]],
+  "pell": [["pell", "You were eight."], ["nell", "I was very thorough."]], "brindle": [["brindle", "It was a very good hiding place. I'd only say that."]], "morrow": [["morrow", "…You were keeping it warm."]],
+  "back": [["nell", "It goes back up. You only have to know where the folds are."]],
+  "again": [[["nell", "It's a good house. You can see where I ran out of roof."]]]
+ },
+ "out": {
+  "bolt": [["nell", "I used to have to stand on the stool for that."]],
+  "bins": [["nell", "That isn't the bins."]],
+  "seven": [["nell", "Back by seven."]],
+  "ask": ["Go out", "Stay a bit longer"]
+ },
+ "back": [["nell", "It's still hot."]]
+}

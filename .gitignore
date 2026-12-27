@@ -14,3 +14,7 @@ out/
 .env.*
 *.pem
 *.key
+
+# half-painted textures, and scenery only used to take the photograph
+art/tex/_raw*.png
+game/assets/people/row_far.glb

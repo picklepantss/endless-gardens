@@ -8,7 +8,7 @@ export const look = {
   uTime: { value: 0 }, uWind: { value: 1 }, uSun: { value: SUN }, uFog: { value: 1 },
   uFogC: { value: [C(), C(), C(), C()] }, uFogP: { value: new THREE.Vector4() }, uSunC: { value: C() }, uRimC: { value: C() }, uLampC: { value: C() },
   uShadowMap: { value: null }, uShadowMat: { value: new THREE.Matrix4() }, uShadowOn: { value: 1 },
-  uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }
+  uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }, uNear: { value: 0 }
 };
 // What an evening is made of. A place gives only what differs from the garden's.
 export const EVENING = {
@@ -63,7 +63,7 @@ vec3 glint(vec3 wp, vec3 cam, float t, float k){ vec3 v = cam - wp; float d = le
 export function setMaterial(name, gain, scale, coat) {
   const lamp = name === 'lamp', card = name.startsWith('c_'), m = new THREE.ShaderMaterial({
     name, side: card ? THREE.DoubleSide : THREE.FrontSide, vertexColors: true,
-    uniforms: { ...look, map: { value: lamp ? null : texture(name) }, uGain: { value: lamp ? 1 : gain * scale }, uCoat: { value: new THREE.Vector3(...(coat?.[name] || COAT[name] || [1, 1, 1])) }, uFlash: { value: 0 } },
+    uniforms: { ...look, map: { value: lamp ? null : texture(name) }, uGain: { value: lamp ? 1 : gain * scale }, uCoat: { value: new THREE.Vector3(...(coat?.[name] || COAT[name] || [1, 1, 1])) }, uFlash: { value: 0 }, uDim: { value: 1 } },
     defines: { ...(card ? { CARD: 1 } : {}), ...(lamp ? { LAMP: 1 } : {}), ...(GLINT[name] ? { GLINT: GLINT[name].toFixed(2) } : {}) },
     vertexShader: /* glsl */`
       varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform float uTime, uWind; uniform vec3 uNell;
@@ -77,14 +77,14 @@ export function setMaterial(name, gain, scale, coat) {
       #endif
         vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */`
-      varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform sampler2D map; uniform vec3 uCoat; uniform float uGain, uFlash, uTime; ${FOG} ${SHADOW} ${GLITTER}
+      varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform sampler2D map; uniform vec3 uCoat; uniform float uGain, uFlash, uTime, uDim; ${FOG} ${SHADOW} ${GLITTER}
       void main(){
       #ifdef LAMP
-        vec3 c = vC * 4.0 * vec3(1.12, .64, .27); c *= .94 + .06 * sin(uTime * 2.1 + vW.x * 3. + vW.y); gl_FragColor = vec4(applyFog(c * 1.25, vW), 1.); return;
+        vec3 c = vC * 4.0 * vec3(1.12, .64, .27) * uDim; c *= .94 + .06 * sin(uTime * 2.1 + vW.x * 3. + vW.y); gl_FragColor = vec4(applyFog(c * 1.25, vW), 1.); return;
       #else
         vec4 t = texture2D(map, vUv);
         #ifdef CARD
-          if (t.a < .45) discard;
+          float nd = distance(vW, cameraPosition); if (t.a < .45 || nd < .50 + .60 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))))) discard;          // leaves right in front of the lens step aside
         #endif
         vec3 l = shade(vC, puppetShadow(vW, .0035)); vec3 c = t.rgb * l * uGain * uCoat;
         #ifdef GLINT
@@ -106,7 +106,7 @@ export function groundMaterial(L, o = {}) { const g = { ...GROUND, ...o }, v = a
     vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */`varying vec2 vUv; varying vec3 vW; uniform sampler2D lawn, paving, soil, light, mask; uniform float uGain, uTime; uniform vec3 uGrassC, uSandC, uStoneC, uSoilC, uG; ${FOG} ${SHADOW} ${GLITTER}
       void main(){ vec2 luv = vUv; vec3 m = texture2D(mask, luv).rgb; vec3 li = texture2D(light, luv).rgb;
-        vec3 g = texture2D(lawn, vW.xz * .42).rgb; g = mix(g, texture2D(lawn, vW.zx * .13 + .3).rgb, .35); float gl = dot(g, vec3(.4, .5, .1)); g = mix(g, vec3(1.22, 1.0, .66) * gl, .6); vec3 sand = uSandC * (.42 + gl * 1.75); g = mix(g * uGrassC, sand, clamp(uG.x + .30 * smoothstep(.3, .7, m.b), 0., 1.));
+        vec3 g = texture2D(lawn, vW.xz * .416667).rgb; g = mix(g, texture2D(lawn, vW.zx * .125 + .3).rgb, .35); float gl = dot(g, vec3(.4, .5, .1)); g = mix(g, vec3(1.22, 1.0, .66) * gl, .6); vec3 sand = uSandC * (.42 + gl * 1.75); g = mix(g * uGrassC, sand, clamp(uG.x + .30 * smoothstep(.3, .7, m.b), 0., 1.));
         vec3 p = texture2D(paving, vec2(vW.x, -vW.z) * uG.z).rgb; float e = m.r + (dot(p, vec3(.33)) - .30) * .55 * (1. - abs(m.r * 2. - 1.)); p *= uStoneC * (.9 + .35 * m.b);
         vec3 c = mix(g * 1.35, p, smoothstep(.42, .58, e)); vec3 so = texture2D(soil, vW.xz * .8).rgb * uSoilC; c = mix(c, so, smoothstep(.45, .75, m.g + (g.g - .2)) * (1. - smoothstep(.4, .6, e)));
         vec3 l = shade(li, puppetShadow(vW, .003)); gl_FragColor = vec4(applyFog(c * l * uGain + (uG.y > 0. ? glint(vW, cameraPosition, uTime, uG.y) * (.2 + l * 1.2) : vec3(0.)), vW), 1.); }` });
@@ -134,7 +134,7 @@ export function waterMaterial(sky = 'sky') {
 // ---------------------------------------------------------------- the puppets (lit live, from the baked ground beneath them)
 // plain: flat white studio light, for looking at a puppet honestly (nell.html)
 export function puppetMaterial(name, gain, probe, plain) {
-  const eye = name.startsWith('eye'); return new THREE.ShaderMaterial({ name, vertexColors: true, side: THREE.FrontSide, defines: { ...(plain ? { PLAIN: 1 } : {}), ...(name === 'eye_nell' ? { NELL_EYE: 1 } : eye ? { EYE: 1 } : name === 'metal' ? { METAL: 1 } : name === 'hair' ? { HAIR: 1 } : {}) },
+  const eye = name.startsWith('eye'); return new THREE.ShaderMaterial({ name, vertexColors: true, side: THREE.FrontSide, defines: { ...(plain ? { PLAIN: 1 } : {}), ...(probe.solid || plain ? {} : { STEPS_ASIDE: 1 }), ...(name === 'eye_nell' ? { NELL_EYE: 1 } : eye ? { EYE: 1 } : name === 'metal' ? { METAL: 1 } : name === 'hair' ? { HAIR: 1 } : {}) },
     uniforms: { ...look, map: { value: texture(name) }, uGain: { value: gain }, uAmb: probe.amb, uSunny: probe.sun, uTint: probe.tint || { value: new THREE.Color(1, 1, 1) }, ...(name === 'eye_nell' ? { uGaze: { value: new THREE.Vector4() } } : {}) },
     vertexShader: /* glsl */`#include <common>
       #include <skinning_pars_vertex>
@@ -146,11 +146,14 @@ export function puppetMaterial(name, gain, probe, plain) {
         #include <begin_vertex>
         #include <skinning_vertex>
         vec4 w = modelMatrix * vec4(transformed, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * objectNormal); gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: /* glsl */`varying vec2 vUv; centroid varying vec3 vC, vN; varying vec3 vW; uniform sampler2D map; uniform float uGain, uSunny; uniform vec3 uAmb, uTint, uSunC, uRimC, uLampC; ${FOG} ${SHADOW}
+    fragmentShader: /* glsl */`varying vec2 vUv; centroid varying vec3 vC, vN; varying vec3 vW; uniform sampler2D map; uniform float uGain, uSunny, uNear; uniform vec3 uAmb, uTint, uSunC, uRimC, uLampC; ${FOG} ${SHADOW}
       #ifdef NELL_EYE
         uniform vec4 uGaze;
       #endif
       void main(){ vec2 uv = vUv;
+      #ifdef STEPS_ASIDE
+        if (uNear > 0. && distance(vW, cameraPosition) < uNear * (.55 + .5 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))))) discard;          // nobody but Nell may fill the lens while she is walking about
+      #endif
       #ifdef NELL_EYE
         uv = uv.x > 1.5 ? uv - vec2(2., 0.) - uGaze.zw : uv - uGaze.xy;       // the eye keeps still and the iris slides in it, so the lids can cast a shade that stays put
       #endif
@@ -183,6 +186,9 @@ export function puppetMaterial(name, gain, probe, plain) {
       #endif
       #ifdef PLAIN
         gl_FragColor = vec4(c, 1.); return;
+      #endif
+      #ifdef STEPS_ASIDE
+        float cl = dot(c, vec3(.35, .5, .15)); c *= cl > .58 ? (.58 + (cl - .58) * .36) / cl : 1.;          // pale wool in full sun
       #endif
         gl_FragColor = vec4(applyFog(c, vW), 1.); }` });
 }

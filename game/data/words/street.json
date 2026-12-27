@@ -1,0 +1,40 @@
+{
+ "intro": [["nell", "Thanks, Mr. Pask. Bye."]],
+ "objective": "Photographs. Milk. Home before the streetlights come on.",
+ "aim": ["", "there isn't a lane there", "somebody’s shop, at the end of a lane that isn’t there"],
+ "things": {
+  "snaps": [[["nell", "“Back Monday.” He locks up like there's somebody chasing him."]], [["nell", "Twenty-four, glossy. Mum always gets glossy."]]],
+  "posters": [
+   [["nell", "“LOST. Ginger cat. Answers to Mr. Biscuit, and to nobody else.”"]],
+   [["nell", "“FOUND. One green mitten, child's. Ask upstairs.”"], ["nell", "It's a lamp post."]],
+   [["nell", "“LOST. My place in a very good book.”"]],
+   [["nell", "Cat, mitten, place in a book. That's everything."]]
+  ],
+  "toys": [
+   [["nell", "“We have moved. Thank you for forty-one years.”"], ["nell", "It doesn't say where to."]],
+   [["nell", "There's still one horse in there. I used to be exactly the right size for him."]]
+  ],
+  "kite": [[["nell", "It's been up there since June. Nobody's asked for it."]], [["nell", "It looks as if it's waiting for somebody to notice it's having a nice time."]]],
+  "hop": [[["nell", "Somebody's drawn it too small."], ["nell", "…No, they haven't."]], [["nell", "I was unbeatable at this."]]],
+  "milk": [[["nell", "“2 pints pls. Thank you! R. Vale.”"], ["nell", "The milkman gets more letters than anybody."]]],
+  "nameplate": [
+   { "if": "!lane", "say": [[["nell", "“Mislaid Lane.”"], ["nell", "There's always been a sign. There's never been a lane."]], [["nell", "Every postman asks about it once."]]] },
+   { "say": [[["nell", "Well. There's one now."]]] }
+  ],
+  "dot": [
+   { "if": "!lane", "say": [
+    [["dot", "Is that Nell Vale? Tell your mum her blue one's shrunk."], ["nell", "Which blue one?"], ["dot", "It isn't blue any more, either."]],
+    [["dot", "You used to sit up on number four with your feet going, and tell me all about that little soldier."], ["nell", "What little soldier?"], ["dot", "Well, I don't know, love. You were very firm about her."]],
+    [["dot", "Go on, get in. Your tea'll be out."]],
+    [["dot", "I've folded this one twice. It keeps coming undone when I look at it."]]
+   ] },
+   { "say": [[["nell", "Dot, has there always been a lane here?"], ["dot", "I've had this shop since nineteen sixty, love. Always been a what?"]], [["dot", "Mind how you go."]]] }
+  ]
+ },
+ "key": [["nell", "Photographs. Hair slide. Other hair slide."], ["nell", "It's always at the bottom."]],
+ "lights": [["nell", "That's not fair. I'm right here."]],
+ "wall": [["nell", "That's a wall."], ["nell", "That's always been a wall."]],
+ "sleeves": [["sleeves", "Drat."], ["nell", "Hello?"], ["sleeves", "We're closed! That is, we're closing. That is, do come in, and mind the clock."]],
+ "later": [[["nell", "The key's in here somewhere. It can wait a minute."]], [["nell", "I'll only look. Then I'll go in."]]],
+ "places": { "snaps": "Snaps", "toys": "Baxter's (gone)", "wash": "Dot's launderette", "home": "home", "lane": "?!", "sign": "lost cat" }
+}

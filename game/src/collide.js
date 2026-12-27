@@ -1,4 +1,4 @@
-// A place as the game understands it: upright boxes and cylinders, a height field, and any water.
+// A place as the game understands it: upright boxes and cylinders, a height field, and any water. A box marked cam is only there for the camera.
 export class World {
   constructor(L) { this.L = L; this.list = L.colliders.map((c, i) => ({ ...c, i, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), on: true })); this.H = L.height; this.ponds = L.ponds || (L.pond ? [L.pond] : []); }
   byId(id) { return this.list.find(c => c.id === id); }
@@ -8,9 +8,9 @@ export class World {
   // plan axes: a collider turned by a in plan has its long axis along (cos a, -sin a) in x,z
   local(c, x, z) { const dx = x - c.x, dz = z - c.z; return [dx * c.ca - dz * c.sa, dx * c.sa + dz * c.ca]; }
   inside(c, x, z, pad = 0) { if (c.t === 'c') return Math.hypot(x - c.x, z - c.z) < c.r + pad; const [u, v] = this.local(c, x, z); return Math.abs(u) < c.hw + pad && Math.abs(v) < c.hd + pad; }
-  floor(x, z, y, step = .36, pad = .1) { let f = this.ground(x, z), on = null; for (const c of this.list) if (c.on && c.z1 <= y + step && c.z1 > f && this.inside(c, x, z, pad)) { f = c.z1; on = c; } this.under = on; return f; }
+  floor(x, z, y, step = .36, pad = .1) { let f = this.ground(x, z), on = null; for (const c of this.list) if (c.on && !c.cam && c.z1 <= y + step && c.z1 > f && this.inside(c, x, z, pad)) { f = c.z1; on = c; } this.under = on; return f; }
   resolve(p, r, step = .36, tall = 1.35) { const hits = [];
-    for (let it = 0; it < 3; it++) for (const c of this.list) { if (!c.on || c.z1 <= p.y + step || c.z0 >= p.y + tall) continue;
+    for (let it = 0; it < 3; it++) for (const c of this.list) { if (!c.on || c.cam || c.z1 <= p.y + step || c.z0 >= p.y + tall) continue;
       if (c.t === 'c') { const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), m = c.r + r; if (d < m) { const n = d > 1e-4 ? [dx / d, dz / d] : [1, 0]; p.x = c.x + n[0] * m; p.z = c.z + n[1] * m; hits.push({ c, nx: n[0], nz: n[1] }); } continue; }
       const [u, v] = this.local(c, p.x, p.z), qx = Math.min(Math.max(u, -c.hw), c.hw), qz = Math.min(Math.max(v, -c.hd), c.hd); let du = u - qx, dv = v - qz, d = Math.hypot(du, dv);
       if (d >= r) continue; let nu, nv, push;

@@ -7,7 +7,7 @@ export class Cam {
   look(p, k = 1, dist = 2.1, side = .52) { this.focus = { p: p.clone(), k, dist, side }; }
   free() { this.focus = null; }
   hint(yaw) { if (!this.S.reduced) this.nudge = Math.max(-.34, Math.min(.34, wrap(yaw - this.yaw))); }     // a glance, never a grab
-  update(dt, now, p, face, speed, input, live) { const S = this.S, sens = .0024 * S.sens; if (live) { const lx = input.look.x * sens, ly = input.look.y * sens * (S.invert ? -1 : 1); this.yaw -= lx; this.pitch = Math.max(-.42, Math.min(1.05, this.pitch + ly)); if (lx || ly) this.nudge = 0; this.want = Math.max(2.1, Math.min(5.6, this.want + input.wheel * .002)); }
+  update(dt, now, p, face, speed, input, live) { const S = this.S, sens = .0024 * S.sens; if (live) { const lx = input.look.x * sens, ly = input.look.y * sens * (S.invert ? -1 : 1); this.yaw -= lx; this.pitch = Math.max(-.42, Math.min(1.05, this.pitch + ly)); if (lx || ly) this.nudge = 0; this.want = Math.max(this.lens?.min || 2.1, Math.min(this.lens?.max || 5.6, this.want + input.wheel * .002)); }
     if (this.nudge) { const s = this.nudge * Math.min(1, dt * 2.4); this.yaw += s; this.nudge -= s; if (Math.abs(this.nudge) < .003) this.nudge = 0; }
     if (live && S.follow && now - input.lastLook > 1.6 && speed > .6) { const d = wrap(face + Math.PI - this.yaw), a = Math.abs(d); if (a < 2.5) this.yaw += d * Math.min(1, dt * .75 * Math.min(1, speed / 3)); this.pitch = damp(this.pitch, .13, .5, dt); }
     const f = this.focus; this.fk = damp(this.fk, f ? f.k : 0, S.reduced ? 9 : 3.4, dt); const k = this.fk; this.low = damp(this.low, p.low || 0, 5, dt);

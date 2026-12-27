@@ -1,0 +1,8 @@
+// Two movers, one piano, no way in.
+export const area = 'borough', flags = { gap: 1, linen: 1, bo_in: 1, bo_open: 1, bo_gap: 1 }, at = 'heave';
+export default async ({ path, go, act, until, ok, ev, knock, face }) => {
+  await ok('there is a mark by the piano', path([[-11.6, -7.6], [-12.4, -8.6]], { near: .5 })); await face(-13.05, -8.9); await ok('nobody answers from here', knock(3).then(r => r === 'woke')); await ok('but something heard, upstairs', ev('G.routes.state("piano") === "heard"'));
+  await ok('there is a front door', path([[-11.9, -11.07], [-12.45, -11.07]], { near: .3 })); await ok('that opens', act('open')); await until('G.area.swings.flat_door.s.x > .7', 4); await ok('and stairs', path([[-13.5, -11.05], [-17.6, -11.05], [-17.75, -10.4]], { near: .35 })); await ok('and a room at the top', path([[-17.7, -9.7]], { near: .3 })); await ok('which is upstairs', ev('G.pl.p.y > 2.4'));
+  await ok('with a child in it', act('say hello')); await until('!G.talk.busy', 30); await ok('and a mark on the wall', go(-17.7, -9.05, { near: .3 })); await face(-18.4, -9.05); await ok('that joins', knock(1).then(r => r === 'joined')); await ok('the front of the house opens', until('G.area.swings.flat_L.to === 1', 12)); await ok('the piano fits', until('G.state.flags.bo_piano && !G.co', 160));
+  await ok('and has gone through the wallpaper', ev('G.area.N.piano.position.z > -5.4 && !G.area.N.flat_paper.visible')); await ok('into the archive', path([[-16.6, -8.4], [-15.6, -7.3]], { near: .35 })); await ok('so can she', act('climb through')); await ok('go', until('G.going?.id === "archive" || G.area?.id === "archive"', 20));
+};

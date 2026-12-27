@@ -4,6 +4,18 @@
    "Nell",
    "#a9c1ff"
   ],
+  "sundry": [
+   "Mr. Sundry",
+   "#ffcf8a"
+  ],
+  "sleeves": [
+   "Upstairs",
+   "#ffcf8a"
+  ],
+  "dot": [
+   "Dot, through the window",
+   "#b9e0d2"
+  ],
   "door": [
    "Behind the door",
    "#ffd9a0"
@@ -47,6 +59,190 @@
   "res": [
    "Somebody indoors",
    "#cbb8f0"
+  ],
+  "pell": [
+   "Pell",
+   "#c9e2d2"
+  ],
+  "brindle": [
+   "Dame Brindle",
+   "#ffb0a0"
+  ],
+  "morrow": [
+   "Morrow",
+   "#ffbf8f"
+  ],
+  "thimble": [
+   "Thimble",
+   "#f0d98a"
+  ],
+  "left": [
+   "Left",
+   "#e8c58f"
+  ],
+  "right": [
+   "Right",
+   "#d9b2a0"
+  ],
+  "post": [
+   "The signpost",
+   "#e6cf9a"
+  ],
+  "hatch": [
+   "Behind the hatch",
+   "#ffd9a0"
+  ],
+  "barrow": [
+   "Osk, with the barrow",
+   "#ff9a80"
+  ],
+  "heel": [
+   "Mrs. Heel",
+   "#ffd08a"
+  ],
+  "heave": [
+   "Heave",
+   "#c8b48a"
+  ],
+  "ho": [
+   "Ho",
+   "#ffb08a"
+  ],
+  "latch": [
+   "Corporal Latch",
+   "#b8cfe0"
+  ],
+  "tolley": [
+   "Mrs. Tolley",
+   "#f0b9a0"
+  ],
+  "courier": [
+   "The courier",
+   "#f3ead2"
+  ],
+  "town": [
+   "Somebody in the street",
+   "#e3cfae"
+  ],
+  "docket": [
+   "Miss Docket",
+   "#d9d0f0"
+  ],
+  "drawer": [
+   "A drawer",
+   "#c9b48a"
+  ],
+  "nine": [
+   "Number Nine",
+   "#ffe0a0"
+  ],
+  "sheep": [
+   "A bell-sheep",
+   "#f3e6cf"
+  ],
+  "lamb": [
+   "A very small bell-sheep",
+   "#fff3dc"
+  ],
+  "strolling": [
+   "Somebody strolling",
+   "#e3cfae"
+  ],
+  "guest": [
+   "A guest",
+   "#e6c0d8"
+  ],
+  "host": [
+   "The host",
+   "#ffc6a0"
+  ],
+  "gran": [
+   "Gran, on a bit of paper",
+   "#ffd9b0"
+  ],
+  "pike": [
+   "Mr. Pike",
+   "#a9d6d0"
+  ],
+  "lamplighter": [
+   "The lamplighter",
+   "#ffd98a"
+  ],
+  "knitter": [
+   "Mrs. Purl",
+   "#f0b9c8"
+  ],
+  "child": [
+   "Bobbin",
+   "#ffe08a"
+  ],
+  "pip": [
+   "Pip",
+   "#bfe0c4"
+  ],
+  "hob": [
+   "Hob, by the fire",
+   "#ffc48a"
+  ],
+  "ladle": [
+   "Mrs. Ladle",
+   "#ffb9a0"
+  ],
+  "spill": [
+   "Mr. Spill",
+   "#ffe0a0"
+  ],
+  "tuck": [
+   "Tuck",
+   "#bfe0c8"
+  ],
+  "crumb": [
+   "Crumb",
+   "#ffd0b0"
+  ],
+  "tack": [
+   "Mr. Tack, number four",
+   "#d8c8f0"
+  ],
+  "plain": [
+   "Miss Plain",
+   "#f0c0d0"
+  ],
+  "loop": [
+   "Auntie Loop",
+   "#e8c0e0"
+  ],
+  "haul": [
+   "The gentleman in the bath",
+   "#c8d0a8"
+  ],
+  "wardrobe": [
+   "The wardrobe",
+   "#c9b48a"
+  ],
+  "row": [
+   "Lantern Row",
+   "#ffd9a0"
+  ],
+  "mum": [
+   "Mum",
+   "#ffcfa0"
+  ],
+  "shy": [
+   "Behind its hands",
+   "#e6cf9a"
+  ],
+  "sleeper": [
+   "A very large head",
+   "#cdbf9a"
+  ],
+  "small": [
+   "Somebody small, indoors",
+   "#ffd9a0"
+  ],
+  "fish": [
+   "A stone fish",
+   "#b9d6dc"
   ]
  },
  "materials": {
@@ -119,14 +315,118 @@
   ],
   "shedside": [
    "Tools, talking among themselves."
+  ],
+  "glass": [
+   "A thin bright knock.",
+   "Tink. Somebody inside looks up from their tea.",
+   "It shivers, all the way to the corners."
+  ],
+  "brick": [
+   "A short, cool sort of knock.",
+   "The stone considers it.",
+   "Click. Click. It has heard that one before.",
+   "Solid all the way through, and rather proud of it."
+  ],
+  "boards": [
+   "A dry, friendly knock.",
+   "Toc. Toc. It has been a tree and it remembers.",
+   "Good solid nobody.",
+   "Something small on the other side moves over."
   ]
  },
  "ways": {
+  "street": [
+   "The last Friday of the summer holidays. 1989."
+  ],
+  "shop": [
+   "Mind the clock.",
+   "A bell, somewhere above the door."
+  ],
   "garden": [
    "Somebody is unlocking the garden."
+  ],
+  "maze": [
+   "Nine steps down. Or on a wet day, eight.",
+   "Pell is folding the map the wrong way, on purpose."
+  ],
+  "borough": [
+   "Mind the houses.",
+   "Somebody's lamps are being lit."
+  ],
+  "archive": [
+   "Quiet, please. Things are being remembered."
+  ],
+  "valley": [
+   "The road goes down into the lavender."
+  ],
+  "tram": [
+   "Hold tight."
+  ],
+  "palace": [
+   "A long flight of stairs, with some of it missing."
+  ],
+  "sea": [
+   "Salt, and something like old paper."
+  ],
+  "home": [
+   "The last block home."
   ]
  },
  "still": {
-  "garden": "Nell is still in the garden"
+  "street": "Nell is nearly home",
+  "shop": "Nell is still in the shop",
+  "garden": "Nell is still in the garden",
+  "maze": "Nell is still in the maze",
+  "borough": "Nell is in the Crooked Borough",
+  "archive": "Nell is looking something up",
+  "valley": "Nell is in the Valley of Bells",
+  "tram": "Nell is on the tram",
+  "palace": "Nell is in the Palace of Unfinished Dreams",
+  "sea": "Nell is at the edge of the sea",
+  "home": "Nell is nearly home"
+ },
+ "pal": {
+  "pell": [
+   [
+    [
+     "pell",
+     "I'm not lost. I'm between surveys."
+    ]
+   ],
+   [
+    [
+     "pell",
+     "One moves about so, being a place. I don't blame them. I only wish they'd write."
+    ]
+   ]
+  ],
+  "brindle": [
+   [
+    [
+     "brindle",
+     "Fit and ready. In that order, if there's a choice."
+    ]
+   ],
+   [
+    [
+     "brindle",
+     "I shan't sit. Well. Perhaps for a moment, in a ready sort of way."
+    ]
+   ]
+  ],
+  "morrow": [
+   [
+    [
+     "morrow",
+     "…Mm. Listen. Somebody's put a kettle on, two hills off."
+    ]
+   ],
+   [
+    [
+     "morrow",
+     "I'm here. I'm only being quiet at things."
+    ]
+   ]
+  ]
  }
 }

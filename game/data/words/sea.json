@@ -1,0 +1,242 @@
+{
+ "aims": {
+  "docket": "somebody’s writing, at the end of the pier, with a lamp on",
+  "ferry": "that’s the Row, out there. the ferry says please steer it yourself",
+  "steps": "it goes where I point it. there are steps in the middle of the Row",
+  "pike": "Mr. Pike, number three, first floor. he’s got something to say about it",
+  "back": "back to Miss Docket. if I put it there, I can take it out",
+  "lift": "up in the filing lift. then find Pell. he’s got a map from before",
+  "wait": "it has to be knocked for at both ends. the other one’s in the town",
+  "call": "Morrow, at the end of the pier, with his coat full of bottles",
+  "over": "they heard! back over the water",
+  "stop": "two slow, three quick. it’s coming from under the tram stop",
+  "arch": "straight on, past the tram stop, and through",
+  "gone": "they’ve gone home. up in the lift, then"
+ },
+ "arrive": [["nell", "It smells like the inside of a coat."]],
+ "arriveShut": [["nell", "“No exit. (Well, one.)”"]],
+ "frame": [["nell", "“Sea, with Nothing on It.”"]],
+ "frame2": [["nell", "…It's got something on it now."]],
+ "frame3": [["nell", "That's it. That's the Row. They're laying the table."]],
+ "lampsHear": "Six small notes, a long way out. One for each lamp.",
+ "docket1": [["docket", "One moment."], ["docket", "…Four million, one hundred and twelve thousand, eight hundred and six."], ["nell", "Is that me?"], ["docket", "That's the bear. He says to go in front. He's waiting for somebody."]],
+ "docket2": [["docket", "Name?"], ["nell", "Nell Vale. I'm looking for a street."], ["docket", "Lantern Row. One street, with people in it."], ["nell", "You've GOT it?"], ["docket", "It wouldn't go in the drawer."]],
+ "docket3": [["docket", "We tried it under L. It went out on the second night with its lamps on, and it's been out ever since. We wave."]],
+ "docket4": [["nell", "Can I go and see them?"], ["docket", "There's the ferry. You'll have to steer it yourself, I'm afraid. We did have a ferryman, but somebody came for him."], ["docket", "It was a lovely day."]],
+
+ "offer1": [["nell", "It was me. I put them here."], ["docket", "Yes."], ["nell", "You KNEW?"], ["docket", "It's in the book, Miss Vale. I thought you'd sooner find it out than be told it by a moth."]],
+ "offer2": [["docket", "“To be kept until its owner comes back for it.” And here you are. So I'm obliged to offer."], ["docket", "One signature, and it goes back in its box. It takes about a minute."]],
+ "offerPick": ["Yes. I want it back.", "What happens to everybody?", "Not yet."],
+ "offerWhat": [["docket", "They'd be yours."], ["nell", "What does that mean?"], ["docket", "I've never liked to ask."]],
+ "offerNo": [["docket", "Quite right. It's had seven years. It can have another minute."]],
+ "offerAgain": [["docket", "One signature. It takes about a minute."]],
+ "pellGoes": [["pell", "I'll go up ahead, Miss Vale. If it's coming home, somebody ought to be in."]],
+ "sign": [["docket", "Press hard. It's three copies."]],
+ "lid": [["docket", "Do hold the lid."], ["nell", "…Is that a road?"]],
+ "tilt": [["ladle", "The SOUP!"], ["spill", "Everybody hold on to a lamp!"], ["pike", "I TOLD you! I said she had a face like “home”!"], ["tuck", "Do it AGAIN!"]],
+ "tiltHear": "Every plate on the Row, all at once.",
+ "small": [["crumb", "Nell? It's getting small."], ["plain", "Hold hands. Everybody hold hands."]],
+ "stop": [["nell", "No. No! I don't want to KEEP them."]],
+ "stopPick": ["Put it back!", "Put it back. Please."],
+ "undo": [["nell", "I only wanted to be able to go round."]],
+ "settle": [["row", "Is it over?"], ["row", "Has anybody got my other shoe?"], ["row", "It's in the soup!"]],
+ "after": [["docket", "…Thank you. I never like that one."], ["nell", "It isn't mine."], ["docket", "No. The street belongs to the people who live on it. One can't lose somebody else's street."], ["nell", "Then what did I lose?"], ["docket", "It's on the second line. Nobody ever reads the second line."]],
+ "second": [["docket", "“The way there. One. In good condition.”"], ["nell", "The lost thing was the way there."], ["docket", "It isn't something one can pass over a counter."]],
+ "plan1": [["nell", "Then it went somewhere. It had another end. In the town."], ["brindle", "The cartographer has a map from before. He goes pink if one mentions it."], ["morrow", "…I've some of that tram stop left. The calling of it. There's always a drop in the bottom, with a voice."], ["morrow", "Goes a long way over water, a voice."]],
+ "plan2": [["thimble", "If there's a door, 'S a little one. I'll do little ones."], ["brindle", "I shall hold the boat."], ["nell", "You don't have to hold it. It's tied up."], ["brindle", "It is a boat. It wants holding."]],
+ "plan3": [["docket", "The lift goes up to the archive. It only takes things that have been decided."], ["nell", "I've decided."], ["docket", "Yes. It shows. You're standing quite differently."]],
+
+ "lift": [["nell", "Up, please."]],
+ "spy0": [["nell", "They're having soup. …They're ALL having soup."], ["nell", "Somebody's waving. I think it's at the soup."]],
+ "spy1": [["nell", "There's a man in pyjamas, at a window, looking at me through a telescope."], ["nell", "He's put his curtain across."]],
+ "spy2": [["nell", "There's the tram stop. There's a queue of nobody."]],
+ "spyBack": [["nell", "Just sea. …It's a very GOOD sea."]],
+ "liftNo": [[["nell", "It isn't going anywhere. I'm not sure it's plugged in."]], [["docket", "That's for things that have been decided, Miss Vale."]]],
+ "ferryPencil": "it goes where I point it. slowly",
+ "ferryOff": [["nell", "All right. Hello, boat."]],
+ "ferryGone": [[["nell", "It hasn't got anywhere to go now. It looks rather pleased."]]],
+ "roundAgain": [[["nell", "It's bringing us round again."]], [["nell", "The tide's got ideas."]]],
+ "brindleBoat": [["brindle", "Cast off! …That is what one says, I believe."]],
+ "morrowBoat": [["morrow", "…She sits lower with me in. She doesn't mind."]],
+ "pellBoat": [["pell", "I've put this down seven times as “sea, probably”. I shall have to take out “probably”."]],
+ "sunk": [["nell", "There's a road down there. With its lamps still up."]],
+ "sunkPal": { "pell": [["pell", "That's the old way out. It goes nowhere at both ends, now."]], "brindle": [["brindle", "Somebody ought to have marked it. With a flag. I have a flag."]], "morrow": [["morrow", "…Hear that? That's a road, being patient."]] },
+
+ "welcome": [["crumb", "It's HER!"], ["ladle", "So it is."], ["ladle", "…She's gone long."], ["spill", "They do that, if you leave them."], ["nell", "Hello. I'm…"], ["tuck", "We KNOW who you are."]],
+ "laid": [["ladle", "Sit down, dear, it's going cold. It's been going cold since nineteen eighty-two."], ["nell", "There's a place laid."], ["ladle", "That's yours. It's only the small spoon. We weren't expecting the rest of you."]],
+ "welcomePal": { "pell": [["ladle", "And Mr. Pell. You've got thin. Has nobody been folding you properly?"], ["pell", "I've been… between surveys, Mrs. Ladle."]], "brindle": [["ladle", "Dame Brindle. Nobody's touched your chair."], ["brindle", "I shan't sit. …Is it the green one?"]], "morrow": [["ladle", "Morrow! Mind the lamps. Mind the washing. Mind the… never mind, love, it was only a gutter."], ["morrow", "…It's good to hear you all."]] },
+ "pike1": [["pike", "No!"], ["nell", "I haven't said anything."], ["pike", "You were going to say “home”. I can always tell. It's got a face, that word."]],
+ "pike2": [["pike", "Seven years I've fished out of this window. In my pyjamas. Do you know what you can catch from a window in a TOWN?"], ["nell", "A cold?"], ["pike", "The TRAM."]],
+ "pike3": [["pike", "And it's all in order. Stamped! Somebody very small went to a great deal of trouble to put us here."], ["nell", "Somebody put you here on purpose?"], ["pike", "Stand still. I'm sending it down."]],
+ "receipt": "Lost Property Office. Received for safe keeping: ONE STREET, WITH PEOPLE IN IT. From Nell Vale, age 8. And a thumb. And four more thumbs, that wanted to be in it too.",
+ "after1": [["nell", "That's my writing."], ["nell", "It was me. I did it."], ["nell", "They were pulling Gran's house down, and somebody said that everything you leave there is kept for ever."]],
+ "after2": [["ladle", "You were eight, dear. You put us somewhere safe. It isn't everybody who'd think of it."], ["nell", "Weren't you cross?"], ["spill", "Oh, yes. For about a week."], ["crumb", "I was cross till WEDNESDAY."], ["pike", "I'm still cross! I'm cross in case you undo it!"]],
+ "after3": [["loop", "I shouldn't mind a look at the town. I've left something on."], ["nell", "It's my name on it. I could ask for you back."], ["ladle", "You could ask, dear. Finish your soup."]],
+
+ "call1": [["nell", "Do you think they'll hear it?"], ["morrow", "…They'll hear it. It's whether they'll know it's for them."]],
+ "callCaption": "Lantern Row! Change here for home!",
+ "call2": [["nell", "Nothing."], ["morrow", "Wait. …It's got to get there."]],
+ "answerHear": "Every lamp on the Row, up and down. Then all the windows. Then the road.",
+ "call3": [["nell", "They've put EVERYTHING on."], ["morrow", "…Mm. They knew it was for them."]],
+ "land2": [["ladle", "We heard! We've all got our hats on."], ["loop", "I've got my egg."], ["pike", "I am NOT going. I'm only standing near a tram stop."]],
+ "taps": [["crumb", "It's coming from under the SEAT."], ["tack", "Is it the post?"], ["nell", "No. It's the town."]],
+ "tapsAgain": [[["ladle", "Well, go on, dear. Somebody's knocking."]], [["tuck", "It's under there. It tickles your feet."]], [["spill", "Two slow, three quick. That's one of ours, that is."]]],
+ "join1": [["spill", "The boards! Look at the boards!"], ["row", "It's THERE! It's been there the whole TIME!"]],
+ "join2": [["tack", "That's our road. That's our ROAD."], ["loop", "Is that my kitchen light?"], ["pike", "…Is that a small boy? With a bun?"]],
+ "join3": [["nell", "Come on, then."], ["ladle", "You first, dear. We only live here. It's you that's got the way."]],
+ "goOn": [[["ladle", "Straight on, love. We'll be right behind you. We'll be the noise."]], [["spill", "Off you go. I'll see to the lamps."]]],
+ "notYet": [["nell", "Hollow. Like a door with nobody behind it yet."]],
+ "boards": [[["nell", "“Everywhere else.” It's been boarded up from the other side."]], [["nell", "I can smell toast. Through a wall, in the middle of the sea."]]],
+
+ "people": {
+  "hob": [
+   { "if": "se_f_brolly !se_g_brolly", "say": [[["hob", "Is that… Nine YEARS I've waited for that."], ["hob", "It's not mine, mind. Mine was black."], ["hob", "This is better. This one's had adventures."]]], "set": "se_g_brolly" },
+   { "if": "!clue:receipt", "say": [[["hob", "Come in by the fire. It's not mine. I found it."], ["nell", "What are you waiting for?"], ["hob", "An umbrella. It'll come. Everything does, if you don't look straight at it."]], [["hob", "Did you lose something, or are you stopping?"], ["nell", "A street."], ["hob", "Ah. The big one. You can smell it from here, Thursdays. Onions."]], [["hob", "It's only what people put down for a moment, the tide. They're ever so many moments."]], [["hob", "I've a cousin in gardens. He says it's all go up there."]]] },
+   { "if": "!plan", "say": [[["hob", "You found it, then. You've soup on your sleeve."], ["nell", "It's mine. I mean, it was me that lost it."], ["hob", "Well, that's the best sort of person to find it."]], [["hob", "I've stopped looking for things I lost. I just say how do you do to them when they come past."]]] },
+   { "if": "!back", "say": [[["hob", "If they go home, I'll miss the lamps. It's like having a shelf with something on it."]], [["hob", "I shall wave. I've been practising, in case."]]] },
+   { "say": [[["hob", "I could hear them cheering from here."], ["hob", "It's a good big sea without it. I'm having it to myself till Tuesday."]]] }
+  ],
+  "docket": [
+   { "if": "!clue:receipt", "say": [[["docket", "It's tied up at the end. It goes where you point it, and it isn't in a hurry."]], [["docket", "I'm two hundred years behind. I do the recent ones first, while people still want them."]], [["docket", "The shop sends me everything at closing. Tonight it's closing for good, so I've sharpened a second pencil."]]] },
+   { "if": "!plan", "say": [[["docket", "Whenever you like, Miss Vale."]]] },
+   { "if": "!heard:lantern", "say": [[["docket", "The lift's just behind me. Mind the drawer. It bows."]], [["docket", "I've moved your card from “Lost” to “Out”. It's a small step, but one likes to be ready."]]] },
+   { "if": "!back", "say": [[["docket", "I've ruled the line. I haven't written on it yet. I don't like to presume."]], [["docket", "In all my time, nobody's come back for the way there. They only ever want the things."]]] },
+   { "say": [[["docket", "“Returned.” I've blotted it twice."], ["docket", "Nobody tells you how quiet it will be. I may have a biscuit."]]] }
+  ],
+  "ladle": [
+   { "if": "se_call !route:lantern", "say": [[["ladle", "Nobody's washed up. I don't care. I've waited seven years to say that."]], [["ladle", "My sister won't know me. It isn't her fault. It's the distance."], ["nell", "She's still doing corners."], ["ladle", "…Is she? Good. Somebody's got to."]]] },
+   { "if": "!clue:receipt", "say": [[["ladle", "It's onion. It's always been onion. I started it the night we came, and nobody's let me stop."]], [["ladle", "I've a sister in the town, does sandwiches. We don't fall out. She does corners and I do soup."]], [["ladle", "Have a word with Mr. Pike, dear. He's been composing himself since he saw the boat."]]] },
+   { "say": [[["ladle", "You get used to a sea. It's like having a very big hall."]], [["ladle", "Half of us would go tomorrow. Half of us have put up shelves."], ["nell", "Which half are you?"], ["ladle", "I've put up a shelf I could take down."]], [["ladle", "Mind how you go, love. And mind how you come back."]]] }
+  ],
+  "spill": [
+   { "if": "se_call !route:lantern", "say": [[["spill", "I've polished them. All six, and the one on the mast. I want my brother to see them properly."]]] },
+   { "say": [[["spill", "They come on by themselves, you know. Ten past, every night. I used to do it with the pole."], ["spill", "Now I only go round after them and say well done."]], [["spill", "What I think is, somebody's lighting them. Somewhere there's a man with a pole, and nothing on the end of it."], ["nell", "There is. He does eight."], ["spill", "…Is he eating?"]], [["nell", "It's only six houses."], ["spill", "Number seven's the tram stop. It's very small, but it gets its own post."]], [["spill", "We're twins. He's the tall one."], ["nell", "Which are you?"], ["spill", "The other tall one."]]] }
+  ],
+  "tuck": [
+   { "if": "se_call !route:lantern", "say": [[["tuck", "Is there a hill? I've forgotten hills. Do they go up or down?"], ["nell", "Both."], ["tuck", "BOTH!"]]] },
+   { "say": [[["tuck", "You used to be littler than us."], ["nell", "Did I?"], ["tuck", "You cheated at hopscotch."], ["nell", "…I did. I hopped on the lines."]], [["tuck", "If you look straight down you can see the road. It goes for miles. It's got a fish in it, waiting for a tram."]], [["tuck", "I had a cousin who was the same size as me. I bet he still is. I bet he's CHEATED."]]] }
+  ],
+  "crumb": [
+   { "if": "se_call !route:lantern", "say": [[["crumb", "I'm bringing my gull."], ["nell", "Which one's yours?"], ["crumb", "I haven't decided."]]] },
+   { "say": [[["crumb", "We do a boat every night. With a candle. It's for the town."], ["nell", "Does it get there?"], ["crumb", "Not YET."]], [["crumb", "Mr. Haul came to tea in his bath. We had to carry him in."]], [["crumb", "What's it like, being long?"], ["nell", "You bang your head on things."], ["crumb", "I'd like that."]]] }
+  ],
+  "tack": [
+   { "if": "se_call !route:lantern", "say": [[["tack", "I've told everybody I'm not excited. I've told the door."]]] },
+   { "if": "met:courier !se_tack", "say": [[["nell", "Are you number four? There's a courier in the town with a parcel for you."], ["tack", "For ME?"], ["tack", "What colour's the string?"], ["nell", "I didn't look."], ["tack", "No. No, don't tell me. I've waited this long."]]], "set": "se_tack" },
+   { "say": [[["tack", "Is that the post?"], ["nell", "No, it's me."], ["tack", "Oh. Well done."]], [["tack", "Number four. I'm expecting a parcel. “Any day now”, it said."], ["nell", "When was that?"], ["tack", "August."]], [["tack", "I keep the scissors on me. You don't want to be looking for the scissors on the DAY."]]] }
+  ],
+  "plain": [
+   { "if": "se_f_wool !se_g_wool", "say": [[["plain", "Oh, you've found the END! I've been knitting towards that since Wednesday."], ["plain", "Now I can stop. …I shall just finish the row."]]], "set": "se_g_wool" },
+   { "if": "se_call !route:lantern", "say": [[["plain", "Four hundred letters, all answered, all in a sack. If there's a road, there's a postbox."]]] },
+   { "say": [[["plain", "People post things through a little gate somewhere, and Mr. Pike has them up on the line, Tuesdays."], ["plain", "I answer them. It's only manners."], ["nell", "What do they say?"], ["plain", "Mostly “Is anybody there”. So I say yes, thank you, and how are you."]], [["plain", "I did the mast to keep it warm. Then I couldn't find the end to stop."]], [["plain", "I'm Plain. My sister's Purl. She married it."]]] }
+  ],
+  "loop": [
+   { "if": "se_call !route:lantern", "say": [[["loop", "I shall just pop back with this egg, and then I'll come and say goodbye properly."]]] },
+   { "say": [[["loop", "I can't stop. I only came round the corner for an egg."], ["nell", "How long ago?"], ["loop", "Ooh. It'll have boiled over by now."]], [["loop", "They'll have done me a bowl. They always do one too many."], ["nell", "They do. They still do."], ["loop", "…Do they? Every night?"]], [["loop", "I've been borrowing this egg since 1982. I keep thinking, I'll go in a minute."]]] }
+  ],
+  "pike": [
+   { "if": "se_f_boot !se_g_boot", "say": [[["nell", "Is this your boot?"], ["pike", "It is. I threw that at a gull. He threw it back. I moved."], ["pike", "Leave it on the step. I'm not saying thank you. I'm saying it loudly to myself, up here."]]], "set": "se_g_boot" },
+   { "if": "se_call !route:lantern", "say": [[["pike", "I'm not going. Somebody has to stay and tell the gulls."]], [["pike", "There's a boy in that town who fishes with BUNS. Seven years of buns. Stale!"], ["pike", "I want a word with that boy."]], [["pike", "If there was a window. On a corner. Over a bit of water. I'm not saying there is."]]] },
+   { "if": "clue:receipt", "say": [[["pike", "I've got my chair, I've got my rod, I've got a gull who hates me. What's a town got?"]], [["pike", "Somebody keeps sending buns down my line. On a string, with a bow. I've never been so insulted. I had to eat it."]], [["pike", "I tied him a nice bow and sent it up. He's sent it back RUDE. He's talented, I'll say that."]], [["pike", "Go on, then, ask her for us back! See if I lean!"]]] },
+   { "say": [[["pike", "Seven good years."]]] }
+  ],
+  "haul": [
+   { "if": "back", "say": [[["haul", "They said was I coming. I said I'll just finish my bath."]]] },
+   { "if": "heard:lantern", "say": [[["haul", "Is there a road yet?"], ["nell", "Nearly."], ["haul", "Only this is for number two. I've got it in the book."]]] },
+   { "say": [[["haul", "Evening. Mind the paintwork."], ["nell", "Are you all right?"], ["haul", "I'm in removals. I was taking this to number two, and the road went."], ["nell", "When was that?"], ["haul", "Seven years in August. I thought, well. I'll wait."]], [["haul", "You couldn't pass the soap. It went round the back in the spring."]], [["haul", "I've two cousins with a piano. I expect they've got it in by now."]]] }
+  ]
+ },
+ "knocked": {
+  "hob": [["hob", "Come in! …It's all in, really."]], "docket": [["docket", "Next! Oh. You are next. How satisfactory."]], "ladle": [["ladle", "It's only soup, love, you don't have to knock."]], "spill": [["spill", "Mind the wick."]], "tuck": [["tuck", "Who's there?"], ["nell", "Nell."], ["tuck", "Nell who?"]], "crumb": [["crumb", "I'm not a DOOR."]], "tack": [["tack", "PARCEL? …Oh."]], "plain": [["plain", "One moment, I'm counting."]], "loop": [["loop", "Mind the egg!"]], "haul": [["haul", "Occupied."]]
+ },
+ "doors": [
+  [[["row", "Everybody's at supper!"]], [["row", "Still at supper!"]]],
+  [[["row", "It's open! It's always open."], ["row", "There's nobody in. I'm only next door, shouting."]]],
+  [[["pike", "I can SEE you!"]], [["pike", "I'm not in! I'm at the window!"]]],
+  [[["tack", "It's HERE! It's… oh. It's you. Do that again tomorrow, would you? I enjoyed it."]]],
+  [[["nell", "“Gone fishing.” There's an arrow. It points at the front step."]]],
+  [[["nell", "That's Gran's front. We never used the front. The front was for doctors."]]]
+ ],
+ "fish": {
+  "boot": [["nell", "A boot. There's a fish in it. …A very small fish."], ["nell", "Sorry. You go back. I'll keep the boot."]],
+  "wool": [["nell", "A ball of wool. The other end goes off under the water."], ["nell", "Somebody's PULLING it."]],
+  "kite": [["nell", "A kite. It's had a wonderful time. You can tell by the elbows."]],
+  "bottle": [["nell", "There's a note in it. “Dear Finder, is this your bottle?”"], ["nell", "That's all it says."]],
+  "cup": [["nell", "“Second Prize.” Somebody threw that quite a long way."]],
+  "alarm": [["nell", "It's set for five to eight."], ["nell", "It isn't ringing. It's sort of… holding its breath."]],
+  "brolly": [["nell", "An umbrella, the wrong way up. Something's been living in it."], ["nell", "It's moved out. It's swept."]],
+  "ladder": [["nell", "A ladder. Somebody must still be up there."]],
+  "jar": [["nell", "“Saturday afternoon. 1979.” It's about half full."]],
+  "case": [["nell", "It's all packed. Seven shirts, a bucket and a spade."], ["nell", "They never went. Or they never came back. I hope it was that one."]]
+ },
+ "fishPal": {
+  "boot": { "brindle": [["brindle", "He'll want a word with whoever's in charge of boots."]] },
+  "cup": { "brindle": [["brindle", "Second is a perfectly good place to stand. One can see the first from there."]] },
+  "jar": { "morrow": [["morrow", "…Don't open it out here. It would all be gone by teatime."]] },
+  "bottle": { "pell": [["pell", "One does like to be asked."]] },
+  "ladder": { "pell": [["pell", "I had that down as a bridge. I've had several people complain."]] },
+  "case": { "thimble": [["thimble", "'S a better bucket than my bucket."]] },
+  "alarm": { "morrow": [["morrow", "…It's not broken. It's being kind to somebody."]] }
+ },
+ "bump": {
+  "piano": [[["nell", "Sorry!"]], [["nell", "It's in tune. It's just very surprised."]]],
+  "clock": [[["nell", "Sorry. …What time do you make it?"]]],
+  "bed": [[["nell", "There's a sheep in that bed."], ["nell", "It must have counted itself."]], [["nell", "Shh. Go round."]]],
+  "chair": [[["nell", "After you."]]],
+  "wardrobe": [[["wardrobe", "Occupied!"], ["nell", "Sorry!"]], [["wardrobe", "I SAID."]]],
+  "bath": [[["haul", "Steady! There's a gentleman in this."]], [["haul", "You'll have the taps off."]]],
+  "lamp": [[["nell", "Sorry, lamp."]]],
+  "row": [[["row", "Who's that? Is that the tide?"], ["nell", "It's me! I'm parking!"]]],
+  "pier": [[["nell", "That's the pier. That was there before."]]],
+  "heap": [[["nell", "Sorry, everything."]]]
+ },
+ "bumpHear": { "piano": "A big soft chord, from underneath.", "clock": "It strikes a quarter to something, and thinks better of it.", "wardrobe": "Hangers.", "bed": "Springs, and a small bell." },
+ "knockAfloat": { "piano": [["nell", "Middle C. It's hollow, all the way down to the sea."]], "wardrobe": [["wardrobe", "Occupied!"], ["nell", "Who's in there?"], ["wardrobe", "Coats."]], "clock": [["nell", "It knocked back. …No. It was only ticking."]], "bed": [["nell", "I'm not waking it up. You wake it up."]], "chair": [["nell", "Nobody's in. It's still warm, though."]] },
+
+ "things": {
+  "heap1": [[["nell", "“Best foot. Left.”"]], [["nell", "Somebody's had the wheel off a pram. And somebody else has had the pram."]], [["nell", "A tin of buttons. A tin of keys. A tin of tins."]]],
+  "heap2": [[["nell", "It's all things that people meant to come back for."]], [["nell", "There's a chair here with somebody's dent still in it."]]],
+  "frame": [[["nell", "“Sea, with Nothing on It.” Artist not known."], ["nell", "Somebody's crossed out “Nothing” and written “Soup”."]]],
+  "gloves": [[["nell", "They're all left hands."], ["nell", "Every time there's a wind they wave at the shop."]]],
+  "fire": [[["nell", "It's burning a sledge, half a cello, and somebody's homework."]], [["nell", "The kettle's got a label on. “Kettle. Found singing.”"]]],
+  "cabinet": [[["nell", "“Names, on the tip of the tongue. M to P.”"]], [["nell", "“Balls, over the fence.” It's four whole drawers."]], [["nell", "“Last words, in arguments. Thought of on the stairs.”"]], [["nell", "“Friday afternoons.” Somebody's put a cushion in with them."]]],
+  "bear": [[["nell", "“Queue (one bear).” He's got his ticket ready."]], [["nell", "I hope they come soon."], ["docket", "He isn't worried. He's told me what they're like."]]],
+  "ledger": [[["nell", "“One street, with people in it.” That's my writing. I couldn't do my g's."]]],
+  "sign": [[["nell", "“Ferry. Please steer it yourself.”"]]],
+  "gull": [[["nell", "“Do not feed. He has a card for it.”"]]],
+  "tea": [[["nell", "Somebody's sat here every night, looking out. There's a ring from the cup."]]],
+  "mast": [[["nell", "It's got a jumper on. With a pocket."]], [["nell", "It goes all the way up. She must have used a ladder. Or a very long needle."]]],
+  "table": [[["nell", "Twenty-four places. And a small spoon."]], [["nell", "Somebody's written “sea” on the salt, so you know which one it is."]]],
+  "gran": [[["nell", "That's Gran's side door."], ["nell", "Somebody's kept the step swept. There hasn't been anybody to sweep it for."]], [["nell", "There's the pencil. That's me at four. That's me at eight. It's got a whole lot of door left over."]]],
+  "gransh": [[["nell", "It's shut. It isn't locked. It's just… not the right way round, from here."]]],
+  "bench": [[["nell", "It faces the wrong way. You can't see anything from it but sea."], ["nell", "…Oh. I see."]]],
+  "stop": [[["nell", "“Next tram: in a bit.” Somebody's dusted it."]], [["nell", "There's a timetable. It only says “soon”, but it says it eleven times."]]],
+  "rail": [[["nell", "The rails go along the front, and then they go in the sea."]]],
+  "boat": [[["nell", "“F to H.” Ferns, ferrets, fêtes, fog."]]]
+ },
+ "pal": {
+  "pell": [
+   { "if": "in:sea", "say": [[["pell", "I'm quite all right. I'm looking at the horizon. It's the only thing out here that's where I put it."]], [["pell", "You steer very like you did everything else. With your tongue out."]]] },
+   { "if": "in:row", "say": [[["pell", "Seven editions, I've left a space for this. It's a good deal bigger than the space."]], [["pell", "I had my own hook in number five. …It's still there. It's still got my hat on."]]] },
+   { "say": [[["pell", "I never drew this. One doesn't like to be the person who writes “the end” on things."]], [["pell", "My good pen is in there somewhere. I can feel it running out."]]] }
+  ],
+  "brindle": [
+   { "if": "heard:lantern in:pier", "say": [[["brindle", "Ferry present. Ferry correct. I've been holding it since you left."], ["nell", "Didn't you sit down?"], ["brindle", "I inspected the cushion."]], [["brindle", "All aboard is what one says when one is ready. I am ready."]]] },
+   { "if": "in:sea", "say": [[["brindle", "Water on all sides. We have it surrounded."]], [["brindle", "I'm not seasick. I'm made of pear. It's the sea I worry about."]]] },
+   { "if": "in:row", "say": [[["brindle", "That's my chair. The green one. They've kept it folded."]], [["brindle", "Seven years at supper! And not one speech."]]] },
+   { "say": [[["brindle", "No railings, no usher, and a bear in the queue. I've made a note."]], [["brindle", "Shall I ask the lady for the street? I could be quite firm. I could be firm from over here."]]] }
+  ],
+  "morrow": [
+   { "if": "in:sea", "say": [[["morrow", "…Listen. That's forks. That's six people being told to mind the soup."]], [["morrow", "The sea's not making a noise. It's just breathing through its mouth."]]] },
+   { "if": "in:row", "say": [[["morrow", "…I'd forgotten the sound of it. I thought I hadn't. I'd got the spoons wrong."]], [["morrow", "I won't sit. I sat on that bench once. You can still see where the bench was."]]] },
+   { "say": [[["morrow", "…All this. And it's hardly making a sound. It's on its best behaviour, in case somebody comes."]], [["morrow", "There's a rattle in there somewhere, still going. Very slowly. …Hello, you."]]] }
+  ]
+ },
+ "remarks": {
+  "pell": { "heaps": [["pell", "Everything that anybody ever put down for a moment. …I'd wondered where my good pen was."]], "stop": [["pell", "“Lantern Row.” I've written that seven times and rubbed it out."]] },
+  "brindle": { "heaps": [["brindle", "Nobody has STACKED any of this."]], "fire": [["brindle", "A fire. On a pier. In a drawer. I shall stand near it with a bucket, in a friendly way."]] },
+  "morrow": { "heaps": [["morrow", "…Mm. It's very quiet, for so many things."]], "stop": [["morrow", "…There's something under that. Asleep. Two slow, three quick."]] },
+  "thimble": { "heaps": [["thimble", "'S like my pockets."]], "desk": [["thimble", "She's got a drawer for ME. I looked. 'S empty. 'S nice of her."]], "table": [["thimble", "I lived under that stair. That one. Number two."]] }
+ },
+ "places": { "heaps": "what the tide brought", "frame": "sea, with something on it", "fire": "a fire (found)", "desk": "Miss Docket, and a bear", "berth": "ferry", "table": "supper", "pike": "Mr. Pike (up)", "stop": "number seven", "gran": "Gran’s side", "arch": "everywhere else" }
+}

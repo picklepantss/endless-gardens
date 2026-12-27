@@ -1,10 +1,19 @@
 {
-  "comment": "Every sound in the garden is synthesised by src/audio.js. To replace one, put a file in game/audio/ and give its name here. A slot left null uses the synthesised sound. See docs/AUDIO_SLOTS.md.",
+  "comment": "Every sound in the kingdom is synthesised by src/audio.js and src/music.js. To replace one, put a file in game/audio/ and give its name here. A slot left null uses the synthesised sound. See docs/AUDIO_SLOTS.md.",
   "slots": {
-    "music.garden": null, "amb.garden": null,
-    "knock.wood": null, "knock.stone": null, "knock.metal": null, "knock.clay": null, "knock.hedge": null, "knock.cloth": null, "knock.lawn": null, "knock.water": null,
-    "reply.tap": null, "reply.scrape": null, "reply.far": null, "rim.appear": null, "route.join": null,
-    "tray.rattle": null, "tray.lift": null, "door.stone": null, "door.wood": null, "shutter": null,
-    "step.paving": null, "step.lawn": null, "step.wood": null, "crawl": null, "climb": null, "leaf": null, "pot.move": null, "paper": null, "eye": null, "vane": null, "peep": null, "giggle": null, "flap": null
+    "music.street": null, "music.shop": null, "music.garden": null, "music.maze": null, "music.borough": null, "music.archive": null, "music.valley": null, "music.tram": null, "music.palace": null, "music.sea": null, "music.home": null, "music.credits": null,
+    "music.photo": null, "music.party": null, "music.gran": null, "music.undo": null, "music.plan": null, "music.return": null, "music.chase": null,
+    "amb.street": null, "amb.shop": null, "amb.garden": null, "amb.maze": null, "amb.borough": null, "amb.archive": null, "amb.valley": null, "amb.tram": null, "amb.palace": null, "amb.sea": null, "amb.home": null, "amb.credits": null,
+    "knock.wood": null, "knock.stone": null, "knock.metal": null, "knock.clay": null, "knock.hedge": null, "knock.cloth": null, "knock.lawn": null, "knock.water": null, "knock.glass": null, "reply.tap": null, "reply.scrape": null, "reply.far": null, "rim.appear": null, "route.join": null, "fits": null,
+    "step.paving": null, "step.lawn": null, "step.wood": null, "crawl": null, "climb": null, "paper": null, "pick": null, "squeak": null, "rummage": null,
+    "hum.a": null, "hum.b": null, "hum.c": null, "far.call": null,
+    "shopbell": null, "lampon": null, "string": null, "clocktick": null, "boxopen": null, "keys": null,
+    "tray.rattle": null, "tray.lift": null, "door.stone": null, "door.wood": null, "shutter": null, "leaf": null, "pot.move": null, "eye": null, "vane": null, "peep": null, "giggle": null, "flap": null, "pin": null, "unstitch": null, "gate.iron": null, "stair.lift": null, "stair.put": null, "shy.door": null, "barrow": null, "hedge": null, "signpost": null, "bolt": null, "town.door": null, "grit": null, "steam": null, "window": null,
+    "piano.bump": null, "piano.note": null, "piano.whole": null, "line.pulley": null, "chop": null, "paper.flap": null, "paper.unfold": null, "stamp": null, "march": null, "drumroll": null, "salute": null, "padlock": null, "hanger": null, "sash": null, "steam.iron": null, "crate": null,
+    "drawer.slide": null, "drawer.shut": null, "drawer.many": null, "cabinet.open": null, "card.flip": null, "ladder": null,
+    "bell.tower": null, "sheep.bell": null, "sheep.baa": null, "bridge.grow": null, "bridge.creak": null, "bottle.open": null, "bottle.cork": null, "bottle.catch": null, "tram.bell": null, "tram.breath": null, "tram.shy": null, "tram.start": null, "tram.stop": null, "lamp.lid": null, "laugh.small": null,
+    "model.turn": null, "window.slide": null, "stair.deliver": null, "candle.light": null, "party.blower": null, "kettle": null, "cup": null, "tea.pour": null, "pencil": null, "house.unfold": null,
+    "splash": null, "ferry.start": null, "rope": null, "buoy": null, "reel": null, "street.tilt": null, "road.curl": null, "shout.many": null, "street.settle": null, "lamp.on": null, "milk": null, "mum.door": null,
+    "tram.run": null, "ferry.run": null, "sea.wash": null, "iron.steam": null, "ladder.roll": null, "stream": null, "crowd": null
   }
 }

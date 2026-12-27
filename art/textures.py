@@ -358,6 +358,9 @@ def eye(name, scl, scl2, i1, i2, pup, ri, rp, stretch=1.0, seed=1):
 if want('eyes'):
     eye('eye_crew', '#f8e7ac', '#c9964f', '#d98a3a', '#7a3a22', '#180d10', .56, .19, 1.75, 5)
     eye('eye_misc', '#f3efdc', '#a9b8a4', '#7fb3a8', '#2b4f58', '#10151c', .54, .24, 1.0, 9)
+    eye('eye_soft', '#f3e6cf', '#c4a284', '#8a5530', '#46261a', '#130a08', .70, .36, 1.0, 12)          # kind ones: mostly pupil
+    eye('eye_bird', '#f7dc8a', '#d08a3a', '#f0b548', '#b0521f', '#140c0c', .74, .33, 1.0, 21)          # round, orange, and offended
+    eye('eye_old', '#f4ead2', '#b7a98e', '#9cb2a0', '#4f6660', '#141414', .56, .22, 1.0, 31)          # pale with reading
 
 # ------------------------------------------------------------ autumn: the polite trees
 BL = L('#f7c795', '#efa583', '#df8a72', '#f4bca6', '#d9805a', '#fbdfb4')
@@ -371,5 +374,39 @@ if want('c_blossom'):
         def wgt(p): return 1.0 if math.hypot(p[0] - .5, p[1] - .5) + .09 * math.sin(6 * math.atan2(p[1] - .5, p[0] - .5)) < .36 else 0
         add_leafset('l', leaves(rng, 900, .1, BL, (-.12, 0), .7, False, weight=wgt, aspect=.7), m)
     card('c_blossom', b)
+
+# ------------------------------------------------------------ towns and rooms
+def courses(rows, per, seed, stagger=.5, warp=.010, jog=.05):
+    """rows of blocks. returns distance to the nearest joint (0..1 of the tile), an id per block, and where we are inside it"""
+    X, Y = np.meshgrid(np.arange(S) / S, np.arange(S) / S); r = np.random.default_rng(seed); wx = (spectral(S, 2.2, 2, 50, seed + 1) - .5) * warp; wy = (spectral(S, 2.2, 2, 50, seed + 2) - .5) * warp
+    v = (Y + wy) * rows; row = np.floor(v).astype(int) % rows; u = (X + wx) * per + (row % 2) * stagger + r.normal(0, jog, rows)[row]; k = np.floor(u).astype(int) % per; fu, fv = u % 1, v % 1
+    return np.minimum(np.minimum(fu, 1 - fu) / per, np.minimum(fv, 1 - fv) / rows), row * per + k, fu, fv
+step_ = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+if want('brick'):          # a tile is 1.2 m. pale enough to be painted red, or yellow
+    d, who, fu, fv = courses(16, 6, 201); r = np.random.default_rng(202); grain = spectral(S, 1.3, 4, 340, 203); blot = spectral(S, 2.6, 1, 16, 204); e = step_(.0025, .0075, d + (grain - .5) * .006); pal = np.array(L('#d2ad92', '#c09a80', '#dcbca2', '#b28b74', '#cfa283', '#c7a998')); N_ = 96
+    burnt = (r.random(N_) < .07)[who]; col = pal[r.integers(6, size=N_)][who] * (.78 + .40 * grain[..., None]) * (.82 + .34 * blot[..., None]); col = np.where(burnt[..., None], col * .62, col); mortar = hexc('#cdbda4') * (.70 + .5 * grain[..., None]); chipd = np.clip((spectral(S, 1.9, 10, 90, 205) - .66) * 9, 0, 1)
+    height_render('brick', e * (.62 + .2 * r.random(N_)[who]) + (grain - .5) * .16 - chipd * .22 * e, mix(mortar, col, e[..., None]), .020, kuw=3, key=2.0, fill=.8, keyc=(1, .96, .9), fillc=(1, .95, .9))
+if want('boards'):         # a tile is 1 m: five boards, run lengthways up the picture
+    X, Y = np.meshgrid(np.arange(S) / S, np.arange(S) / S); r = np.random.default_rng(211); n = 5; ri, fi, st = wood(212); k = np.floor(X * n).astype(int) % n; fu = (X * n) % 1; cut = r.random(n)[k]; dy = np.abs(((Y - cut + .5) % 1) - .5); who = k * 2
+    sh = r.integers(0, S, n * 2)[who]; iy = (np.arange(S)[:, None] + sh) % S; ix = np.arange(S)[None].repeat(S, 0); ri, fi, st = ri[iy, ix], fi[iy, ix], st[iy, ix]; d = np.minimum(np.minimum(fu, 1 - fu) / n, dy); e = step_(.0015, .006, d); v = .60 + .20 * (ri - .5) + .46 * (fi - .5) + .30 * (st - .5); wear = spectral(S, 2.6, 1, 10, 213)
+    col = np.stack([v, v * .93, v * .84], -1) * r.uniform(.80, 1.14, n * 2)[who][..., None] * (.82 + .36 * wear[..., None]); nail = np.exp(-(((fu - .22) / n) ** 2 + (dy - .025) ** 2) / .0045 ** 2) + np.exp(-(((fu - .78) / n) ** 2 + (dy - .025) ** 2) / .0045 ** 2); col = mix(col, np.ones(3) * .10, np.clip(nail, 0, 1)[..., None] * .8)
+    height_render('boards', e * (.6 + .25 * r.random(n * 2)[who]) + (fi - .5) * .18 + (ri - .5) * .1, mix(np.array([.055, .035, .025]), col, e[..., None]), .016, kuw=3, brush=.8, key=2.0, fill=.8, keyc=(1, .97, .92), fillc=(1, .96, .9))
+if want('paper'):          # wallpaper: eight stripes and a sprig, put up by somebody's grandmother and never regretted
+    X, Y = np.meshgrid(np.arange(S) / S, np.arange(S) / S); n = 8; w = (spectral(S, 2.4, 1, 30, 221) - .5) * .006; fu = ((X + w) * n) % 1; k = np.floor((X + w) * n).astype(int) % n; stripe = (k % 2).astype(float); v = np.where(stripe > 0, .80, .72); line = np.exp(-(np.minimum(fu, 1 - fu) / .035) ** 2); im = np.stack([v, v * .985, v * .94], -1); im = mix(im, np.array([.60, .50, .38]), (line * .5)[..., None])
+    rows = 6; fv = ((Y + w) * rows + (k // 2 % 2) * .5) % 1; x = (fu - .5) / n; y = (fv - .5) / rows; on = stripe > 0; a = np.arctan2(y + .012, x); rr = np.hypot(x, y + .012); pet = rr < .021 * (.72 + .28 * np.cos(a * 5)); eye_ = rr < .007; stem = (np.abs(x + .006 * np.sin(y * 90)) < .0022) & (y > .004) & (y < .062); lf = (((x - .013) * .8 + (y - .034) * .6) ** 2 / .013 ** 2 + ((y - .034) * .8 - (x - .013) * .6) ** 2 / .0055 ** 2 < 1) | (((x + .013) * .8 - (y - .044) * .6) ** 2 / .013 ** 2 + ((y - .044) * .8 + (x + .013) * .6) ** 2 / .0055 ** 2 < 1)
+    fade = .55 + .6 * spectral(S, 2.2, 1, 40, 222); put_ = lambda im, m, c, q=.85: mix(im, hexc(c) * .9, (np.clip(box((m & on).astype(float), 1), 0, 1) * q * fade)[..., None]); im = put_(im, stem | lf, '#8f9a62'); im = put_(im, pet, '#d8846c'); im = put_(im, eye_, '#f2c56a'); foxed = np.clip((spectral(S, 2.6, 1, 18, 223) - .55) * 3, 0, 1); im = im * (1 - foxed[..., None] * [.05, .10, .19]) * (.90 + .2 * spectral(S, 2.6, 1, 14, 224)[..., None]); im = mix(im, kuwahara(im, 2), .6); finish('paper', im)
+if want('tile'):           # glazed, eight to the metre, one or two of them put back in the wrong way round
+    d, who, fu, fv = courses(8, 8, 231, 0., .003, 0.); r = np.random.default_rng(232); grain = spectral(S, 1.8, 2, 200, 233); e = step_(.002, .006, d); N_ = 64; v = (.70 + .16 * r.random(N_)[who]) * (.92 + .16 * grain); shine = np.clip(1 - np.abs((fu + fv * .55) - .62 - .1 * r.random(N_)[who]) * 9, 0, 1) * .16; col = np.stack([v, v * .985, v * .95], -1) + shine[..., None]
+    height_render('tile', e * (.8 + .1 * r.random(N_)[who]) + (grain - .5) * .04, mix(np.array([.30, .25, .20]), col, e[..., None]), .010, kuw=2, key=1.8, fill=.8, keyc=(1, 1, 1), fillc=(1, 1, 1))
+if want('cobble'):         # a tile is 1.6 m of yard, and it has been a wet week
+    N_ = 84; d1, d2, who = voronoi(N_, 241, relax=2, jitter_noise=.006); gap = d2 - d1; r = np.random.default_rng(242); grain = spectral(S, 1.5, 3, 300, 243); blot = spectral(S, 2.5, 1, 14, 244); e = step_(.003, .016, gap + (grain - .5) * .008); dome = np.clip(gap / .07, 0, 1) ** .5; pal = np.array(L('#a8937a', '#94806a', '#b8a48a', '#86745e', '#9d8a78', '#a58668'))
+    col = pal[r.integers(6, size=N_)][who] * (.66 + .5 * grain[..., None]) * (.8 + .4 * blot[..., None]) * (.72 + .36 * dome[..., None]); dirt = mix(hexc('#6b5136'), hexc('#7d7040'), np.clip((blot - .45) * 5, 0, 1)[..., None]) * (.5 + .8 * grain[..., None]); height_render('cobble', e * (.35 + .55 * dome + .2 * r.random(N_)[who]) + (grain - .5) * .10, mix(dirt, col, e[..., None]), .050, kuw=4, key=2.3, fill=.8, fillc=(1, .92, .82))
+if want('slabs'):          # pavement. a tile is 1.8 m; the cracks are for not stepping on
+    d, who, fu, fv = courses(3, 2, 251, .5, .008, .06); r = np.random.default_rng(252); grain = spectral(S, 1.3, 3, 340, 253); blot = spectral(S, 2.6, 1, 14, 254); crack = np.clip(1 - np.abs(spectral(S, 3., 2, 24, 255) - .5) * 90, 0, 1) * np.clip((spectral(S, 2.8, 1, 8, 256) - .54) * 8, 0, 1); e = step_(.002, .008, d + (grain - .5) * .006); pal = np.array(L('#c4b097', '#b5a088', '#cfbda4', '#aa957e')); N_ = 6
+    col = pal[r.integers(4, size=N_)][who] * (.78 + .4 * grain[..., None]) * (.78 + .44 * blot[..., None]) * (1 - .5 * crack[..., None]); weed = mix(hexc('#5c4a34'), hexc('#7c7a40'), np.clip((blot - .42) * 6, 0, 1)[..., None]) * (.6 + .8 * grain[..., None]); height_render('slabs', e * (.6 + .3 * r.random(N_)[who]) + (grain - .5) * .12 - crack * .2, mix(weed, col, e[..., None]), .022, kuw=4, key=2.1, fill=.8, fillc=(1, .94, .86))
+if want('glass'):          # bottles and panes: mostly what is reflected in them
+    X, Y = np.meshgrid(np.arange(S) / S, np.arange(S) / S); st = spectral(S, 1.8, 1, 40, 261, aniso=(1, 9)); bl = spectral(S, 2.6, 1, 18, 262); v = .52 + .5 * (st - .5) + .4 * (bl - .5)
+    for x0, w_, a_ in ((.17, .020, .75), (.23, .008, .45), (.66, .034, .55), (.84, .010, .35)): v = v + a_ * np.exp(-((X - x0 + .02 * np.sin(Y * TAU + x0 * 9)) / w_) ** 2) * (.55 + .45 * np.sin(Y * TAU * 2 + x0 * 20))
+    im = np.stack([v, v * .985, v * .94], -1); im = mix(im, kuwahara(np.clip(im, 0, 1.4), 3), .7); finish('glass', np.clip(im, .03, 1))
 
 if os.path.exists(RAW): os.remove(RAW)

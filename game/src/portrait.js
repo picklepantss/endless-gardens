@@ -5,7 +5,7 @@ const Q = new URLSearchParams(location.search), canvas = document.getElementById
 const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: Q.has('test') }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false;
 const shelf = new Assets(r); shelf.onProgress = p => { note.textContent = `Fetching Nell. ${Math.round(p * 100)}%`; }; const core = await shelf.core(), A = await shelf.place({ ...def, people: [] }), E = evening(def.look), gain = shelf.gain; note.remove();
 const sc = new THREE.Scene(); sc.add(A.root); const sky = buildSky(E.sky), w = new World(A.L), pr = new Probe(A.L, A.own.ground_light.image), post = new Post(r), sh = new PuppetShadow(), root = core.nell; dress(E, post);
-const probe = dressPuppet(root, gain); dressPuppet(core.knocker, gain); const nell = new Nell(root, core.knocker.getObjectByName('knocker')); sc.add(nell.root); const pl = new Player(w, nell);
+const probe = dressPuppet(root, gain, null, true); dressPuppet(core.knocker, gain, null, true); const nell = new Nell(root, core.knocker.getObjectByName('knocker')); sc.add(nell.root); const pl = new Player(w, nell);
 const swap = []; root.traverse(o => { if (o.isMesh) { const m = puppetMaterial(o.material.name, gain[o.material.name] || 1, probe, true); if (o.material.uniforms.uGaze) m.uniforms.uGaze = o.material.uniforms.uGaze; swap.push([o, o.material, m]); } });
 const tile = f => { for (const q of swap) q[0].material = q[f]; };
 // the plain views are drawn in sRGB by hand, with the background of an old model sheet

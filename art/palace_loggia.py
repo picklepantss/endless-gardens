@@ -1,0 +1,50 @@
+"""Upstairs, outside. A good window that hasn't got a wall, on wheels; and a view in pieces, waiting for somebody to stand in the right place."""
+from palace_kit import *
+g, gl = 'logg', 'logg_gl'; q = np.random.default_rng(44); YS, YN = 5.4, 8.62; X0, X1 = -25.6, -8.6; E2 = np.array([XS, 6.25, ZU + 1.30]); P.extra['E2'] = g2t(E2); K.group('logg_fl', shadow=False); P.hide.add('logg_fl')
+def flags2(g, x0, x1, y0, y1, z, sx, sy, seed=0, col=SAND, keep=None):
+    r = np.random.default_rng(seed); ny = max(1, int(round((y1 - y0) / sy))); sy = (y1 - y0) / ny
+    for j in range(ny):
+        x = x0 - r.uniform(0, sx * .6)
+        while x < x1:
+            w = sx * r.uniform(.75, 1.3); a, b = max(x, x0), min(x + w, x1); x += w
+            if b - a > .14: K.add(g, block(((a + b) / 2, y0 + (j + .5) * sy, z - .07 + r.normal(0, .003)), (b - a - .014, sy - .014, .14), rotm(r.normal(0, .008), r.normal(0, .008), 0), np.asarray(col) * r.uniform(.86, 1.12), .016, .005, .42, int(r.integers(99))), 'slabs')
+flags2('logg_fl', X0, X1, YS, YN + .12, ZU, .95, .66, 3); K.box((X0 + X1) / 2, (YS + YN) / 2, (X1 - X0) / 2, (YN - YS) / 2 + .1, 0, ZU - .4, ZU, 'stone', id='loggia')
+# the outside of the ballroom, which is only stone after all
+Np, NL = flatmap((X1 + .2, YS), (X0, YS)); LOG = Arch(X1 + .2 + 24.2, .55, ZU, ZU + 1.55); top = lambda s: ZU + 3.0 + .25 * math.sin(s * 1.1) + .15 * math.sin(s * 2.7); arcwall(g, Np, NL, ZU - 6.5, ZU + 3.0, [], thick=.02, off=.0, seed=3, zt=lambda s: ZU, cell=1.2, reveal=False); arcwall(g, Np, NL, ZU, ZU + 3.0, [LOG], thick=.02, off=0., seed=3, zt=top, cell=.8, reveal=False); stones(g, Np, LOG, 9, .24, .14, .04, SAND * 1.1, seed=4, jambs=.42)
+for i, s in enumerate(np.arange(.3, NL, .7)): p = Np(s, top(s) + .10); K.add(g, block(p, (.66, .5, .26), rotm(q.normal(0, .05), q.normal(0, .05), q.normal(0, .06)), SAND * q.uniform(.9, 1.12), .03, .02, .5, i), 'slabs')
+for x in (-21.6, XS - 2.6, XS + 2.6, -10.4):
+    c = (x, YS + .42, ZU + 2.05); K.add(g, tube([(x, YS, ZU + 2.2), (x, YS + .2, ZU + 2.42), (x, YS + .42, ZU + 2.36)], [.02, .018, .012], 6, IRON * 1.6), 'metal', True); K.add(g, lathe(c, [(.10, -.12), (.12, -.10), (.13, .10), (.16, .12), (.05, .24), (.012, .30)], hexc('#3f6a68') * 1.1, 7), 'metal'); K.group(gl, light='none'); K.add(gl, lathe(c, [(.105, -.09), (.115, .0), (.122, .09)], lampc(1.6, 1.05, .52), 7), 'lamp', True); light(x, YS + .62, ZU + 1.95, 62, (1, .72, .42), .12)
+for i, x in enumerate((-19.4, -13.6)): spiral(g, (x, YS + .06, ZU + 1.55), (-1, 0, 0), UP, .62, 2.8, .075, SAND * 1.12, a0=.5 + i, hand=1 - 2 * i, n=56, seg=6)
+balus(g, (X0 + .1, YN), (XS - 1.15, YN), ZU); balus(g, (XS + 1.15, YN), (X1, YN), ZU, gap=((3.0, 3.9),)); balus('logg_gap', (XS - 1.0, YN), (XS + 1.0, YN), ZU, solid=False); K.box(X0 - .1, 7, .1, 1.7, 0, ZU - .5, ZU + 1.1, 'stone', nocam=1); balus(g, (X0 + .05, YS + .3), (X0 + .05, YN - .1), ZU, solid=False)
+# along to the balcony in the hall
+A, B, C_, D = (X1, 5.5), (X1, 8.55), (-6.36, 5.06), (-5.06, 6.36); K.add('logg_fl', facing(sheet_uv(lambda u, v: (lambda a, b: (*(a + (b - a) * v), ZU + .002))(np.array(A) + (np.array(C_) - A) * u, np.array(B) + (np.array(D) - B) * u), 6, 5, lambda u, v: SAND * (1 + .08 * math.sin(u * 9 + v * 7)), lambda u, v: (u * 1.5, v * 1.2)), UP), 'slabs'); K.box(-7.5, 6.55, 1.2, 1.25, 0, ZU - .3, ZU, 'stone', id='loggia'); p = P2_ = (lambda b, r: np.array([math.sin(math.radians(b)) * r, math.cos(math.radians(b)) * r])); c = p(315, 8.05); K.box(c[0], c[1], .95, .62, -math.radians(315), ZU - .3, ZU, 'stone', id='loggia'); balus(g, B, D, ZU); balus(g, (X1 + .15, 5.35), (-6.55, 4.9), ZU); K.add(g, facing(quad([(*B, ZU - .5), (*D, ZU - .5), (*D, ZU), (*B, ZU)], SAND * .9, [(0, 0), (2, 0), (2, .3), (0, .3)]), (.4, 1, 0)), 'slabs')
+# rails, and the window
+for y in (7.86, 8.30): K.add(g, tube([(X0 + 1.2, y, ZU + .02), (X1 - .6, y, ZU + .02)], [.022] * 2, 4, IRON * 1.7), 'metal')
+for x in np.arange(X0 + 1.4, X1 - .6, .9): K.add(g, block((x, 8.08, ZU + .004), (.10, .62, .03), None, WDD, .006, 0, .8, int(-x * 3)), 'wood')
+for x in (X0 + 1.1, X1 - .5): K.add(g, block((x, 8.08, ZU + .2), (.16, .6, .4), None, WD, .02, 0, .8, 3), 'wood')
+F0 = np.array([XS, 8.08, ZU]); f = K.group('frame', F0); P.hide.add('frame'); FR = 1.10; fz = 1.27; an = np.linspace(0, TAU, 57); W2 = hexc('#b98a58') * 1.25
+K.add(f, tube([F0 + [FR * math.cos(a), 0, fz + FR * math.sin(a)] for a in an], [(.10, .16)] * 57, 8, SAND * 1.12, (1, 1), capA=False, capB=False, ex=None), 'stone', True); [K.add(f, tube([F0 + [(FR + r) * math.cos(a), y, fz + (FR + r) * math.sin(a)] for a in an], [.020] * 57, 5, BRASS * 1.1, capA=False, capB=False), 'metal', True) for r, y in ((-.09, -.08), (.10, -.10))]
+for i in range(8): a = TAU * i / 8 + .2; spiral(f, F0 + [(FR + .22) * math.cos(a), -.05, fz + (FR + .22) * math.sin(a)], (1, 0, 0), UP, .15, 2.0, .035, SAND * 1.15, a0=a + 2, hand=1 if i % 2 else -1, n=24) if math.sin(a) > -.5 else None
+for s in (-1, 1): K.add(f, plank(F0 + [s * 1.36, 0, .16], F0 + [s * .98, 0, 1.0], .16, .12, (0, 1, 0), W2, n=2), 'wood'); K.add(f, plank(F0 + [s * 1.36, 0, .16], F0 + [s * 1.18, 0, 1.55], .10, .09, (0, 1, 0), W2 * .9, n=2), 'wood'); [K.add(f, ring((XS + s * 1.2, y, ZU + .16), .13, .028, IRON * 1.7, 'y', 14, 6)[0], 'metal', True) for y in (7.86, 8.30)]; [K.add(f, tube([(XS + s * 1.2, y - .04, ZU + .16), (XS + s * 1.2, y + .04, ZU + .16)], [.04] * 2, 8, BRASS), 'metal') for y in (7.86, 8.30)]
+for y in (7.86, 8.30): K.add(f, plank((XS - 1.5, y, ZU + .20), (XS + 1.5, y, ZU + .20), .12, .10, UP, W2, n=4), 'wood')
+K.add(f, tube([F0 + [1.42, -.22, .95], F0 + [1.60, -.42, 1.0], F0 + [1.60, -.42, .70]], [.018] * 3, 6, BRASS), 'metal', True); sign(f, 'view', F0 + [1.52, -.32, .55], .40, .19, (1, 0, 0), (0, .1, 1), WDD); drops(f, F0 + [0, -.1, fz + FR - .1], .32, .02, .055); [pearls(f, F0 + [s * .75, -.1, fz + .74], F0 + [0, -.1, fz + FR - .12], .16, .018, .055) for s in (-1, 1)]
+# ---- the porch: true size and in its true place. the game holds each piece where it is nearer or further, and just as big, seen from E2
+PY = 13.45; HC = 2.55; AR = 1.42; KS = [.60, 1.8, 2.4, .82, 1.4, .70, 2.0, 2.9, .52]; ppos, _ = flatmap((XS - 5, PY), (XS + 5, PY)); pz = lambda i: (K.group(f'pz{i}', E2), P.hide.add(f'pz{i}'), f'pz{i}')[2]
+for i, s in ((0, -1), (1, 1)): n = pz(i); column(n, XS + s * 1.72, PY, ZU + .22, HC - .22, .19, SAND * 1.1, seg=12, solid=False); K.add(n, block((XS + s * 1.72, PY, ZU + .10), (.72, .72, .26), None, SAND, .03, .01, .5, i), 'slabs')
+A1 = np.linspace(0, math.pi, 16)
+for i in range(15): a = (A1[i] + A1[i + 1]) / 2; r = AR + .25; n = pz(2 + i // 3); K.add(n, block((XS - math.cos(a) * r, PY, ZU + HC + .02 + math.sin(a) * r), (.335, .60, .50 if i != 7 else .66), np.stack([(math.sin(a), 0, math.cos(a)), (0, 1, 0), (-math.cos(a), 0, math.sin(a))], 1), SAND * q.uniform(.95, 1.15), .03, .01, .5, i), 'slabs'); i % 3 == 1 and i != 7 and spiral(n, (XS - math.cos(a) * r, PY - .32, ZU + HC + math.sin(a) * r), (1, 0, 0), UP, .17, 2.1, .034, SAND * 1.2, a0=a, hand=1 if i > 7 else -1, n=26)
+n = pz(7); K.add(n, lathe((XS, PY, ZU + HC + AR + .55), [(.17, 0), (.12, .05), (.07, .10), (.17, .24), (.20, .34), (.12, .42), (.05, .46), (.08, .52), (.01, .60)], SAND * 1.15, 12), 'stone', True)
+n = pz(8); K.add(n, block((XS, PY - .02, ZU + .06), (2.6, .70, .16), None, SAND * 1.05, .03, .01, .5, 9), 'slabs'); [spiral(n, (XS + s * 1.72, PY - .40, ZU + .60), (1, 0, 0), UP, .20, 2.2, .035, SAND * 1.2, hand=s, n=26) for s in (-1, 1)]; P.extra['pieces'] = KS
+# ---- the bridge comes a yard at a time
+for i in range(5):
+    y0 = YN + .14 + i * .94; n = K.group(f'br{i}', (XS, y0 + .47, ZU)); P.hide.add(n); flags2(n, XS - 1.0, XS + 1.0, y0, y0 + .93, ZU, .8, .47, 10 + i); K.add(n, block((XS, y0 + .46, ZU - .34), (1.7, .86, .42), None, SAND * .85, .06, .03, .5, i), 'slabs')
+    for s in (-1, 1): [K.add(n, lathe((XS + s * .92, y0 + .23 + .47 * j, ZU), [(.06, 0), (.05, .05), (.075, .2), (.04, .42), (.05, .64), (.05, .70)], SAND * 1.08, 7), 'stone', True) for j in (0, 1)]; K.add(n, block((XS + s * .92, y0 + .465, ZU + .77), (.24, .93, .14), None, SAND * 1.08, .02, .006, .5, i), 'slabs')
+for s in (-1, 1): K.box(XS + s * .95, 11.1, .12, 2.6, 0, ZU - .6, ZU + 1.1, 'stone', nocam=1, id='bridge')
+K.box(XS, 11.2, 1.05, 2.65, 0, ZU - .5, ZU, 'stone', id='bridgefloor'); light(XS, 12.2, ZU + 2.2, 30, (1, .74, .46), .3)
+# ---- everything else that is out there. most of it has somewhere to be, eventually
+for i, (x, y, z, s, k) in enumerate(((-24.5, 13.5, 6.5, 1.0, 'arch'), (-22.5, 19, 3.2, 1.7, 'curl'), (-27.5, 21, 9.5, 2.2, 'arch'), (-9.0, 14.0, 7.6, .9, 'curl'), (-6.0, 19, 5.0, 1.8, 'arch'), (-8.4, 11.6, 3.0, .7, 'steps'), (-1.5, 15.0, 9.5, 1.4, 'shaft'), (-12.3, 11.2, 7.9, .55, 'block'), (-20.6, 11.6, 3.2, .6, 'shaft'), (-26.8, 12.0, 3.4, .8, 'block'), (-23.8, 16.5, 10.6, 1.1, 'steps'), (-10.5, 27, 13, 2.4, 'curl'), (-21, 29, 14.5, 2.6, 'block'), (2.5, 21, 6.5, 2., 'curl'), (-29, 9, 11, 1.3, 'shaft'),
+        (-10.5, -12, 5.4, 1.1, 'arch'), (-9.8, -16.5, 8.6, .9, 'curl'), (-13, -10, 9.5, 1.5, 'shaft'), (9.5, -14.0, 7.6, 1.2, 'arch'), (10.8, -8.0, 10.2, 1.5, 'curl'), (6.2, -5.8, 12.6, 1.0, 'block'), (-5.4, -7.0, 12.2, 1.1, 'arch'), (-2.2, -4, 14.8, .9, 'steps'), (3.6, -11.8, 10.6, .7, 'block'), (13, -17, 5.0, 1.4, 'steps'), (-15, -20, 5.6, 1.6, 'block'))): adrift('drift', (x, y, z), s, i, k)
+sd = unit([.78, .30, -.52])
+for i in range(46): p = np.array([q.uniform(-30, 8), q.uniform(10, 30), q.uniform(1, 17)]) if i < 24 else np.array([q.uniform(-17, 15), q.uniform(-17, -3), q.uniform(6, 17)]); abs(p[0] - XS) < 5.5 and p[1] < 25 and p[1] > 12 and p[2] < 12 or streak(p, sd + q.normal(0, .035, 3), q.uniform(1.8, 7.5), q.uniform(.012, .028), [ROSY, ROSY * [.8, 1.1, 1.3], lampc(1.2, .75, .45)][i % 3] * q.uniform(.7, 1.1), 'drift_gl')
+branch('logg', (X0 + .7, YN - .5, ZU), (.35, -.25, 1), 1.5, .07, 14, 4, tips=gl); branch('logg', (X1 - .5, YS + .3, ZU), (-.2, .35, 1), 1.2, .055, 17, 4, tips=gl); K.cyl(X0 + .7, YN - .5, .14, ZU - .5, ZU + 1.6, 'wood', id='branch')
+at('loggia', -24.2, 6.1, 90, ZU); at('frame', XS, 6.7, 0, ZU); at('bridge', XS, 9.3, 0, ZU)

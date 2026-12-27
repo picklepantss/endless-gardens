@@ -93,7 +93,7 @@ class Old:
         run(x, .0, q.normal(0, .25), H, q.uniform(.035, .06), 1)
     def arch(s, P, w, hh, g, stones=True, col=(1, 1, 1), r=.10, seed=0):
         """surround of fitted stones for a round-topped hole. P(x, y, out)"""
-        q = np.random.default_rng(seed + 31); hr = w / 2; pts = [(-hr, 0), (-hr, (hh - hr) * .5), (-hr, hh - hr)] + [(-hr * math.cos(t), hh - hr + hr * math.sin(t)) for t in np.linspace(.35, math.pi - .35, 5)] + [(hr, hh - hr), (hr, (hh - hr) * .5), (hr, 0)]
+        q = np.random.default_rng(seed + 31); hr = w / 2; nj, na = max(3, int((hh - hr) / (r * 2.3)) + 1), max(5, int(math.pi * hr / (r * 2.5))); js = [(hh - hr) * i / (nj - 1) for i in range(nj)]; pts = [(-hr, y) for y in js] + [(-hr * math.cos(t), hh - hr + hr * math.sin(t)) for t in np.linspace(.35, math.pi - .35, na)] + [(hr, y) for y in js[::-1]]
         for i, (x, y) in enumerate(pts): e = 1 + r * 1.1 / max(math.hypot(x, y - (hh - hr)), .05) if y > hh - hr else 1; X = P(x * e if y > hh - hr else x + math.copysign(r, x), (hh - hr) + (y - hh + hr) * e if y > hh - hr else y + .02, .02); s.K.add(g, chip(X, (r * q.uniform(2.1, 2.9), r * q.uniform(2.0, 2.8), r * q.uniform(2.0, 3.0)), rotm(*q.normal(0, .25, 3)), np.array([1.1, .98, .82]) * q.uniform(.8, 1.1), .10, i + seed, 8, 5), 'oldstone', True)
     def hole(s, a, b, thick, x, z, sd, w=.5, hh=.55, lit=False, eyes=True, seed=0):
         o, d, n, L = frame2(a, b); n3_ = np.array([*(n * sd), 0.]); rt = np.array([*(-d * sd), 0.]); c = s.surf(a, b, thick, x, z, sd, .14 - .02); K = s.K; hr = w / 2; P = lambda X, Y, q=0.: c + rt * X + np.array([0, 0, 1.]) * Y + n3_ * q

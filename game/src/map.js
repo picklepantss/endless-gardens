@@ -2,7 +2,7 @@
 const INK = '#2b3a78', W = 1100, H = 1400;
 export class Biro {
   // span: [x0, z0, metres per page width]. the page is turned so that 'up' is away from where she started
-  constructor(cv, G) { this.G = G; cv.width = W; cv.height = H; const x = this.x = cv.getContext('2d'), L = G.area.def.sheet || { x: 80, z: 170, kx: 21.6, kz: 19.6, ox: 20, oz: 24 }; this.R = mul(7); this.X = v => L.x + (v + L.ox) * L.kx; this.Y = v => L.z + (v + L.oz) * L.kz; const R = this.R;
+  constructor(cv, G) { this.G = G; cv.width = W; cv.height = H; const x = this.x = cv.getContext('2d'), L = G.area.def.sheet || fold(G.area); this.R = mul(7); this.X = v => L.x + (v + L.ox) * L.kx; this.Y = v => L.z + (v + L.oz) * L.kz; const R = this.R;
     x.fillStyle = '#e2c493'; x.fillRect(0, 0, W, H); for (let i = 0; i < 5200; i++) { x.fillStyle = R() < .5 ? 'rgba(120,70,30,.055)' : 'rgba(255,240,210,.08)'; x.fillRect(R() * W, R() * H, 1 + R() * 16, 1 + R()); }
     x.strokeStyle = 'rgba(110,64,34,.35)'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(W * .5, 185, W, 0); x.moveTo(30, 0); x.lineTo(30, H); x.moveTo(W - 30, 0); x.lineTo(W - 30, H); x.stroke(); x.fillStyle = 'rgba(168,81,108,.75)'; x.font = '30px Kotta One, serif'; x.fillText('24 EXP. GLOSSY', 60, 60); x.fillStyle = 'rgba(80,50,40,.6)'; x.font = '24px Kotta One, serif'; x.fillText('Vale  ·  collect Fri.', W - 290, 60); }
   been(k) { return this.G.area.seen.includes(k); }
@@ -23,5 +23,7 @@ export class Biro {
   link(a, b, words = 'goes through!') { const x = this.x; a = this.at(...a); b = this.at(...b); const c = [(a[0] + b[0]) / 2 + 46, (a[1] + b[1]) / 2 + 52], q = t => [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]; x.lineCap = 'round'; for (let i = 0; i < 17; i++) { const p = q((i + .12) / 17), r = q((i + .72) / 17); x.strokeStyle = 'rgba(90,40,10,.35)'; x.lineWidth = 9; x.beginPath(); x.moveTo(p[0] + 2, p[1] + 3); x.lineTo(r[0] + 2, r[1] + 3); x.stroke(); x.strokeStyle = '#e87b2c'; x.lineWidth = 7; x.beginPath(); x.moveTo(p[0] + this.wob(3), p[1] + this.wob(3)); x.lineTo(r[0] + this.wob(3), r[1] + this.wob(3)); x.stroke(); } this.text(words, c[0] - 8, c[1] + 40, 44, '#c75d18'); }
   me() { const p = this.G.pl.p, a = this.X(p.x), b = this.Y(p.z), c = '#3f62c4'; this.line([[a - 10, b - 12], [a + 10, b + 12]], 5, c, 1.5); this.line([[a + 10, b - 12], [a - 10, b + 12]], 5, c, 1.5); this.text('me', a + 16, b + 6, 40, c); }
 }
+// a sheet that everything in the place fits on
+function fold(A) { const B = A.def.extent || [A.L.bounds[0], A.L.bounds[1], -A.L.bounds[3], -A.L.bounds[2]], w = B[1] - B[0], d = B[3] - B[2], k = Math.min((W - 170) / w, (H - 330) / d); return { x: (W - w * k) / 2, z: 150 + (H - 300 - d * k) / 2, kx: k, kz: k, ox: -B[0], oz: -B[2] }; }
 export function drawMap(cv, G) { const B = new Biro(cv, G); G.area.draw?.(B); B.trail(); G.area.notes?.(B); const at = G.area.def.marksAt || {}; for (const m of G.state.marks) if (at[m]) B.oval(...B.at(...at[m])); G.area.links?.(B); B.me(); const aim = G.area.aim(); if (aim) B.text(aim, 70, H - 46, 46, '#8a3f52', -.012); }
 function mul(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }

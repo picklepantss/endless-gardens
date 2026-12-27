@@ -50,7 +50,7 @@ def smooth(a, it=2):                                      # small edge-preservin
             for dx in (-1, 0, 1): b = np.roll(a, (dy, dx), (0, 1)); wt = np.exp(-((b.mean(-1, keepdims=True) - l) / (.10 + .10 * l)) ** 2); num = num + b * wt; den = den + wt
         a = num / den
     return a
-LM = smooth(IND, 3); save_img(ASSETS + '/ground_light.png' if False else TEX + '/ground_light.png', srgb(LM / SCALE)); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
+LM = smooth(IND, 3); OUT = ASSETS + '/garden'; os.makedirs(OUT, exist_ok=True); save_img(TEX + '/ground_light.png', srgb(LM / SCALE)); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
 MR = 1024; X, Y = np.meshgrid(np.linspace(X0, X1, MR), np.linspace(Y1, Y0, MR)); P = np.stack([X, Y], -1); jit = (spectral(MR, 1.7, 6, 200, 8) - .5) * 1.1
 pv_ = np.clip(.5 - (path_d(P) + jit * .55) / .34, 0, 1); soil = np.clip(.5 - (np.abs(pond_d(P)) - .5 + jit * .5) / .5, 0, 1); save_img(TEX + '/ground_mask.png', np.stack([pv_, soil, spectral(MR, 2.4, 1, 24, 14)], -1))
 # foliage cards
@@ -78,13 +78,10 @@ an = K.anchors; out = dict(scale=SCALE, gain=GAIN, colliders=col, height=HGT, su
     trees=[dict(id=t['id'], p=g2t((t['x'], t['y'], 0)), top=g2t(t['top']), r=t['r']) for t in an['trees']], lamps=[g2t(p) for p in an['lamps']], smoke=[g2t(p) for p in an['smoke']],
     peeps=[dict(p=g2t(q['p']), n=g2t(q['n']), w=round(q['w'], 3), h=round(q['h'], 3)) for q in an['peeps']], perches=[g2t(p) for p in an['perches']], rays=[g2t(p) for p in an['rays']],
     roll=dict(p=g2t(an['roll']['p']), axis=g2t(an['roll']['axis']), dir=g2t(an['roll']['dir'])), pond=[POND[0], -POND[1], POND[2], POND[3]], nobody=dict(p=g2t(an['nobody']['p']), rot=an['nobody']['rot']), label=g2t(an['label']))
-json.dump(out, open(ASSETS + '/layout.json', 'w'))
+out['doors'] = {k: dict(p=g2t(v['p']), d=g2t(v['d']), w=v['w']) for k, v in an.get('doors', {}).items()}; out['own'] = ['ground_light', 'ground_mask', 'signs', 'shades', 'shade_lawn']; json.dump(out, open(OUT + '/layout.json', 'w'))
 for n in K.objs: K.objs[n].hide_render = False
-export_glb([o for o in K.objs.values() if o.parent is None], ASSETS + '/garden.glb', export_normals=False)
-import shutil
-for f in os.listdir(TEX):
-    if f.endswith('.png') and not f.startswith('_') and f not in ('sky_world.png',):
-        from PIL import Image
-        im = Image.open(TEX + '/' + f); alpha = im.mode == 'RGBA'; im.save(ASSETS + '/' + f[:-4] + '.webp', quality=94 if f in ('ground_light.png', 'signs.png', 'ground_mask.png') else 90 if f in ('face_nell.png', 'eye_nell.png') else 86, method=5, exact=alpha)
+export_glb([o for o in K.objs.values() if o.parent is None], OUT + '/garden.glb', export_normals=False)
+from PIL import Image
+for f in ('ground_light', 'ground_mask', 'signs', 'shades', 'shade_lawn'): im = Image.open(f'{TEX}/{f}.png'); im.save(f'{OUT}/{f}.webp', quality=94 if f in ('ground_light', 'signs', 'ground_mask') else 86, method=5, exact=im.mode == 'RGBA')          # its own; everything that tiles lives in assets/tex (place.shelf)
 bpy.ops.wm.save_as_mainfile(filepath=ROOT + '/art/garden.blend', compress=True)
-log('done', sum(os.path.getsize(ASSETS + '/' + f) for f in os.listdir(ASSETS)) // 1024, 'KB of assets')
+log('done', sum(os.path.getsize(OUT + '/' + f) for f in os.listdir(OUT)) // 1024, 'KB')

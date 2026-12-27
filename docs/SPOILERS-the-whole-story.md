@@ -79,5 +79,34 @@ Turned over: *Please don't let me forget this place again.* The empty box knocks
 Then the plan. Pell's old map finds the arch in the Borough, behind what used to be the piano crate. Thimble does the hatch. She knocks. Across the water Morrow lets the call out; Brindle holds the ferry; the taps answer under the tram stop. She knocks there. She walks through first, and turns round, and here comes the tram.
 **9 Home.** A new mark on the doorframe. A map with room round the edges. The last block. A tiny stitched lane between the laundromat and the yellow house, with its lamps on. She knocks. "You've got a key."
 
+## How the places hand over to each other (for whoever is building)
+One set of flags for the whole game (`state.flags`), clues in `state.clues`. A place only ever *reads* another place's flags.
+Small private flags of a place start with its first letters (`bo_kettle`, `va_hint`), so that nobody trips over anybody.
+
+**Ways in** (`G.go(place, at)`; every `at` must exist in that place's `def.at` or layout `at`)
+| to | at | from |
+|---|---|---|
+| maze | `garden` (the bottom of the terrace steps) · `town` (back out of the town door) | garden · borough |
+| garden | `maze` · `m_terrace` (out of the `bell` route) | maze · borough |
+| borough | `maze` (town door) · `m_bell` (out of the `bell` route) · `archive` (its front door) · `flat` · `valley` (the road gate) · `palace` (the avenue) · `arch` (walking through the arch, the finale) | |
+| archive | `borough` · `pier` (up in the filing lift) | borough · sea |
+| valley | `borough` | borough |
+| tram | `valley` | valley |
+| palace | `tram` · `borough` (the way back) · `sea` | |
+| sea | `palace` (side door, onto the pier) · `archive` (the filing lift, onto the pier) | |
+| home | `start` (the street again, at dawn) | borough |
+
+**The thread**
+1. garden sets `gap`, `linen`. Pell walks with her (`pal: pell`). 2. maze sets `ma_stairs`, `ma_town`.
+3. borough: `bo_gap` noticed; Pell goes to open his map shop. Archive by `bo_inspect`, `bo_loft` or `bo_piano`.
+4. archive: clue `registry`, flag `registry`: last carried by Number Nine, which was put away in the Valley of Bells. Dame Brindle comes along (`pal: brindle`).
+5. valley: `va_bridge`, `morrow` (met; he will walk with her from now on), `thimble` (lives in her pocket from now on), `nine` (the tram has come out).
+   The tram only comes out for the forgotten stop being called properly. Mrs. Tolley practises it in the borough: Nell goes there with Morrow, he keeps it: `flags.kept = 'call'` (set in the borough, with `src/bottles.js`), and lets it go by the shed.
+6. tram: `faces` (she knows all four). Goes to the palace. 7. palace: clue `notice`, flag `sidedoor`. The side door opens on the pier.
+8. sea: ferry, the Row, clue `receipt`; Miss Docket's offer: tried and undone → `plan`. The filing lift behind her desk goes up to the archive (`lift`).
+9. borough, once `plan`: Pell pins his oldest map over the view → `bo_arch`; Thimble's hatch → `bo_hatch`; a knock at `m_arch` → route `lantern` is heard.
+10. sea, once `lantern` is heard: Brindle holds the ferry, Morrow lets the call out over the water, taps under the tram stop, a knock at `m_tram` → joined. She walks through first → `G.go('borough', 'arch')`, flag `back`.
+11. borough, once `back`: the Row is in its gap; she turns round and here comes the tram; the mark on the doorframe; Pell's map → `G.go('home', 'start')`. 12. home → credits.
+
 ## Progress
 - [x] engine split, one file per place · [ ] set kit (`art/place.py`) · [ ] street · [ ] shop · [ ] garden part two · [ ] maze · [ ] borough · [ ] archive · [ ] valley · [ ] tram · [ ] palace · [ ] sea · [ ] home and credits · [ ] music per place · [ ] whole-game playthrough test · [ ] docs, pictures, artifact

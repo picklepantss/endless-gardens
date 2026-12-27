@@ -1,0 +1,2107 @@
+{
+ "intro": [
+  [
+   "nell",
+   "Why are all the towers leaning?"
+  ],
+  [
+   "brindle",
+   "They're listening, dear. It's murder on the neck."
+  ],
+  [
+   "nell",
+   "What to?"
+  ],
+  [
+   "brindle",
+   "Whatever one says next. So I should make it nice."
+  ],
+  [
+   "nell",
+   "…Hello."
+  ]
+ ],
+ "introAlone": [
+  [
+   "nell",
+   "All the towers are leaning."
+  ],
+  [
+   "nell",
+   "I think they're listening."
+  ],
+  [
+   "nell",
+   "…Hello."
+  ]
+ ],
+ "introduced": [
+  [
+   "brindle",
+   "There. Now we've been introduced."
+  ]
+ ],
+ "aims": {
+  "in": "Number Nine’s somewhere past all this. “trams (resting)”, it said",
+  "bridge": "over the bridge. it isn’t far (it says)",
+  "flock": "they won’t go in to supper. they’re one short",
+  "house": "there’s a house with no front to it, back along the top of the bank",
+  "quiet": "be quiet. there’s one coming",
+  "shelf": "one of those bottles has got my name on",
+  "lamb": "somebody very small is ringing, up a tree in the wood",
+  "letgo": "it wants letting go where it’ll be missed. they’re on the rails",
+  "shed": "past where the sheep were. a shed with a 9 on",
+  "shy": "it won’t come out for just anybody",
+  "call": "somebody in the town still calls the stop, to a wall. take Morrow, and a bottle",
+  "give": "the call, for Number Nine. gently",
+  "wait": "they’re coming. I can hear Pell not speaking to me from here",
+  "aboard": "get on!",
+  "gone": "it’s gone on ahead"
+ },
+ "hear": {
+  "towers": "Three towers, a long way apart, saying it back.",
+  "chorus": [
+   "Your knock, handed along a row of sheep, and handed back.",
+   "Everybody's bell, one after another, and then the one who wasn't listening.",
+   "The same again, but louder at the end, to make up for it."
+  ],
+  "lamb": "A very small bell, up a tree, being brave.",
+  "lambNear": "The same small bell, much nearer than it was.",
+  "heap": "All of them at once. It's nearly a tune.",
+  "drip": "Tip.",
+  "laugh": "Somebody laughing so hard that she has to sit down. You can hear the chair.",
+  "later": "The bell marked LATER. It meant it.",
+  "belltree": [
+   "A handful of small bells, and a bird who had only just got off.",
+   "Tick. They aren't ripe."
+  ],
+  "echo": "That wasn't your knock. That was the one before.",
+  "shed": [
+   "Somebody large, holding its breath.",
+   "A lid, being shut very quietly.",
+   "“Ting.” And then a great deal of not saying ting."
+  ],
+  "nine": [
+   "“Ting!” It hadn't meant to.",
+   "It goes pink, all the way down to the bumpers.",
+   "It leans on your hand a bit. It weighs eleven tons."
+  ],
+  "call": "Lantern Row! Change here for home!",
+  "bolt": "A bolt, being spoken to firmly.",
+  "sleep": [
+   "A fwump, and a small bell turning over.",
+   "Fwump. Somebody says it isn't their turn."
+  ]
+ },
+ "sheep": [
+  [
+   [
+    "nell",
+    "Can you see out of that?"
+   ],
+   [
+    "sheep",
+    "Out of what?"
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "Is it dark where you are?"
+   ],
+   [
+    "nell",
+    "No. You've got wool in your eyes."
+   ],
+   [
+    "sheep",
+    "That's what they all say."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "We're in E flat."
+   ],
+   [
+    "nell",
+    "All of you?"
+   ],
+   [
+    "sheep",
+    "She thinks she's an F."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "We tried to count ourselves, to see if we were all here."
+   ],
+   [
+    "nell",
+    "And were you?"
+   ],
+   [
+    "sheep",
+    "We always drop off at four."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "Go on. Knock on something."
+   ]
+  ]
+ ],
+ "flock": [
+  [
+   [
+    "nell",
+    "Excuse me. You're on a railway."
+   ],
+   [
+    "sheep",
+    "Mm. It's warm."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "Don't you want to go in?"
+   ],
+   [
+    "sheep",
+    "Can't go in. We're one short."
+   ],
+   [
+    "nell",
+    "Have you looked for it?"
+   ],
+   [
+    "sheep",
+    "…Looked?"
+   ]
+  ],
+  [
+   [
+    "nell",
+    "What if there's a tram?"
+   ],
+   [
+    "sheep",
+    "There won't be. It's shy."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "We're listening for it. You can hear a long way, down a rail."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "Is that it? …No. That's a person."
+   ]
+  ]
+ ],
+ "flockAfter": [
+  [
+   [
+    "sheep",
+    "It was up."
+   ],
+   [
+    "nell",
+    "I know."
+   ],
+   [
+    "sheep",
+    "We never thought of up."
+   ]
+  ],
+  [
+   [
+    "sheep",
+    "We're all here. We counted. We got as far as four."
+   ]
+  ]
+ ],
+ "lamb": [
+  [
+   [
+    "nell",
+    "Hello. How did you get up there?"
+   ],
+   [
+    "lamb",
+    "Up."
+   ],
+   [
+    "nell",
+    "Can you get down?"
+   ],
+   [
+    "lamb",
+    "…Up."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "Jump. I'll catch you."
+   ],
+   [
+    "lamb",
+    "Up."
+   ],
+   [
+    "nell",
+    "It's only learnt one of them."
+   ]
+  ],
+  [
+   [
+    "lamb",
+    "Up?"
+   ],
+   [
+    "nell",
+    "No. Down."
+   ],
+   [
+    "lamb",
+    "Dow."
+   ],
+   [
+    "nell",
+    "That's really close."
+   ]
+  ]
+ ],
+ "lambAfter": [
+  [
+   [
+    "lamb",
+    "Down!"
+   ]
+  ],
+  [
+   [
+    "lamb",
+    "Down."
+   ],
+   [
+    "nell",
+    "Yes. Well done."
+   ],
+   [
+    "lamb",
+    "Up?"
+   ],
+   [
+    "nell",
+    "No."
+   ]
+  ]
+ ],
+ "keep": {
+  "ask": [
+   [
+    "morrow",
+    "Oh, that's a small one."
+   ],
+   [
+    "morrow",
+    "Nobody can hear it, from down there. It's got to get past all those leaves."
+   ],
+   [
+    "morrow",
+    "I could keep it for a bit. It won't hurt. It'll have another one in a minute."
+   ]
+  ],
+  "after": [
+   [
+    "nell",
+    "What do you do with them?"
+   ],
+   [
+    "morrow",
+    "Let them go again, mostly."
+   ],
+   [
+    "morrow",
+    "Somewhere they'll be heard."
+   ]
+  ]
+ },
+ "let": {
+  "here": [
+   [
+    "morrow",
+    "Here?"
+   ],
+   [
+    "nell",
+    "Here."
+   ]
+  ],
+  "up": [
+   [
+    "sheep",
+    "That's ours."
+   ],
+   [
+    "sheep",
+    "That's OURS!"
+   ],
+   [
+    "sheep",
+    "Everybody up! Mind the rails!"
+   ],
+   [
+    "sheep",
+    "What rails?"
+   ]
+  ],
+  "heap": [
+   [
+    "sheep",
+    "Who's at the bottom?"
+   ],
+   [
+    "sheep",
+    "We're all at the bottom."
+   ]
+  ],
+  "down": [
+   [
+    "lamb",
+    "Down?"
+   ],
+   [
+    "lamb",
+    "Down. Down. Down!"
+   ]
+  ],
+  "after": [
+   [
+    "nell",
+    "It knows two, now."
+   ]
+  ]
+ },
+ "steps": [
+  [
+   "nell",
+   "“Front steps. Please come round the back.”"
+  ],
+  [
+   "nell",
+   "Round the back of what? It hasn't got a front."
+  ]
+ ],
+ "steps2": [
+  [
+   "nell",
+   "It's bolted on the inside. The rest of it's only manners."
+  ]
+ ],
+ "bridge": {
+  "run": [
+   [
+    "nell",
+    "…I've passed that plank already."
+   ]
+  ],
+  "run2": [
+   [
+    "nell",
+    "It's growing! It's putting bits on!"
+   ]
+  ],
+  "pal": [
+   [
+    "brindle",
+    "It's making it up as you go along, dear."
+   ]
+  ],
+  "morrow": [
+   [
+    "morrow",
+    "It only wants the company."
+   ]
+  ],
+  "over": [
+   [
+    "nell",
+    "Oh. It just stops, if you let it."
+   ]
+  ],
+  "out": [
+   [
+    "nell",
+    "It's run out of planks!"
+   ]
+  ]
+ },
+ "strolling": [
+  [
+   [
+    "strolling",
+    "Evening."
+   ],
+   [
+    "nell",
+    "Evening. Are you going far?"
+   ],
+   [
+    "strolling",
+    "Only home. It's by the sea. It'll keep."
+   ]
+  ],
+  [
+   [
+    "strolling",
+    "It's a good bridge, this. It's as long as you like."
+   ]
+  ],
+  [
+   [
+    "strolling",
+    "That lad was here when I went over. He'll be here when I come back. It must be nice to have a hobby."
+   ]
+  ]
+ ],
+ "pass": [
+  [
+   "strolling",
+   "Evening."
+  ],
+  [
+   "courier",
+   "EVENING!"
+  ]
+ ],
+ "courier": [
+  {
+   "if": "nine",
+   "say": [
+    [
+     [
+      "courier",
+      "Stop that tram! No. Don't. I'm not on it. I'm LATE for it."
+     ]
+    ]
+   ]
+  },
+  {
+   "if": "kept",
+   "say": [
+    [
+     [
+      "courier",
+      "Can't stop! Going back for the parcel!"
+     ],
+     [
+      "nell",
+      "Try not to run."
+     ],
+     [
+      "courier",
+      "But I'm LATE!"
+     ]
+    ],
+    [
+     [
+      "courier",
+      "I'll have it this time! I can SEE it!"
+     ]
+    ]
+   ]
+  },
+  {
+   "if": "morrow",
+   "say": [
+    [
+     [
+      "courier",
+      "I stopped to do up my lace."
+     ],
+     [
+      "courier",
+      "And it finished."
+     ],
+     [
+      "nell",
+      "You're across!"
+     ],
+     [
+      "courier",
+      "I'm across."
+     ],
+     [
+      "courier",
+      "The parcel's on the other side."
+     ]
+    ],
+    [
+     [
+      "courier",
+      "I put it down to do the lace."
+     ]
+    ]
+   ]
+  },
+  {
+   "say": [
+    [
+     [
+      "courier",
+      "Can't stop! Nearly there!"
+     ],
+     [
+      "nell",
+      "You're not moving."
+     ],
+     [
+      "courier",
+      "I'm moving VERY FAST!"
+     ]
+    ],
+    [
+     [
+      "nell",
+      "How long have you been running?"
+     ],
+     [
+      "courier",
+      "What's today?"
+     ]
+    ],
+    [
+     [
+      "nell",
+      "You could try walking."
+     ],
+     [
+      "courier",
+      "Walking? This is EXPRESS!"
+     ]
+    ]
+   ]
+  }
+ ],
+ "bells": [
+  {
+   "hear": "A long way off, a front door opens, and looks both ways.",
+   "say": [
+    [
+     [
+      "nell",
+      "Sorry! I was only trying it."
+     ]
+    ],
+    [
+     [
+      "nell",
+      "It's opened again. It's got its hopes up."
+     ]
+    ]
+   ]
+  },
+  {
+   "hear": "Giggling. Then a great many people being asleep.",
+   "say": [
+    [
+     [
+      "small",
+      "We're ASLEEP."
+     ]
+    ],
+    [
+     [
+      "small",
+      "We're even more asleep now."
+     ]
+    ]
+   ]
+  },
+  {
+   "hear": "One wave. It has come a long way, and it sits down straight away.",
+   "say": [
+    [
+     [
+      "nell",
+      "…My shoe's wet."
+     ]
+    ],
+    [
+     [
+      "nell",
+      "And the other one."
+     ]
+    ]
+   ]
+  },
+  {
+   "hear": "Nothing.",
+   "say": [
+    [
+     [
+      "nell",
+      "Nothing."
+     ]
+    ],
+    [
+     [
+      "nell",
+      "Still nothing."
+     ]
+    ]
+   ]
+  },
+  {
+   "hear": "Something is put down in a hurry.",
+   "say": [
+    [
+     [
+      "res",
+      "It's not ready!"
+     ],
+     [
+      "nell",
+      "What isn't?"
+     ],
+     [
+      "res",
+      "Whatever it is you can smell!"
+     ]
+    ],
+    [
+     [
+      "res",
+      "Five minutes! It's always five minutes!"
+     ]
+    ]
+   ]
+  },
+  {
+   "hear": "The bell doesn't ring. Somebody comes anyway.",
+   "say": [
+    [
+     [
+      "nobody",
+      "Yes?"
+     ],
+     [
+      "nell",
+      "…Who's that?"
+     ],
+     [
+      "nobody",
+      "You rang."
+     ]
+    ],
+    [
+     [
+      "nobody",
+      "Nobody's here. What can I do for you?"
+     ]
+    ]
+   ]
+  }
+ ],
+ "later": [
+  [
+   "nell",
+   "Oh. That'll be for me."
+  ]
+ ],
+ "morrow": {
+  "hush": [
+   [
+    "morrow",
+    "Would you mind being quiet for a moment?"
+   ],
+   [
+    "morrow",
+    "There's one coming."
+   ]
+  ],
+  "hushPal": [
+   [
+    "brindle",
+    "I haven't said a word."
+   ],
+   [
+    "morrow",
+    "No. And then you did."
+   ]
+  ],
+  "nearly": [
+   [
+    [
+     "morrow",
+     "…Nearly."
+    ]
+   ],
+   [
+    [
+     "morrow",
+     "It's thought better of it. It'll come round."
+    ]
+   ],
+   [
+    [
+     "morrow",
+     "It's shy of feet, this one."
+    ]
+   ]
+  ],
+  "there": [
+   [
+    "morrow",
+    "…There."
+   ],
+   [
+    "morrow",
+    "That was a good one."
+   ]
+  ],
+  "pick": [
+   "What was?",
+   "It was a drip.",
+   "It was, wasn’t it?"
+  ],
+  "say": [
+   [
+    [
+     "nell",
+     "What was?"
+    ],
+    [
+     "morrow",
+     "That one. It's been up there since the rain stopped, making up its mind."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "It was a drip."
+    ],
+    [
+     "morrow",
+     "Yes. But did you hear it wait?"
+    ]
+   ],
+   [
+    [
+     "nell",
+     "It was, wasn't it?"
+    ],
+    [
+     "morrow",
+     "…You heard it."
+    ],
+    [
+     "morrow",
+     "People mostly say, what drip."
+    ]
+   ]
+  ],
+  "name": [
+   [
+    "morrow",
+    "I'm Morrow. I keep the small ones. The big ones look after themselves."
+   ],
+   [
+    "nell",
+    "I'm Nell."
+   ],
+   [
+    "morrow",
+    "Nell?"
+   ],
+   [
+    "morrow",
+    "Not Nell, laughing so hard she has to sit down?"
+   ],
+   [
+    "nell",
+    "…I don't think so."
+   ],
+   [
+    "morrow",
+    "Oh. Only I've got her on the shelf."
+   ]
+  ],
+  "label": [
+   [
+    "nell",
+    "“Nell, laughing so hard she has to sit down.”"
+   ],
+   [
+    "morrow",
+    "It came in on the last tram. A great deal came in, that night. Nobody came with it."
+   ],
+   [
+    "morrow",
+    "I've never liked to open it without somebody."
+   ]
+  ],
+  "labelPick": [
+   "Open it.",
+   "What if it isn’t me?"
+  ],
+  "labelSay": [
+   [
+    [
+     "nell",
+     "Open it."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "What if it isn't me?"
+    ],
+    [
+     "morrow",
+     "Then we'll have heard somebody laughing. There are worse evenings."
+    ]
+   ]
+  ],
+  "sit": [
+   [
+    "morrow",
+    "You'd better sit down first. It does say."
+   ],
+   [
+    "morrow",
+    "I'll sit down as well. So that it isn't only you."
+   ]
+  ],
+  "laugh": [
+   [
+    "nell",
+    "…What was so funny?"
+   ],
+   [
+    "morrow",
+    "It doesn't say. But there's a breath, right at the end. That's somebody else, getting ready to say it again."
+   ],
+   [
+    "nell",
+    "I don't remember it."
+   ],
+   [
+    "morrow",
+    "No."
+   ],
+   [
+    "morrow",
+    "It isn't lost, though. It's only been here."
+   ]
+  ],
+  "wipe": [
+   [
+    "nell",
+    "Are you all right?"
+   ],
+   [
+    "morrow",
+    "It's very catching. I had it open on a Wednesday once, and I didn't get up till Thursday."
+   ]
+  ],
+  "ask": [
+   [
+    "nell",
+    "I'm looking for a tram."
+   ],
+   [
+    "morrow",
+    "Nine. It's along past the wood. It's shut itself in."
+   ],
+   [
+    "morrow",
+    "It doesn't like being looked at. And people do look, with a tram."
+   ],
+   [
+    "nell",
+    "Would you come with me?"
+   ],
+   [
+    "morrow",
+    "I don't go out very much. It's loud, out."
+   ],
+   [
+    "nell",
+    "We could be quiet at it."
+   ],
+   [
+    "morrow",
+    "…Could we?"
+   ],
+   [
+    "morrow",
+    "I'll bring an empty one. You never know."
+   ]
+  ],
+  "gate": [
+   [
+    "brindle",
+    "“Please come round the back.” To a house with no front!"
+   ],
+   [
+    "brindle",
+    "You two go on. I'm going to have a word with that gate."
+   ]
+  ],
+  "again": [
+   [
+    "morrow",
+    "Shall we?"
+   ]
+  ],
+  "lodger": [
+   [
+    "morrow",
+    "That's only the lodger."
+   ],
+   [
+    "nell",
+    "In the chimney?"
+   ],
+   [
+    "morrow",
+    "In between. The other end's in that cracked bell, up by the trams. He's never once used the door."
+   ],
+   [
+    "morrow",
+    "He did take it."
+   ]
+  ],
+  "round": [
+   [
+    "nell",
+    "How did you get here?"
+   ],
+   [
+    "morrow",
+    "I came the long way."
+   ],
+   [
+    "nell",
+    "But I came the short way."
+   ],
+   [
+    "morrow",
+    "Yes. It's further."
+   ]
+  ]
+ },
+ "thimble": {
+  "hand": [
+   [
+    "nell",
+    "…There's a hand."
+   ]
+  ],
+  "swap": [
+   [
+    "thimble",
+    "'S yours."
+   ],
+   [
+    "nell",
+    "That's off my coat! I lost that last winter."
+   ],
+   [
+    "thimble",
+    "'S not lost. 'S been with me."
+   ],
+   [
+    "thimble",
+    "Swap. Toffee paper. Left pocket."
+   ],
+   [
+    "nell",
+    "That's just rubbish."
+   ],
+   [
+    "thimble",
+    "Then you won't want it."
+   ]
+  ],
+  "smell": [
+   [
+    "thimble",
+    "'S still got the smell in!"
+   ]
+  ],
+  "pocket": [
+   [
+    "nell",
+    "Are you the lodger?"
+   ],
+   [
+    "thimble",
+    "Thimble."
+   ],
+   [
+    "thimble",
+    "There's a hole in that pocket."
+   ],
+   [
+    "nell",
+    "I know. I've mended it four times."
+   ],
+   [
+    "thimble",
+    "'S my door."
+   ]
+  ],
+  "in": [
+   [
+    "nell",
+    "…All right. But leave my keys alone."
+   ],
+   [
+    "thimble",
+    "What keys?"
+   ]
+  ]
+ },
+ "shy": {
+  "see": [
+   [
+    "nell",
+    "There's somebody in."
+   ]
+  ],
+  "gone": [
+   [
+    "nell",
+    "It went pink."
+   ]
+  ],
+  "morrow": [
+   [
+    "morrow",
+    "It isn't you. It's being looked at."
+   ],
+   [
+    "nell",
+    "It was the last tram that ever went down Lantern Row. It's written down. It had the whole street on it."
+   ],
+   [
+    "morrow",
+    "…Then it's been holding that by itself, all this time."
+   ],
+   [
+    "morrow",
+    "I think I'd shut the doors, too."
+   ]
+  ],
+  "alone": [
+   [
+    "nell",
+    "It had a whole street on it. That's a lot to be holding all by yourself."
+   ]
+  ]
+ },
+ "try": [
+  [
+   [
+    "nell",
+    "Number Nine? It's all right. It's only us."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "Lantern Row?"
+   ]
+  ],
+  [
+   [
+    "nell",
+    "Please?"
+   ]
+  ]
+ ],
+ "tried": [
+  [
+   [
+    "nell",
+    "It nearly did."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "It knows that. I'm just not saying it right."
+   ],
+   [
+    "morrow",
+    "It'll want the one who used to say it. It came out for her like a cat for a tin."
+   ],
+   [
+    "nell",
+    "Who?"
+   ],
+   [
+    "morrow",
+    "I never had her name. I hear her, some evenings, when the wind's off the town. Very small. “Change here.”"
+   ],
+   [
+    "morrow",
+    "I've never been quick enough with the cork."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "It isn't going to come out for please."
+   ]
+  ]
+ ],
+ "triedAlone": [
+  [
+   [
+    "nell",
+    "It nearly did."
+   ]
+  ],
+  [
+   [
+    "nell",
+    "It knows that. I'm just not saying it right."
+   ],
+   [
+    "nell",
+    "Somebody must have called it. Every day. The same way."
+   ]
+  ]
+ ],
+ "nine": {
+  "give": [
+   [
+    "morrow",
+    "Here?"
+   ],
+   [
+    "nell",
+    "Here."
+   ],
+   [
+    "morrow",
+    "Stand back a bit. It's a big voice, for a small bottle."
+   ]
+  ],
+  "hello": [
+   [
+    "nell",
+    "Hello, Nine."
+   ]
+  ],
+  "row": [
+   [
+    "nell",
+    "We've come about Lantern Row."
+   ]
+  ],
+  "warm": [
+   [
+    "morrow",
+    "It's kept the seats warm."
+   ]
+  ],
+  "brindle": [
+   [
+    "brindle",
+    "I heard a bell! I came at once! I ran, in parts!"
+   ],
+   [
+    "brindle",
+    "Is this it? …Goodness. What a lot of buttons."
+   ]
+  ],
+  "thimble": [
+   [
+    "thimble",
+    "'S got a drawer for the money. 'S got no money in. I'll put a button."
+   ]
+  ],
+  "thimbleNew": [
+   [
+    "nell",
+    "Who's that?"
+   ],
+   [
+    "morrow",
+    "That's only the lodger."
+   ],
+   [
+    "thimble",
+    "Thimble. 'S your button."
+   ],
+   [
+    "nell",
+    "That IS my button!"
+   ],
+   [
+    "thimble",
+    "Swap. For the seat by the window."
+   ]
+  ],
+  "pell": [
+   [
+    "pell",
+    "Don't say anything. I'm still angry."
+   ],
+   [
+    "nell",
+    "You came, though."
+   ],
+   [
+    "pell",
+    "One can be angry on a tram."
+   ],
+   [
+    "pell",
+    "I got as far as your name. And then I'd threaded the needle."
+   ],
+   [
+    "pell",
+    "So you're on the map. On the valley road, just there. In tacking thread, so that I can unpick you."
+   ],
+   [
+    "nell",
+    "Are you going to?"
+   ],
+   [
+    "pell",
+    "…It's turned out to be rather a good knot."
+   ]
+  ],
+  "early": [
+   [
+    [
+     "nell",
+     "Not yet. There's somebody running."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "Not without everybody."
+    ]
+   ]
+  ],
+  "last": [
+   [
+    "morrow",
+    "After you. I take up a whole bench."
+   ]
+  ],
+  "talk": [
+   [
+    [
+     "nell",
+     "Have you been all right, in there?"
+    ]
+   ],
+   [
+    [
+     "nell",
+     "You're very shiny."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "I'm the one who handed it in. I'm sorry. I was eight."
+    ]
+   ]
+  ],
+  "talkHear": [
+   "It lowers its lid, and thinks about it, and lifts it again.",
+   "It looks at its buffers. It looks at you. It looks at its buffers.",
+   "It turns its lamp right down, and leans, ever so slightly, your way."
+  ]
+ },
+ "people": {
+  "brindle": [
+   {
+    "if": "nine",
+    "say": [
+     [
+      [
+       "brindle",
+       "Up you get, dear. It's waited quite long enough."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "kept",
+    "say": [
+     [
+      [
+       "brindle",
+       "Is that it, in there? …It sounds like somebody taking their shoes off at last."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "Go on, go on. I've got the gate."
+      ]
+     ]
+    ]
+   },
+   {
+    "say": [
+     [
+      [
+       "nell",
+       "You've got it open."
+      ],
+      [
+       "brindle",
+       "I told it that it was being silly. It took it very well."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "Straight down, over the stones, and there's your road. It was a front step all along, poor thing. Nobody had told it."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "I'm not resting. I'm holding a gate. One does it with the whole back."
+      ]
+     ]
+    ]
+   }
+  ],
+  "morrow": [
+   {
+    "if": "nine",
+    "say": [
+     [
+      [
+       "morrow",
+       "After you. I take up a whole bench."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "kept",
+    "say": [
+     [
+      [
+       "morrow",
+       "It's getting warm in my pocket. Shall we?"
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "morrow",
+    "say": [
+     [
+      [
+       "morrow",
+       "I was only being quiet at things. Shall we?"
+      ]
+     ]
+    ]
+   },
+   {
+    "say": [
+     [
+      [
+       "morrow",
+       "One of those is you, I think. Third shelf up."
+      ]
+     ]
+    ]
+   }
+  ],
+  "pell": [
+   {
+    "say": [
+     [
+      [
+       "pell",
+       "I'm not speaking to you until we're moving."
+      ]
+     ],
+     [
+      [
+       "pell",
+       "Get on, Miss Vale. I should like to be angry sitting down."
+      ]
+     ]
+    ]
+   }
+  ],
+  "thimble": [
+   {
+    "say": [
+     [
+      [
+       "thimble",
+       "I'm having the window."
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "knocked": {
+  "courier": [
+   [
+    "courier",
+    "Sign here!"
+   ]
+  ],
+  "strolling": [
+   [
+    "strolling",
+    "I'm out, I'm afraid."
+   ]
+  ],
+  "morrow": [
+   [
+    "morrow",
+    "Come in. …No, that's me."
+   ]
+  ],
+  "brindle": [
+   [
+    "brindle",
+    "Occupied! …I do beg your pardon."
+   ]
+  ],
+  "pell": [
+   [
+    "pell",
+    "I'm not in. I'm angry."
+   ]
+  ],
+  "thimble": [
+   [
+    "thimble",
+    "Who's that? Is it for me? Can I keep it?"
+   ]
+  ],
+  "lamb": [
+   [
+    "lamb",
+    "Up?"
+   ]
+  ]
+ },
+ "trees": {
+  "t_b": [
+   [
+    [
+     "small",
+     "We're full."
+    ]
+   ],
+   [
+    [
+     "small",
+     "Try the next one along. They've got a landing."
+    ]
+   ],
+   [
+    [
+     "small",
+     "Is it the post? …It's never the post."
+    ]
+   ]
+  ],
+  "t_c": [
+   [
+    "nell",
+    "Whose was it, then?"
+   ]
+  ]
+ },
+ "frontKnock": [
+  [
+   [
+    "morrow",
+    "Come in!"
+   ],
+   [
+    "nell",
+    "I'm already in."
+   ],
+   [
+    "morrow",
+    "That was quick."
+   ]
+  ],
+  [
+   [
+    "morrow",
+    "It's open. It's all open."
+   ]
+  ]
+ ],
+ "things": {
+  "signpost": [
+   [
+    [
+     "nell",
+     "“The bridge.” “Trams, resting.” “The Borough, up.”"
+    ],
+    [
+     "nell",
+     "And one that says “Morrow.” It says it quietly."
+    ]
+   ]
+  ],
+  "board": [
+   [
+    [
+     "nell",
+     "They're off the wall of some big house. Somebody's put them out here, where anybody can ring them."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "“Front door, nursery, the sea, later, cook, nobody.”"
+    ]
+   ]
+  ],
+  "belltree": [
+   [
+    [
+     "nell",
+     "It's got bells where the apples ought to be."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "They aren't ripe. They only go tick."
+    ]
+   ]
+  ],
+  "notfar": [
+   [
+    [
+     "nell",
+     "“Not far now.”"
+    ],
+    [
+     "nell",
+     "It's very encouraging, for a plank."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "“Planks to date.” It's still counting."
+    ]
+   ]
+  ],
+  "parcel": [
+   [
+    [
+     "nell",
+     "It's been rained on. All you can read is “URGENT.”"
+    ]
+   ]
+  ],
+  "shelf": [
+   [
+    [
+     "nell",
+     "“Rain on a tin roof, Tuesday.” “Two people, not arguing.” “Kettle, just before.”"
+    ]
+   ],
+   [
+    [
+     "nell",
+     "“A cat, changing its mind.” “Snow, landing on snow.”"
+    ]
+   ],
+   [
+    [
+     "nell",
+     "“Somebody being let in.”"
+    ],
+    [
+     "nell",
+     "I like that one."
+    ]
+   ]
+  ],
+  "frontdoor": [
+   {
+    "if": "morrow pal:morrow",
+    "say": [
+     [
+      [
+       "nell",
+       "What happened to the front of your house?"
+      ],
+      [
+       "morrow",
+       "The lodger had it. He only takes what you don't need."
+      ],
+      [
+       "morrow",
+       "He left me the evening."
+      ]
+     ],
+     [
+      [
+       "nell",
+       "It isn't leading anywhere. It's just being a door."
+      ]
+     ]
+    ]
+   },
+   {
+    "say": [
+     [
+      [
+       "nell",
+       "It's the front of the house. It's over here, and the rest of it's over there."
+      ]
+     ]
+    ]
+   }
+  ],
+  "chair": [
+   [
+    [
+     "nell",
+     "It's got a dent in it the size of a hill."
+    ]
+   ]
+  ],
+  "basin": [
+   [
+    [
+     "nell",
+     "It's only a basin."
+    ],
+    [
+     "nell",
+     "It's listening, though."
+    ]
+   ]
+  ],
+  "washing": [
+   [
+    [
+     "nell",
+     "Eleven socks, all enormous."
+    ],
+    [
+     "nell",
+     "And one very, very small one."
+    ]
+   ]
+  ],
+  "time": [
+   [
+    [
+     "nell",
+     "“Number Nine. Lantern Row and back. Last car, thirty-first of August, 1982. Before supper.”"
+    ],
+    [
+     "nell",
+     "It never got its supper."
+    ]
+   ]
+  ],
+  "reqstop": [
+   [
+    [
+     "nell",
+     "“Request stop. Ask nicely.”"
+    ]
+   ]
+  ],
+  "note": [
+   [
+    [
+     "nell",
+     "“Not today, thank you.”"
+    ],
+    [
+     "nell",
+     "It's gone brown. It's been not today for years."
+    ]
+   ]
+  ],
+  "crack": [
+   [
+    [
+     "nell",
+     "“One bell, large. Said it all at once.”"
+    ]
+   ]
+  ],
+  "umbrella": [
+   [
+    [
+     "nell",
+     "Somebody's umbrella. It's been waiting longer than I have."
+    ]
+   ]
+  ],
+  "empty": [
+   [
+    [
+     "nell",
+     "It's left the light on, and a note. “Out.”"
+    ],
+    [
+     "nell",
+     "It's underlined it. Twice."
+    ]
+   ]
+  ]
+ },
+ "pal": {
+  "brindle": [
+   {
+    "if": "!va_bridge in:bridge",
+    "say": [
+     [
+      [
+       "brindle",
+       "In my experience, the more one hurries a thing, the more of it there is. Weddings especially."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "Stroll, dear. It can't abide strolling."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "!va_bridge",
+    "say": [
+     [
+      [
+       "brindle",
+       "Those sheep are out of step."
+      ],
+      [
+       "nell",
+       "They're standing still."
+      ],
+      [
+       "brindle",
+       "Out of step, dear."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "I like a view with a road in it. One can see who's late."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "Trams, resting. Well, so should I be, if I had to go everywhere sideways."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "va_bridge !morrow va_asked",
+    "say": [
+     [
+      [
+       "brindle",
+       "One short, are they? Poor souls. One can't call a register with one's eyes full of wool."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "There's a light, back along the top there. I should ask the house."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "va_bridge !morrow",
+    "say": [
+     [
+      [
+       "brindle",
+       "There's a light, back along the top of the bank. A house with no front. One hardly knows where to knock."
+      ]
+     ],
+     [
+      [
+       "brindle",
+       "I don't care for woods. They will rustle, and then one has to pretend it was oneself."
+      ]
+     ]
+    ]
+   }
+  ],
+  "morrow": [
+   {
+    "if": "nine",
+    "say": [
+     [
+      [
+       "morrow",
+       "Look at it. It's trying not to look pleased."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "va_flock kept",
+    "say": [
+     [
+      [
+       "morrow",
+       "It's very warm, this one. It knows where it's going."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "va_shy",
+    "k": "hint",
+    "say": [
+     [
+      [
+       "nell",
+       "What would it come out for?"
+      ],
+      [
+       "morrow",
+       "There was a lady used to say the stop. It came out for her like a cat for a tin."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "I hear her, some evenings, when the wind's off the town. Very small. “Change here.”"
+      ],
+      [
+       "morrow",
+       "I've never been quick enough with the cork."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "If we were standing next to her, I'd be quick enough."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "va_lamb !va_flock",
+    "say": [
+     [
+      [
+       "morrow",
+       "It's no use to anybody in my pocket."
+      ],
+      [
+       "morrow",
+       "It wants letting go somewhere it'll be missed."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "They're on the rails, I should think. You can hear a long way down a rail, if there's somebody you're listening for."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "!va_flock",
+    "say": [
+     [
+      [
+       "morrow",
+       "There's somebody very small ringing. In the wood. Up, and a bit to the left."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "You can hear a long way down a rail. That's why they lie on it. They're listening for somebody."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "The lavender's loud, this year. The bees have gone home, and it hasn't noticed."
+      ]
+     ]
+    ]
+   },
+   {
+    "if": "!va_shy",
+    "say": [
+     [
+      [
+       "morrow",
+       "It'll have heard us. I'd walk as if you were going somewhere else."
+      ]
+     ]
+    ]
+   },
+   {
+    "say": [
+     [
+      [
+       "morrow",
+       "I don't keep the sad ones. People send them. I put them out on the step, and by morning they've mostly dried."
+      ]
+     ],
+     [
+      [
+       "morrow",
+       "That was a cork, in the town. Somebody's had good news."
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "remarks": {
+  "brindle": {
+   "board": [
+    [
+     "brindle",
+     "Don't ring Cook. One never rings Cook."
+    ]
+   ],
+   "bridge": [
+    [
+     "brindle",
+     "I don't altogether trust a bridge that tells one things."
+    ]
+   ],
+   "wood": [
+    [
+     "brindle",
+     "Stand up straight, dear. They're looking."
+    ]
+   ],
+   "cutting": [
+    [
+     "brindle",
+     "I say! That's a railway!"
+    ],
+    [
+     "sheep",
+     "Mm."
+    ],
+    [
+     "brindle",
+     "…Carry on."
+    ]
+   ]
+  },
+  "morrow": {
+   "bridge": [
+    [
+     "morrow",
+     "I come over on a Sunday. It takes till Monday, if you stop and listen. It's a good creak."
+    ]
+   ],
+   "lamb": [
+    [
+     "morrow",
+     "Shh. …There. That's somebody very small."
+    ]
+   ],
+   "stop": [
+    [
+     "morrow",
+     "I used to sit here. It came round that bend singing."
+    ]
+   ],
+   "bell": [
+    [
+     "morrow",
+     "It said everything it had, all at once, and that was that. I've got the last bit. It's mostly “and.”"
+    ]
+   ],
+   "steps": [
+    [
+     "morrow",
+     "I'd forgotten there were steps."
+    ]
+   ]
+  },
+  "thimble": {
+   "gate": [
+    [
+     "thimble",
+     "'S a big door. What's it for?"
+    ],
+    [
+     "nell",
+     "Keeping people out."
+    ],
+    [
+     "thimble",
+     "Why?"
+    ]
+   ],
+   "bridge": [
+    [
+     "thimble",
+     "I had a plank off this. It grew another."
+    ]
+   ],
+   "board": [
+    [
+     "thimble",
+     "I had the bell for BOOTS. 'S in the bath, now."
+    ]
+   ]
+  }
+ },
+ "places": {
+  "gate": "the road up",
+  "meadow": "sheep (musical)",
+  "board": "bells. NOT Cook",
+  "belltree": "not ripe",
+  "steps": "front steps",
+  "bridge": "longer than it looks",
+  "wood": "old. listening",
+  "lamb": "lamb (up)",
+  "yard": "Morrow’s. shh",
+  "cutting": "warm rails",
+  "stop": "REQUEST STOP",
+  "shed": "9. not today",
+  "bell": "said it all at once"
+ }
+}
