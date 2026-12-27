@@ -50,6 +50,9 @@
   }
  },
  "pal": {
+  "thimble": [
+    {"say": [[["thimble", "The carpet stops."], ["nell", "They ran out."], ["thimble", "I've got a bit. 'S not the same carpet. 'S better."]], [["thimble", "That man's only got the one eyebrow."], ["nell", "Don't stare."], ["thimble", "I'm not. I'm choosing him one."]], [["thimble", "There's nothing in the pockets, here. They're only painted."]]]}
+  ],
   "pell": [
    {"if": "in:land !pa_met", "say": [[["pell", "I have it down as Palace, brackets, to follow."]], [["pell", "After you. I like to know what I'm drawing before I'm standing in it."]]]},
    {"if": "in:hall !pa_wing", "say": [[["pell", "There's nothing wrong with it. I've looked. It's most upsetting."]], [["pell", "Stand at this end and one sees the town through that arch. The real one. And in front of it, the other one. They do so nearly agree."]], [["pell", "If it were mine I should turn it until they did. But one doesn't like to touch."]]]},

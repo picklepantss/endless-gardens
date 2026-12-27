@@ -143,7 +143,11 @@
   "lamb": [
    "A very small bell-sheep",
    "#fff3dc"
-  ], "trunk": ["Somebody in the trunk", "#d8c09a"],
+  ],
+  "trunk": [
+   "Somebody in the trunk",
+   "#d8c09a"
+  ],
   "strolling": [
    "Somebody strolling",
    "#e3cfae"
@@ -425,6 +429,144 @@
     [
      "morrow",
      "I'm here. I'm only being quiet at things."
+    ]
+   ]
+  ],
+  "thimble": [
+   [
+    [
+     "thimble",
+     "Want a button?"
+    ],
+    [
+     "nell",
+     "Is it mine?"
+    ],
+    [
+     "thimble",
+     "'S better than yours."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "You've got four pockets. I counted. I only live in three."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "Hold this."
+    ],
+    [
+     "nell",
+     "What is it?"
+    ],
+    [
+     "thimble",
+     "'S string. 'S all right. I've got the other end."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "Have you seen my library card?"
+    ],
+    [
+     "thimble",
+     "'S on the wall."
+    ],
+    [
+     "nell",
+     "What wall?"
+    ],
+    [
+     "thimble",
+     "…'S a nice wall."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "Your bag used to rattle. 'S all right. I've got it."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "If you find one glove, somebody's lost it. If you find two, 'S shopping."
+    ]
+   ],
+   [
+    [
+     "nell",
+     "Do you ever give anything back?"
+    ],
+    [
+     "thimble",
+     "Always. I give back better ones."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "Guess what's in your pocket."
+    ],
+    [
+     "nell",
+     "You are."
+    ],
+    [
+     "thimble",
+     "…AND a conker."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "I never take big things. 'S rude."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "'S warm in the lining. There's half a mint."
+    ],
+    [
+     "nell",
+     "Half?"
+    ],
+    [
+     "thimble",
+     "There WAS half a mint."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "Swap."
+    ],
+    [
+     "nell",
+     "What for?"
+    ],
+    [
+     "thimble",
+     "Don't know yet. You go first."
+    ]
+   ],
+   [
+    [
+     "thimble",
+     "Who's that?"
+    ],
+    [
+     "nell",
+     "Where?"
+    ],
+    [
+     "thimble",
+     "I like his hat."
     ]
    ]
   ]

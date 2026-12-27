@@ -1,0 +1,6 @@
+// Somebody very keen, with a parcel. Twice: once getting away, once not.
+export const area = 'borough', flags = { gap: 1, linen: 1, bo_in: 1, bo_open: 1, bo_gap: 1 }, at = 'courier';
+export default async ({ go, path, until, ok, ev, choose, wait }) => {
+  await ev('G.area.crew.courier.run(null); G.area.crew.courier.put(-11.4, -36, 0); G.pl.place(-11.4, -29, Math.PI, 1.6); G.cam.snap(G.pl.p, 0); 0'); await ok('he has seen her', until('!!G.area.chase', 8)); await wait(1.4); await ok('she could simply wait', until('!!G.co', 20)); await ok('there is a form', until('!!G.choice', 60)); await choose(1); await ok('and that is all it was', until('!G.co', 60)); await ok('he goes back to work', ev('G.area.crew.courier.busy === false && !G.area.chase')); await ok('she can walk off', ev('G.pl.mode === "free"'));
+  await ev('G.area.chased = 0; G.area.crew.courier.run(null); G.area.crew.courier.put(-11.4, -36, 0); G.pl.place(-11.4, -29, 0, 1.6); 0'); await ok('again', until('!!G.area.chase', 8)); await ok('this time she runs', path([[-11.6, -22], [-12.0, -14.5], [-12.1, -9.4], [-11.6, -6.6], [-7.6, -5.0]], { near: .8, run: true })); await ok('and he gives up', until('!G.area.chase', 40, { to: [-6, 6], run: true })); await ok('without a word of blame', until('!G.co', 5));
+};

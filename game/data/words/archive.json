@@ -1,4 +1,7 @@
 {
+  "pal": { "thimble": [
+    {"say": [[["thimble", "All these drawers. And nobody LIVES in them."]], [["thimble", "I'm in here. Under T."], ["nell", "What does it say?"], ["thimble", "'S not finished."]], [["thimble", "She's got two pencils."], ["nell", "Leave her pencils."], ["thimble", "I only said two."]]]}
+  ] },
   "intro": [["nell", "It's all drawers."], ["nell", "…It's all drawers, all the way UP."]],
   "introLoft": [["nell", "It's drawers. It's all drawers, all the way DOWN."]],
   "introFlat": [["child", "Is it a library?"], ["nell", "It's drawers."], ["child", "That's better."]],

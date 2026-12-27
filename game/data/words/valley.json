@@ -1167,6 +1167,12 @@
    ]
   ]
  ],
+ "lambAlone": [
+  [
+   "nell",
+   "Morrow would know where to put a sound that size."
+  ]
+ ],
  "triedAlone": [
   [
    [
@@ -1781,6 +1787,7 @@
   ]
  },
  "pal": {
+  "thimble": [{"say": [[["thimble", "Everybody rings, here. I don't. 'S on purpose."]], [["thimble", "That sheep's got a bell."], ["nell", "It needs it."], ["thimble", "I know. I only held it."]], [["thimble", "'S somebody whistling, in the long grass."], ["nell", "That's the wind."], ["thimble", "'S got my tune, though."]]]}],
   "brindle": [
    {
     "if": "!va_bridge in:bridge",

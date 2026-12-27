@@ -160,8 +160,9 @@ def row(origin, bearing, z=0., solid=True, supper=True, stop=True, lights=1., bo
                 top, z_ = tall(i, h, (1, .73) if i == 2 else None, gran);
                 if i == 2: L_ = w + .2; hh = 1.10; zc = FIRST + h['st'] * .54; pike_room(top[1], .73 * L_ - .53, .73 * L_ + .53, zc - .55, zc + .55)
                 if gran:
-                    ps = top['side']; gran_hall(ps); plain = hexc('#b99468'); place.door('gran_door', ps, 1.62, 2.50, .0, 2.0, plain, hinge=1, style='planks', out=-.02); casing('H', ps, 1.62, 2.50, 0, 2.0, hexc('#d9c39c'), .13, (1,), .24); place.K.add('H', slab(ps(2.06, .06, .34), (.50, 1.2, .16), .03, (2, 3, 2), None, np.array([1.02, .95, .84]), .012, .5, 8), 'oldstone', True)
+                    ps = R.gran = top['side']; gran_hall(ps); plain = hexc('#b99468'); place.door('gran_door', ps, 1.62, 2.50, .0, 2.0, plain, hinge=1, style='planks', out=-.02); casing('H', ps, 1.62, 2.50, 0, 2.0, hexc('#d9c39c'), .13, (1,), .24); place.K.add('H', slab(ps(2.06, .06, .34), (.50, 1.2, .16), .03, (2, 3, 2), None, np.array([1.02, .95, .84]), .012, .5, 8), 'oldstone', True)
                     p = ps(1.62 - .065, sum(signs.GROWN) / 2, .140); place.sign('H', 'lr_pencil', p, .118, signs.GROWN[1] - signs.GROWN[0], (0, 1, 0), UP, frame=False)                                     # up the left-hand side of the frame
+                    if 'lr_new' in signs.UV: b0, b1, xx = signs.NEW; place.sign('newmark', 'lr_new', ps(1.62 - .065 + .118 * xx / 2, (b0 + b1) / 2, .1425), .118 * (1 - xx), b1 - b0, (0, 1, 0), UP, frame=False)
                     bracket('H', ps(2.06, 2.42, .12), (1, 0, 0), 12); put(place.K, 'H', 'plant', ps(2.86, 0, .36), 0, 1.7, 6); put(place.K, 'H', 'boots', ps(1.25, 0, .30), math.pi / 2, .9, 8)
                 if i == 0: place.sign('H', 'lr_name', top[1](w * .5, FIRST + .30, .135), 1.02, .25, (1, 0, 0), UP, frame=False)
             Q.turn = rz + yaw * 1.; Q.lamps = [(p, e * lights, c_, r) for p, e, c_, r in Q.lamps]; Q.carry(fx, {'main': name, 'H': name, 'L': f'rowl_{i}', 'L2': f'lamp_{i}'}, c)
@@ -172,7 +173,7 @@ def row(origin, bearing, z=0., solid=True, supper=True, stop=True, lights=1., bo
             st = fx(np.array([dx, -.30, 0.])); K.box(st[0], st[1], .56, .20, rot, z - .5, z + .30, 'stone', stair=1); st = fx(np.array([dx, -.46, 0.])); K.box(st[0], st[1], .67, .36, rot, z - .5, z + .15, 'stone', stair=1)
         s += w + GAP
     g5 = R.house[5]['fx']; w5 = HOUSES[5]['w']; p, e = g5(np.array([w5 + 1.35, 2.06 - .0, 0.])), g5(np.array([w5, 2.06, 0.])); v = e - p; at('gran_side', p[0], p[1], math.degrees(math.atan2(v[0], v[1])), z=z)
-    if supper: _supper(R, z, solid)
+    if supper: _supper(R, z, solid, 3.05 if supper is True else supper)                      # supper=2.6: how far out from the fronts the tables are
     if stop: _stop(R, z, solid, tram)
     k = place.K; swap = dict(felt='canvas', knit='canvas', glass='metal', clay='plaster')                    # every kind of paint on a house is one more errand for the machine
     for g in [h['name'] for h in R.house] + ['row_supper', 'row_cups', 'row_stop']:
@@ -181,9 +182,9 @@ def row(origin, bearing, z=0., solid=True, supper=True, stop=True, lights=1., bo
         if lamps: to = g.replace('row_', 'rowl_') if g[-1].isdigit() else 'g_lamp2'; k.group(to, light='none'); k.g[to]['parts'] += lamps
     return R
 
-def _supper(R, z, solid):
+def _supper(R, z, solid, t0=3.05):
     """one long table made of four that were never introduced, and a chair for everybody, none of them related"""
-    q = np.random.default_rng(88); g, u = 'row_supper', 'row_cups'; W_ = R.W; s = -3.6; t0 = 3.05; K.group(g, W_(1.2, t0)); K.group(u, W_(1.2, t0)); K.group('row_candles', W_(1.2, t0), light='none', parent=u); P.dark.add('row_candles'); cloths = [CREAM * 1.08, hexc('#c98a72'), hexc('#9db39a'), hexc('#e6cf9a')]; n = 0; R.seats = []; rz = R.rz
+    q = np.random.default_rng(88); g, u = 'row_supper', 'row_cups'; W_ = R.W; s = -3.6; K.group(g, W_(1.2, t0)); K.group(u, W_(1.2, t0)); K.group('row_candles', W_(1.2, t0), light='none', parent=u); P.dark.add('row_candles'); cloths = [CREAM * 1.08, hexc('#c98a72'), hexc('#9db39a'), hexc('#e6cf9a')]; n = 0; R.seats = []; rz = R.rz
     for i, (L_, h, wd) in enumerate(((2.3, .74, .86), (1.7, .70, .74), (2.6, .78, .90), (1.9, .72, .80))):
         t1 = t0 + q.normal(0, .05); yaw = q.normal(0, .03); A_ = lambda x, y, zz=0.: W_(s + L_ / 2 + (x * math.cos(yaw) - y * math.sin(yaw)), t1 - (x * math.sin(yaw) + y * math.cos(yaw)), zz); c = cloths[i]
         for x in (-1, 1):

@@ -82,7 +82,8 @@ export default class Palace extends Area {
   leave() { nellStood(this.G); this.G.nell.root.visible = true; this.G.nell.root.rotation.x = 0; this.G.snd.loopStop?.('sea'); }
   wake(p) { if (!p) return p; p = { y: 0, ...p }; const f = this.f, r = where(p); if (r === 'ball' && !f.pa_wing) return this.spot('hall'); if (r === 'logg' && p.z < -8.4 && !f.pa_view) return this.spot('loggia'); if (r === 'doors' && !f.pa_view) return this.spot('loggia'); if (r === 'kitchen' && !f.pa_gran) return this.spot('doors'); if (r === 'ball' && !f.pa_stairs && p.x < -23.3) return { x: -22.4, y: 0, z: 1.4, f: -PI / 2 }; return p; }
   safe() { return this.spot({ land: 'land', hall: 'hall', ball: 'ball', logg: 'loggia', doors: 'doors', kitchen: 'kitchen' }[this.region] || 'start'); }
-  arrive(at) { const G = this.G, f = this.f; super.arrive(at); if (at === 'sea') { f.sidedoor = f.pa_gran = f.pa_asked = 1; this.reset(); this.atHome(); this.jobs(); G.after(1.6, () => { this.swing('d_side', 0); G.talk.say(this.words.back, { soft: 1 }); }); return; } if (at === 'borough' || f.pa_in) return; f.pa_in = 1; G.co = this.intro(); }
+  arrive(at) { const G = this.G, f = this.f; super.arrive(at); if (at === 'sea') { f.sidedoor = f.pa_gran = f.pa_asked = 1; this.reset(); this.atHome(); this.jobs(); G.after(1.6, () => { this.swing('d_side', 0); G.talk.say(this.words.back, { soft: 1 }); }); return; } if (at !== 'borough') this.again(); }
+  again() { if (!this.f.pa_in) this.G.co = this.intro(); }
   aim() { const f = this.f, A = this.words.aims, c = this.G.state.clues.includes('notice'); return f.sidedoor ? A.sea : c ? A.side : f.pa_gran ? (f.pa_tea ? A.house : A.tea) : f.pa_marks ? A.marks : f.pa_view ? A.doors : f.pa_stairs ? (this.G.pl.p.y > 3 ? A.view : A.up) : f.pa_sung ? A.stairs : f.pa_wing ? A.party : f.pa_met ? A.turn : A.hall; }
   // the others have lives of their own here
   home(id) { const f = this.f; if (f.pa_gran) return f.pa_asked ? { ...INSIDE[id], y: ZU, job: stands } : { ...DOOR[id], y: ZU, job: stands };
@@ -90,7 +91,7 @@ export default class Palace extends Area {
   found(k) { const y = this.G.pl.p.y; if (k === 'gap' && this.f.pa_stairs) return false; return (k === 'stairtop' || k === 'logg' || k === 'doors' || k === 'kitchen') === y > 2.5; }
 
   // ------------------------------------------------------------ on the way in
-  *intro() { const G = this.G, W = this.words.intro, g = G.pals.g; G.pl.mode = 'script'; this.nine.open(.72).lit(.6, .5); G.shot(V(5.2, 1.2, 20.2), V(-.8, 2.7, 9), 1); yield* G.waitS(.7); this.nine.breath(); yield* G.waitS(1.1); G.shot(V(2.9, .35, 15.3), V(-.4, 3.3, 8.4), 0, { v: .45 }); G.glance(V(0, 3.9, 9), 9); yield* G.waitS(1.9); yield* this.lines_(W[G.state.pal] || W.none, { [G.state.pal]: g }); G.unshot(0); G.ui.pencil(this.aim(), 9); G.checkpoint(true); }
+  *intro() { const G = this.G, W = this.words.intro, g = G.pals.g; this.f.pa_in = 1; G.pl.mode = 'script'; this.nine.open(.72).lit(.6, .5); G.shot(V(5.2, 1.2, 20.2), V(-.8, 2.7, 9), 1); yield* G.waitS(.7); this.nine.breath(); yield* G.waitS(1.1); G.shot(V(2.9, .35, 15.3), V(-.4, 3.3, 8.4), 0, { v: .45 }); G.glance(V(0, 3.9, 9), 9); yield* G.waitS(1.9); yield* this.lines_(W[G.state.pal] || W.none, { [G.state.pal]: g }); G.unshot(0); G.ui.pencil(this.aim(), 9); G.checkpoint(true); }
 
   // ------------------------------------------------------------ the table with everywhere on it
   setFar(k) { for (const u of this.farU) { if (u.uDim) u.uDim.value = .75 + k * 1.1; if (u.uFlash) u.uFlash.value = k * .16; } }

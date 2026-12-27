@@ -15,6 +15,7 @@ export class Area {
   arrive(at) { this.G.stand(this.spot(at) || this.spot('start')); }          // walk in by one of the ways in
   leave() { }
   wake(p) { return p; }                                   // somewhere sensible to stand, given where she was
+  again() { }                                             // picked up where she left off: whatever was about to happen when the book was closed
   safe() { return this.spot('start'); }                    // 'Go back to the path'
   tick() { }
   title(dt, c) { return false; }                          // the picture behind the title. true if it placed the camera

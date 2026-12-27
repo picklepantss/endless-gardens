@@ -16,5 +16,5 @@ out/
 *.key
 
 # half-painted textures, and scenery only used to take the photograph
-art/tex/_raw*.png
+art/tex/_raw*
 game/assets/people/row_far.glb

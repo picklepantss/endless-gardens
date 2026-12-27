@@ -1,6 +1,13 @@
 """The last Friday of summer, 1989. A photograph shop, a launderette, a wall that shouldn't have a street sign on it, and a little yellow house.
 Nell walks west, into the sun. Plan: x east, y north. The pavement is y -3..0; everything interesting is on the north side of it."""
 from place import *
+_cr = crooked
+def crooked(name, a, b, *k, **kw):
+    """the same house, with its two front corners filled in: without them the sky shows through between the front and the side"""
+    keep, top = K.box, []; K.box = lambda *q, **w: (top.append(q[6]) if w.get('id') == name else None, keep(*q, **w))[1]; out = _cr(name, a, b, *k, **kw); K.box = keep
+    d = np.subtract(b, a) * 1.; L = np.hypot(*d); d /= L; m = kw.get('mat') or (k[4] if len(k) > 4 else 'plaster')
+    for s in (0., L): K.add(kw.get('grp', 'st_house'), plank(out[0](s, -.05, .0), out[max(out)](s, top[-1], .0), .32, .32, (d[1], -d[0], 0), np.asarray(k[3]) * .92, wob=.004), m)
+    return out
 P.name = 'street'; P.x, P.y = (-40, 38), (-20, 14); P.st = .25; P.see = 1.; KERB = -3.05; P.cuts = ((), (KERB - .03, KERB + .03, -9.03, -8.97, 0))
 def gh_(x, y): y = np.asarray(y, float); z = np.where((y > KERB) | (y < -9), .13, .0 + .05 * np.cos((y + 6) / 3 * math.pi / 2)); return np.broadcast_to(z, np.broadcast(np.asarray(x), y).shape)
 P.gh = gh_; P.path = lambda p: np.where((p[..., 1] > KERB) | (p[..., 1] < -9), -1., 1.); P.rough = .04; P.tosun = sunfrom(-117, 19); P.sun = ((1, .77, .47), 5.0, .03); P.fill = ((-.5, .62, -.6), (1, .88, .74), 1.15, 1.5); P.env = 'w_street'; P.envk = 2.0; P.least = (.19, .165, .135); P.res = 2560; P.own = ['signs']
@@ -158,7 +165,7 @@ K.group('st_chalk', shadow=False); scatter(26, lambda x, y: (-.35 < y < -.12 and
 # both ends of the street are somebody else's street
 for i, (y0, y1, c) in enumerate(((-18.4, -12.2, '#c9a084'), (-12, -5.4, '#c98468'), (-5.2, 1.4, '#dcc8a6'), (1.6, 8.4, '#c08068'))):
     kw = dict(jetty=0, lean=(0, 0), rh=2.5, gable=i == 2, lit=.6, shutters=0, grp='st_over', cell=1.2, first=2.9, storey=2.6, mat='plaster' if i == 2 else 'brick', timberc=PALE_)
-    crooked(f'west{i}', (-37.6, y1), (-37.6, y0), 4.5, 2, i + 21, hexc(c), roofc=hexc(('#9a5f52', '#77605a', '#8c6a5c', '#a3664a')[i]), doorat=(y1 - y0) * .3, **kw); crooked(f'east{i}', (35.6, y0), (35.6, y1), 4.5, 2, i + 31, hexc(c), roofc=hexc(('#77605a', '#9a5f52', '#a3664a', '#8c6a5c')[i]), doorat=(y1 - y0) * .6, **kw)
+    crooked(f'west{i}', (-33.1, y0), (-33.1, y1), 4.5, 2, i + 21, hexc(c), roofc=hexc(('#9a5f52', '#77605a', '#8c6a5c', '#a3664a')[i]), doorat=(y1 - y0) * .3, **kw); crooked(f'east{i}', (31.1, y1), (31.1, y0), 4.5, 2, i + 31, hexc(c), roofc=hexc(('#77605a', '#9a5f52', '#a3664a', '#8c6a5c')[i]), doorat=(y1 - y0) * .6, **kw)
 K.group('far', shadow=False); K.add('far', lathe((-56, -4.5, 0), [(1.6, 0), (1.55, 10), (1.85, 10.3), (1.3, 11), (.10, 21)], np.array([1.0, .85, .7]) * 1.1, 8), 'oldstone', True)
 for i, (x, y, h) in enumerate(((-46, -14, 7.5), (-47, 6, 8.2), (-52, 14, 8.8), (-49, -22, 7), (43, -8, 8), (45, 8, 7.4), (-12, 16, 9), (8, 17, 8.6), (22, 16, 9.2), (-2, -26, 9), (16, -26, 8.4), (-24, -25, 8.8))):
     roof('far', (x, y), (0, 1) if i % 3 else (1, 0), 6, 8.5, h - 2.6, 2.6, .2, .03, hexc(('#9a5f52', '#77605a', '#8c6a5c')[i % 3]) * 1.1, i, bell=.05); K.add('far', box((x, y, (h - 2.6) / 2), (5.4, 5.4, h - 2.6), hexc('#c08068'), 'plaster')[0], 'plaster'); chimney(x + 1.4, y + .6, h - 1.2, 1., 'far')

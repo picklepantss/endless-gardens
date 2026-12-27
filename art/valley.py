@@ -10,8 +10,19 @@ signs.atlas('valley', [('vale', 640, 170, '#d9c294', IN_, [('THE VALLEY OF BELLS
     ('time', 330, 250, PA_, IN_, [('NUMBER NINE', KO, 38), ('Lantern Row and back', G_, 28), ('LAST CAR', KO, 26), ('31 Aug. 1982, before supper', RE, 42)]), ('crack', 330, 120, '#8a7a4a', '#ffe6b0', [('ONE BELL, LARGE', KO, 30), ('Said it all at once.', RE, 40)], dict(border=False)), ('ringer', 270, 110, PA_, IN_, [('RINGER OUT.', KO, 30), ('You will have heard.', RE, 38)]),
     *[(f'arm{i}', 380, 84, c, i_, (s, f, z)) for i, (c, i_, s, f, z) in enumerate((('#d9c294', IN_, 'THE BRIDGE', G_, 44), ('#8f5a3c', '#ffe6b0', 'trams (resting)', MI, 44), ('#5f7a68', '#f6e6bd', 'THE BOROUGH, UP', KO, 34), ('#d9c294', '#8a3a2c', 'Morrow. quietly', RE, 54)))],
     *[(f'bb{i}', 190, 62, '#e2cfa2', IN_, (s, G_, 27), dict(border=False, wear=.3)) for i, s in enumerate(('FRONT DOOR', 'NURSERY', 'THE SEA', 'LATER', 'COOK', 'NOBODY'))],
-    *[(f'lb{i}', 230, 110, '#f0dfb8', IN_, [(a, KO, 25), (b, RE, 31)], dict(border=False, wear=.25)) for i, (a, b) in enumerate(LB)]], .8)
+    *[(f'lb{i}', 230, 110, '#f0dfb8', IN_, [(a, KO, 23), ('laughing so hard', RE, 25), ('she has to sit down', RE, 25)] if i == 4 else [(a, KO, 25), (b, RE, 31)], dict(border=False, wear=.25)) for i, (a, b) in enumerate(LB)]], .8)
 rr = np.random.default_rng(62)
+def slab(c, size, r=.03, n=(3, 3, 2), rot=None, col=(1, 1, 1), jit=.01, uv=.5, seed=0, f=2.):
+    """setkit's soft-cornered block with one bevel instead of two. nobody has counted yet"""
+    h = np.array(size, float) / 2; r = min(r, h.min() * .98); V, F = [], []; k = 0
+    for ax in range(3):
+        i, j = [(1, 2), (2, 0), (0, 1)][ax]; gi, gj = [np.unique(np.concatenate([[-1, 1], np.linspace(-1 + r / h[a], 1 - r / h[a], max(2, n[a] - 1 if n[a] > 3 else 2))])) for a in (i, j)]
+        for sg in (1, -1):
+            A, B = np.meshgrid(gi, gj, indexing='ij'); P = np.zeros((*A.shape, 3)); P[..., ax] = sg; P[..., i] = A; P[..., j] = B; P = P * h; q = np.clip(P, -(h - r), h - r); d = P - q; P = q + d / (np.linalg.norm(d, axis=-1, keepdims=True) + 1e-9) * r
+            m = P.shape[0] * P.shape[1]; ix = np.arange(m).reshape(P.shape[:2]) + k; fq = np.stack([ix[:-1, :-1], ix[1:, :-1], ix[1:, 1:], ix[:-1, 1:]], -1).reshape(-1, 4); V.append(P.reshape(-1, 3)); F.append(fq if sg > 0 else fq[:, ::-1]); k += m
+    V = np.concatenate(V); F = np.concatenate(F); nn = V / (np.linalg.norm(V, axis=1, keepdims=True) + 1e-9); V = V + nn * (n3(V + np.array([seed * 3.1, seed * 1.7, seed]), f, seed)[:, None] * jit); U = uv_box(V, F, uv) + np.random.default_rng(abs(int(seed))).random(2) * 3
+    if rot is not None: V = V @ np.asarray(rot).T
+    return V + np.asarray(c, float), F, U, np.tile(np.asarray(col, float), (len(V), 1))
 def ss(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def curve(pts, n=4):
     p = np.array(pts, float); q = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); out = []
@@ -49,7 +60,7 @@ def fence(pts, h=.55, id='edge', thick=.10, z=None):
 # ------------------------------------------------------------ trees that were here first
 BARK, MOSSC = np.array([.80, .60, .50]), np.array([.86, .84, .40]); RUS = [np.array(q) for q in ((2.05, 1.25, .58), (1.85, 1.00, .58), (1.75, .92, .88), (1.95, 1.45, .58), (1.60, .84, .92))]
 def normals(v, f): n = np.zeros_like(v); t = v[f[:, :3]]; m = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); [np.add.at(n, f[:, i], m) for i in range(3)]; return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-9)
-def giant(name, x, y, r=1.1, H=8., seed=0, lean=(0., 0.), limbs=5, tris=3400, vines=1., canopy=1., hollow=None, fork=None, face=0., g=None, low=0):
+def giant(name, x, y, r=1.1, H=8., seed=0, lean=(0., 0.), limbs=5, tris=2700, vines=1., canopy=1., hollow=None, fork=None, face=0., g=None, low=0, bare=()):
     q = np.random.default_rng(seed + 7000); z0 = float(land(x, y)) - .12; g = K.group(g or name, (x, y, 0)); trunks.append((x, y, r)); c = Clay(); ph = q.uniform(0, TAU); T = np.linspace(0, 1, 9); hT = H * .62
     ax = lambda t: np.array([lean[0] * t ** 1.4 + .34 * r * math.sin(t * 5.2 + ph) * t, lean[1] * t ** 1.4 + .34 * r * math.cos(t * 4.4 + ph) * t, hT * t]); rad = lambda t: r * (1.0 + .62 * math.exp(-t * hT / .8) - .30 * t + .06 * math.sin(t * 17 + ph)); c.add(path([ax(t) for t in T], [rad(t) for t in T]), BARK, .1)
     for k in range(7):                                             # feet
@@ -64,20 +75,20 @@ def giant(name, x, y, r=1.1, H=8., seed=0, lean=(0., 0.), limbs=5, tris=3400, vi
         for i in range(9): b += q.normal(0, .20); e += q.normal(0, .20) - (.08 if i > 4 else 0); Q.append(Q[-1] + ln / 9 * np.array([math.cos(b) * math.cos(e), math.sin(b) * math.cos(e), math.sin(e)]))
         R_ = np.interp(np.linspace(0, 1, 10), (0, .15, .5, 1), (.52 * r, .36 * r, .22 * r, .05)); c.add(path(Q[:4], list(R_[:4])), BARK, .22); Qw = np.array(Q[3:]) + [x, y, z0]; K.add(g, tube(Qw, R_[3:] * 1.04, 8, BARK * q.uniform(.92, 1.08), (.55, .45), rfun=lambda a_, u_: 1 + .18 * np.cos(a_ * 3 + u_ * 7)), 'bole', True); tips.append((np.array(Q) + [x, y, z0], R_))
     ex = r * 3.7 + .2; tp = ax(1.); reach = max(np.abs(np.array([q_ - [x, y, z0] for Q, _ in tips for q_ in Q[:4]])).max() if tips else 0, ex) + r * .5
-    v, f, cc = c.mesh((-ex, -ex, -.35), (ex, ex, max(hT, *(Q[3][2] - z0 for Q, _ in tips)) + r * .9), max(.10, r * .125), tris); n = normals(v, f); w = v + [x, y, z0]; v = v + n * (n3(w * [1, 1, .35], 3.1, seed)[:, None] * .055 * r); up = np.clip(n[:, 2] * 1.1 - .12 + .45 * n3(w, 1.2, seed + 4), 0, 1)[:, None] * np.clip(1.5 - v[:, 2:3] / hT * .8, .2, 1)
+    v, f, cc = c.mesh((-ex, -ex, -.35), (ex, ex, max(hT, *(Q[3][2] - z0 for Q, _ in tips)) + r * .9), max(.10, r * .125), tris); f = np.asarray(f); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; f = f[np.sort(np.unique(np.sort(f, 1), axis=0, return_index=True)[1])]; n = normals(v, f); w = v + [x, y, z0]; v = v + n * (n3(w * [1, 1, .35], 3.1, seed)[:, None] * .055 * r); up = np.clip(n[:, 2] * 1.1 - .12 + .45 * n3(w, 1.2, seed + 4), 0, 1)[:, None] * np.clip(1.5 - v[:, 2:3] / hT * .8, .2, 1)
     cc = mix(cc * (.92 + .16 * n3(w, .8, seed + 2))[:, None], MOSSC * (.9 + .25 * n3(w, 2.2, seed + 5))[:, None], up * .85); U = uv_box(v, f, .42 / max(r, .7)); K.add(g, (v + [x, y, z0], f, U, cc), 'bole', True); K.cyl(x, y, r * 1.12, z0 - 1, z0 + H, 'tree', id=name)
     for k in range(5): a = q.uniform(0, TAU); R = r * q.uniform(1.5, 2.6); K.card('c_fern', (x + math.cos(a) * R, y + math.sin(a) * R, float(land(x + math.cos(a) * R, y + math.sin(a) * R)) - .04), q.uniform(.8, 1.3), q.uniform(.6, 1.0), a + math.pi / 2 + q.normal(0, .5), tint=(1.05, .98, .9))
-    for Q, R_ in tips:
+    for li, (Q, R_) in enumerate(tips):
         for i in range(2, 10):
-            if q.random() < .62 * vines and i < 9: h = min(q.uniform(1.1, 2.7), Q[i][2] - float(land(Q[i][0], Q[i][1])) - 1.9 - low); h > .7 and K.card('c_vine', Q[i] - [0, 0, R_[i] * .6], q.uniform(.9, 1.5), -h, q.uniform(0, TAU), tint=np.array([1.16, .98, .96]) * q.uniform(.95, 1.25), sway=.8)
+            if q.random() < .62 * vines and i < 9 and li not in bare: h = min(q.uniform(1.1, 2.7), Q[i][2] - float(land(Q[i][0], Q[i][1])) - 1.9 - low); h > .7 and K.card('c_vine', Q[i] - [0, 0, R_[i] * .6], q.uniform(.9, 1.5), -h, q.uniform(0, TAU), tint=np.array([1.16, .98, .96]) * q.uniform(.95, 1.25), sway=.8)
         for i in (4, 6, 8):                                        # and a few twigs that never settled on a direction
             b, e = q.uniform(0, TAU), q.uniform(-.2, .9); W_ = [np.array(Q[i])]
-            for _ in range(6): b += q.normal(0, .55); e += q.normal(0, .45); W_.append(W_[-1] + .30 * np.array([math.cos(b) * math.cos(e), math.sin(b) * math.cos(e), math.sin(e)]))
-            K.add(g, tube(W_, np.linspace(R_[i] * .55 + .02, .012, 7), 5, BARK * .9, (.8, .6)), 'bole', True)
+            for _ in range(5): b += q.normal(0, .55); e += q.normal(0, .45); W_.append(W_[-1] + .36 * np.array([math.cos(b) * math.cos(e), math.sin(b) * math.cos(e), math.sin(e)]))
+            K.add(g, tube(W_, np.linspace(R_[i] * .55 + .02, .012, 6), 4, BARK * .9, (.8, .6)), 'bole', True)
         if canopy:
-            for i in (6, 8, 9):
-                s = q.uniform(.62, 1.10) * (1.15 if i == 9 else .85); tn = RUS[q.integers(5)] * q.uniform(.85, 1.1); o = Q[i] + q.normal(0, .25, 3) + [0, 0, s * .40]; pt = ball(o, (s * 1.2, s * 1.2, s * .66), tn, 10, 7); pv = np.asarray(pt[0]); K.add(g, (pv + (n3(pv, 1.9, seed) * .42 + n3(pv, 4.3, seed + 1) * .16)[:, None] * (pv - o), pt[1], uv_box(pv, pt[1], .45), pt[3] * (.72 + .38 * np.clip((pv[:, 2:3] - o[2]) / s + .4, 0, 1))), 'hedge', True)
-                for j in range(int(13 * canopy)): d = unit(q.normal(0, 1, 3) * [1, 1, .55]); e_ = o + d * s * [1.15, 1.15, .66]; w_ = s * q.uniform(.75, 1.25); K.card('c_leaves', e_ - [0, 0, w_ * .42], w_, w_ * q.uniform(.75, 1.0), q.uniform(0, TAU), tint=tn * q.uniform(.62, .95), sway=.5, grp='c_' + g)
+            for i in ((9,) if li in bare else (6, 8, 9)):
+                s = .34 if li in bare else q.uniform(.62, 1.10) * (1.15 if i == 9 else .85); tn = RUS[q.integers(5)] * q.uniform(.85, 1.1); o = Q[i] + q.normal(0, .25, 3) + [0, 0, s * .40]; pt = ball(o, (s * 1.2, s * 1.2, s * .66), tn, 9, 6); pv = np.asarray(pt[0]); K.add(g, (pv + (n3(pv, 1.9, seed) * .42 + n3(pv, 4.3, seed + 1) * .16)[:, None] * (pv - o), pt[1], uv_box(pv, pt[1], .45), pt[3] * (.72 + .38 * np.clip((pv[:, 2:3] - o[2]) / s + .4, 0, 1))), 'hedge', True)
+                for j in range(int(13 * canopy)): d = unit(q.normal(0, 1, 3) * [1, 1, .55]); e_ = o + d * s * [1.15, 1.15, .66]; w_ = s * q.uniform(.75, 1.25); K.card('c_leaves', e_ - [0, 0, w_ * .42], w_, w_ * q.uniform(.75, 1.0), q.uniform(0, TAU), tint=tn * q.uniform(.66, 1.05), sway=.5)
     return ax, rad, z0
 
 # ------------------------------------------------------------ towers. they lean because they are listening
@@ -124,7 +135,7 @@ fence([(-1.7, GY - 1.3), (1.6, -7.7), (6.0, -8.0), (9.0, -12.9)]); fence([(-1.7,
 px, py = 12.6, -2.7; pz = float(land(px, py)); O_ = np.array([px, py, pz]); K.add(g, tube([O_ - [0, 0, .2], O_ + [.03, .02, 1.2], O_ + [-.03, .0, 2.55]], [.085, .070, .055], 9, WOODC * .95, (3, 1.4)), 'wood', True); K.add(g, lathe(O_ + [-.03, 0, 2.52], [(.09, 0), (.15, .10), (.12, .20), (.03, .30)], BRASS, 12), 'metal', True); K.cyl(px, py, .15, pz - 1, pz + 2.6, 'wood', id='signpost')
 for i, (z, a) in enumerate(((2.26, 88), (2.03, 77), (1.80, 246), (1.57, 24))):
     d = np.array([math.sin(math.radians(a)), math.cos(math.radians(a)), .03 * (-1) ** i]); n_ = np.array([d[1], -d[0], 0]); o = O_ + [0, 0, z]; K.add(g, plank(o + d * .02, o + d * 1.02, .20, .032, n_, WOODC * rr.uniform(.8, 1.1), n=4), 'wood'); K.add(g, plank(o + d * 1.0, o + d * 1.12, .20, .032, n_, WOODC, taper=.1, n=2), 'wood')
-    for sd in (1, -1): p4 = [o + n_ * sd * .021 + d * (.52 + sd * q_ * .44) + UP * h for q_, h in ((-1, -.085), (1, -.085), (1, .085), (-1, .085))]; (a_, b_, c_, d_) = UVS[f'arm{i}']; K.add(g, facing(quad([p4[0], p4[1], p4[2], p4[3]] if sd > 0 else p4, (1, 1, 1), ((c_, b_), (a_, b_), (a_, d_), (c_, d_)) if sd > 0 else ((c_, b_), (a_, b_), (a_, d_), (c_, d_))), n_ * sd), 'signs')
+    for sd in (1, -1): p4 = [o + n_ * sd * .021 + d * (.52 + sd * q_ * .44) + UP * h for q_, h in ((-1, -.085), (1, -.085), (1, .085), (-1, .085))]; (a_, b_, c_, d_) = UVS[f'arm{i}']; K.add(g, facing(quad([p4[0], p4[1], p4[2], p4[3]] if sd > 0 else p4, (1, 1, 1), ((a_, b_), (c_, b_), (c_, d_), (a_, d_))), n_ * sd), 'signs')
 P.extra['signpost'] = g2t(O_)
 # a board of servants' bells, from a house that has gone. it still answers
 bx, by = 17.4, -9.2; bz = float(land(bx, by)); dB = unit(np.array([.94, .34, 0])); nB = np.array([-dB[1], dB[0], 0]); BP = lambda s, z, o=0.: np.array([bx, by, bz]) + dB * s + nB * o + UP * z
@@ -181,16 +192,20 @@ for s, sd in ((0., -1), (BL, 1)):                                   # over each 
 P.extra['bridge'] = dict(a=[float(BA[0]), float(-BA[1])], b=[float(BB[0]), float(-BB[1])], len=BL, za=zA, zb=zB, rise=.55, s0=S0, s1=S1, pitch=PIT, sink=SINK)
 at('bridge_w', *PB(-1.2, 0)[:2], 77); at('bridge_e', *PB(BL + 1., 0)[:2], 257); fence([PB(-.1, 1.36)[:2], (35.75, .18)], .7); fence([PB(-.1, -1.36)[:2], (36.3, -2.1)], .7); fence([PB(BL + .1, 1.4)[:2], (45.4, 4.2), (45.2, 7.4), (42.6, 10.4), (38.6, 11.6), (33, 11.9), (28, 10.9), (23.4, 9.0), (14.2, 8.9), (12.7, 8.8)], .5); fence([PB(BL + .1, -1.4)[:2], (45.6, -4), (45.1, -8.4), (46, -12.9)], .55)
 K.group('water', light='none'); wc = (1, 1, 1)
-def ribbon(line, hw, z, y0=0.): L = np.array(line); T = np.gradient(L, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], -1); n = len(L); return facing(sheet_uv(lambda u, v: (*(L[int(round(v * (n - 1)))] + N[int(round(v * (n - 1)))] * hw * (u * 2 - 1)), z), 3, n, wc, lambda u, v: (.5 + (u - .5) * .9, .5)), UP)
-bl_ = BROOK[BROOK[:, 0] < 37.6]; K.add('water', ribbon(bl_, 1.9, -.30), 'water'); K.add('water', ribbon(RAV, 4.2, -2.55), 'water')
-P.extra['fall'] = [g2t((37.5, 5.9, -.30)), g2t((38.3, 5.2, -2.55))]
+# water goes where the ground goes: along the top, down in steps, along the bottom. u: from bank to bank. v: how far it has come (4 m to one)
+def stream(line, hw, top, low, step=0., each=.30):
+    L = np.array(line, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; n = int(s[-1] / each) + 2; q_ = np.linspace(0, s[-1], n); C = np.stack([np.interp(q_, s, L[:, 0]), np.interp(q_, s, L[:, 1])], -1); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], -1)
+    Z = np.minimum.accumulate(np.clip(land(C[:, 0], C[:, 1]) + .20, low, top)); k = (top - Z) / step if step else Z * 0; Z = np.maximum(low, top - step * (np.floor(k) + ss(.62, .98, k % 1))) if step else Z; j = lambda v: int(round(v * (n - 1)))
+    W = np.where(Z < top - .05, hw * .66, hw) if step else np.full(n, hw); bend = lambda u: (.34 * (1 - (u * 2 - 1) ** 2) + .10 * math.sin(u * 11 + 1)) if step else 0.; return C, Z, facing(sheet_uv(lambda u, v: (*(C[j(v)] + N[j(v)] * W[j(v)] * (u * 2 - 1)), float(np.interp(q_[j(v)] - bend(u), q_, Z))), 8 if step else 5, n, wc, lambda u, v: (u, q_[j(v)] / 4)), UP)
+bl_ = BROOK[BROOK[:, 0] < 37.0]; BC_, BZ_, part_ = stream(bl_, 1.9, -.30, -2.60, .56, .22); K.add('water', part_, 'water'); K.add('water', stream([(35.0, 8.45), *RAV], 4.2, -2.55, -2.55)[2], 'water'); FALL = [i for i in range(1, len(BZ_)) if BZ_[i] < -.36 and BZ_[i - 1] >= -.36] + [i for i in range(1, len(BZ_)) if BZ_[i] <= -2.5 and BZ_[i - 1] > -2.5]; print('the brook goes over at', [(round(float(BC_[i][0]), 1), round(float(BC_[i][1]), 1), round(float(BZ_[i]), 2)) for i in FALL])
+P.extra['fall'] = [g2t((*BC_[FALL[0]], -.30)), g2t((*BC_[FALL[-1]], -2.55))]
 g = K.group('st_ravine')
 for i in range(34): t = i / 33; k = min(int(t * (len(RAV) - 1)), len(RAV) - 2); p = RAV[k]; e = RAV[k + 1] - RAV[k]; e = np.array([-e[1], e[0]]) / np.linalg.norm(e); sd = (-1) ** i; o = p + e * sd * rr.uniform(2.6, 4.4); O.rock(o[0], o[1], float(land(*o)) - .1, rr.uniform(.6, 1.5), int(rr.integers(900)), g=g)
 for i in range(26): t = rr.uniform(0, 1); k = min(int(t * (len(RAV) - 1)), len(RAV) - 2); p = RAV[k] + rr.normal(0, 1, 2) * [2.6, .8]; K.card('c_fern', (p[0], p[1], max(float(land(*p)), -2.6) - .05), rr.uniform(1.0, 1.9), rr.uniform(.8, 1.5), rr.uniform(0, 3), tint=(1.05, .95, .9))
-for i in range(5): O.rock(37.2 + rr.normal(0, .25), 5.0 + i * .5, -.6 + rr.normal(0, .1), rr.uniform(.4, .8), 70 + i, g=g)
+for i in range(FALL[0] - 1, FALL[-1] + 2, 2): t_ = BC_[min(i + 1, len(BC_) - 1)] - BC_[i - 1]; t_ /= np.linalg.norm(t_); [O.rock(*(BC_[i] + np.array([-t_[1], t_[0]]) * sd * rr.uniform(1.0, 1.45)), float(BZ_[i]) - .12, rr.uniform(.45, .85), 70 + i * 2 + sd, g=g) for sd in (-1, 1)]          # and on both sides, whoever was sitting there first
 # ------------------------------------------------------------ the old wood
 giant('t_a', 48.9, -2.5, 1.15, 9., 1, (-1.1, .7), g='wood_a'); giant('t_b', 47.5, 6.7, 1.0, 8.4, 2, (.8, -.3), g='wood_a', hollow=(-2.0, 1.5, .34)); giant('t_e', 50.8, 12.0, 1.15, 9., 6, (.4, -.9), g='wood_a')
-ax, rad, z0 = giant('t_lamb', 54.3, 8.1, 1.05, 7.6, 3, (.2, .5), g='wood_b', fork=[(-118, .43, .16, 2.7), (18, .95, .5, 4.2), (96, .86, .5, 4.), (196, .92, .6, 4.2), (-42, .88, .5, 4.4)]); p = ax(.43); a = math.radians(-118); lp = np.array([54.3 + p[0] + math.cos(a) * 1.02, 8.1 + p[1] + math.sin(a) * 1.02, z0 + p[2] + .52]); P.extra['lamb'] = g2t(lp); P.extra['lambtree'] = g2t((54.3, 8.1, float(land(54.3, 8.1))))
+ax, rad, z0 = giant('t_lamb', 54.3, 8.1, 1.05, 7.6, 3, (.2, .5), g='wood_b', fork=[(-118, .43, .16, 2.7), (18, .95, .5, 4.2), (96, .86, .5, 4.), (196, .92, .6, 4.2), (-42, .88, .5, 4.4)], bare=(0,)); p = ax(.43); a = math.radians(-118); lp = np.array([54.3 + p[0] + math.cos(a) * 1.02, 8.1 + p[1] + math.sin(a) * 1.02, z0 + p[2] + .52]); P.extra['lamb'] = g2t(lp); P.extra['lambtree'] = g2t((54.3, 8.1, float(land(54.3, 8.1))))
 giant('t_d', 58.0, 7.7, 1.05, 8.2, 5, (-.7, .5), g='wood_b'); giant('t_f', 55.8, 12.9, 1.1, 9., 7, (0, -.8), g='wood_b')
 giant('t_c', 53.3, -1.6, 1.2, 9., 4, (.6, -.8), g='wood_c', hollow=(1.9, 1.2, .42)); giant('t_g', 50.2, -7.6, 1.3, 10., 8, (.3, .9), g='wood_c'); giant('t_h', 53.4, -11.0, 1.1, 9., 9, (.5, .5), g='wood_c'); giant('t_i', 60.6, -6.8, 1.1, 9., 10, (-.9, .3), g='wood_c')
 giant('t_j', 35.4, 16.5, 1.0, 8., 11, (.2, -1.2), g='wood_d'); giant('t_k', 42.2, 16.2, 1.1, 8.6, 12, (-.3, -1.), g='wood_d'); giant('t_l', 27.6, 16.8, .95, 7.4, 13, (-.5, -.6), g='wood_d')
@@ -328,10 +343,10 @@ K.add(g, sheet(lambda u, v: (84.4 + 9.2 * u, 2.6 + 4.8 * v, 4.9 + 5.2 * float(ss
 g = K.group('st_bell'); bc = np.array([78.6, 11.2, float(land(78.6, 11.2)) - .18]); RB = rotm(math.radians(-17), math.radians(7), 0); prof = [(2.00, 0), (1.99, .10), (1.90, .24), (1.72, .46), (1.55, .78), (1.42, 1.20), (1.33, 1.70), (1.26, 2.15), (1.15, 2.55), (.92, 2.86), (.52, 3.04), (.10, 3.10)]; hs_ = [p_[1] for p_ in prof]; rs_ = [p_[0] for p_ in prof]; HB = 3.10; CA = math.radians(-104); crk = lambda z: .30 * (1 - z / 2.5) ** .75 if z < 2.5 else 0.; zig = lambda z: .30 * (abs((z * 1.5) % 1 - .5) - .25) * (1 if z < 2.5 else 0) + .04 * math.sin(z * 17)
 RIB = ((.34, .035), (.62, .05), (.74, .05), (2.02, .045), (2.14, .045), (2.62, .04)); rib = lambda z: sum(h * math.exp(-((z - c_) / .035) ** 2) for c_, h in RIB); VZ = np.unique(np.concatenate([np.linspace(0, 1, 16)] + [[(c_ - .05) / HB, c_ / HB, (c_ + .05) / HB] for c_, _ in RIB])); NV = len(VZ)
 def bellskin(k):
-    def f(u, v): z = VZ[int(round(v * (NV - 1)))] * HB; R = (np.interp(z, hs_, rs_) + (rib(z) if k == 1 else 0)) * k; w = crk(z) + .010; a = CA + zig(z) * (1 if k == 1 else .9) + w + (TAU - 2 * w) * u; return bc + RB @ np.array([math.cos(a) * R, math.sin(a) * R, z * (1 if k == 1 else .965)])
+    def f(u, v): z = VZ[int(round(v * (NV - 1)))] * HB; R = (np.interp(z, hs_, rs_) + (rib(z) if k == 1 else 0)) * k; w = crk(z) + .010; a = CA + zig(z) * (1 if k == 1 else .9) * max(0., 1 - min(u, 1 - u) * 9) + w + (TAU - 2 * w) * u; return bc + RB @ np.array([math.cos(a) * R, math.sin(a) * R, z * (1 if k == 1 else .965)])
     return f
-BZ = np.array([.66, .47, .29]); VD = np.array([.46, .60, .45]); fo_, fi_ = bellskin(1.), bellskin(.91)
-def bcol(u, v): z = VZ[int(round(v * (NV - 1)))] * HB; return mix(BZ * (1.35 if rib(z) > .03 else 1.), VD, np.clip(.30 + .55 * math.sin(u * 23 + 2 * math.sin(v * 5)) * (.5 + .5 * math.sin(v * 7 + 1 + u * 5)), 0, .8)) * (.72 + .36 * v)
+BZ = np.array([.60, .34, .15]); VD = np.array([.25, .42, .31]); fo_, fi_ = bellskin(1.), bellskin(.91)
+def bcol(u, v): z = VZ[int(round(v * (NV - 1)))] * HB; return mix(BZ * (1.35 if rib(z) > .03 else 1.), VD, np.clip(.30 + .55 * math.sin(u * 23 + 2 * math.sin(v * 5)) * (.5 + .5 * math.sin(v * 7 + 1 + u * 5)), 0, .8)) * (.62 + .30 * v)
 c0_ = bc + RB @ np.array([0, 0, 1.4]); sk = sheet(fo_, 49, NV, bcol, (7, 2.4)); si = sheet(fi_, 49, NV, lambda u, v: BZ * .30, (5, 2)); nn_ = lambda part, s_: (part if np.sum(np.cross(np.asarray(part[0])[part[1][:, 1]] - np.asarray(part[0])[part[1][:, 0]], np.asarray(part[0])[part[1][:, 2]] - np.asarray(part[0])[part[1][:, 0]]) * (np.asarray(part[0])[part[1][:, 0]] - c0_), axis=1).mean() * s_ > 0 else flip(part)); K.add(g, nn_(sk, 1), 'metal', True); K.add(g, nn_(si, -1), 'metal', True)
 for e in (0, 1): K.add(g, facing(sheet(lambda u, v: mix(fo_(e, v), fi_(e, v), u), 3, NV, BZ * .85, (.2, 2)), np.array([math.cos(CA + (math.pi / 2 if e == 0 else -math.pi / 2)), math.sin(CA + (math.pi / 2 if e == 0 else -math.pi / 2)), 0]) * (-1)), 'metal')
 K.add(g, facing(sheet(lambda u, v: mix(fo_(u, 0), fi_(u, 0), v), 49, 2, BZ * .7), -(RB @ np.array([0, 0, 1.]))), 'metal'); tp_ = bc + RB @ np.array([0, 0, 3.02]); [K.add(g, tube([tp_ + RB @ np.array([.16 * math.cos(a), .16 * math.sin(a), 0]), tp_ + RB @ np.array([.34 * math.cos(a), .34 * math.sin(a), .24]), tp_ + RB @ np.array([.30 * math.cos(a), .30 * math.sin(a), .50]), tp_ + RB @ np.array([.04 * math.cos(a), .04 * math.sin(a), .62])], [.08, .085, .08, .08], 8, BZ * 1.05), 'metal', True) for a in np.arange(4) * TAU / 4]
@@ -357,19 +372,19 @@ def skirt():
 skirt()
 q = np.random.default_rng(88)
 def growable(x, y):
-    p = np.stack([x, y], -1); ok = (path_(p) > .22) & (seg_dist(p, BROOK) > 1.7) & (seg_dist(p, RAV) > 3.4) & (seg_dist(p, RAIL) > 1.35); ok &= ~((x > HX0 - 1.2) & (x < 23.4) & (y > HY0 - .4) & (y < HY1 + .3)) & ~((np.abs(x - 11.5) < 1.35) & (y > 5.4) & (y < 10.6)) & ~((x > 71) & (x < 80.4) & (y > .9) & (y < 4)) & ~((x > 83.4) & (np.abs(y - 5) < 1.9)) & ~((np.abs(x - 78.5) < 2.0) & (y > 9.0) & (y < 13.2)) & (x > -1.3) & ~((np.abs(x - 11.35) < .75) & (y > 2.2) & (y < 6))
+    p = np.stack([x, y], -1); ok = (path_(p) > .22) & (seg_dist(p, BROOK) > 1.7) & (seg_dist(p, RAV) > 3.4) & (seg_dist(p, RAIL) > 1.35); ok &= ~((x > HX0 - 1.2) & (x < 23.4) & (y > HY0 - .4) & (y < HY1 + .3)) & ~((np.abs(x - 11.5) < 1.35) & (y > 5.4) & (y < 10.6)) & ~((x > 71) & (x < 80.4) & (y > .9) & (y < 4)) & ~((x > 83.4) & (np.abs(y - 5) < 1.9)) & ~((np.abs(x - 78.5) < 2.0) & (y > 9.0) & (y < 13.2)) & ~((x > 76.6) & (x < 80.6) & (y > 7.0) & (y < 9.4)) & (x > -1.3) & ~((np.abs(x - 11.35) < .75) & (y > 2.2) & (y < 6)) & ~((np.abs(x - 19.75) < 1.5 + .22 * (9.4 - y)) & (y > 5.7) & (y < 9.6))
     for t in trunks: ok &= np.hypot(x - t[0], y - t[1]) > t[2] * 1.35
     for (a, b) in ((26.6, -15.9), (60.6, 24.6), (73.6, -11.6)): ok &= np.hypot(x - a, y - b) > 2.1
     return ok & ~((np.abs(x - 40.7) < 6.2) & (np.abs(y - (-1.05 + (x - 35.3) * .236)) < 1.9))
-N_ = 7000 if QUICK else 10500; X, Y = q.uniform(-1.2, 95.6, N_ * 7), q.uniform(-17.8, 25.8, N_ * 7); row = np.cos((-.469 * X + .883 * Y + .35 * np.sin(X * .32)) * TAU / 1.32); wood_ = (X > 46.3) & (X < 61.5) & (Y < 15.5); mead = (X < 36) & (Y < 5) & (Y > -13); dens = np.where(wood_, .30, np.where(mead, np.clip(.62 + .75 * row, .04, 1), .62)) * (.72 + .45 * np.sin(X * .33 + 1) * np.sin(Y * .41)); dens = np.where(path_(np.stack([X, Y], -1)) < .7, 1., dens); ok = growable(X, Y) & (q.random(len(X)) < dens); X, Y = X[ok][:N_], Y[ok][:N_]; Z = land(X, Y); w_ = (X > 46.3) & (X < 61.5) & (Y < 15.5); log('lavender', len(X), 'of', int(ok.sum()))
+N_ = 7000 if QUICK else 9600; X, Y = q.uniform(-1.2, 95.6, N_ * 7), q.uniform(-17.8, 25.8, N_ * 7); row = np.cos((-.469 * X + .883 * Y + .35 * np.sin(X * .32)) * TAU / 1.32); wood_ = (X > 46.3) & (X < 61.5) & (Y < 15.5); mead = (X < 36) & (Y < 5) & (Y > -13); dens = np.where(wood_, .30, np.where(mead, np.clip(.62 + .75 * row, .04, 1), .62)) * (.72 + .45 * np.sin(X * .33 + 1) * np.sin(Y * .41)); dens = np.where(path_(np.stack([X, Y], -1)) < .7, 1., dens); ok = growable(X, Y) & (q.random(len(X)) < dens); X, Y = X[ok][:N_], Y[ok][:N_]; Z = land(X, Y); w_ = (X > 46.3) & (X < 61.5) & (Y < 15.5); log('lavender', len(X), 'of', int(ok.sum()))
 TI = [np.array(c_) for c_ in ((1.10, .96, .98), (1.22, .98, .92), (1.02, .92, 1.05), (1.28, 1.02, .86))]
 for x, y, z, w in zip(X, Y, Z, w_):
     b = .5 + .5 * math.sin(x * .19 + 2.) * math.cos(y * .23 + x * .05); tn = mix(TI[0], TI[1], b) * q.uniform(.86, 1.2) if q.random() < .8 else TI[q.integers(4)] * q.uniform(.9, 1.2)
     if w and q.random() < .42: s = q.uniform(.6, 1.1); K.card('c_fern', (x, y, z - .05), s, s * q.uniform(.65, .95), q.uniform(0, TAU), tint=(1.1, .98, .88)); continue
     s = (q.uniform(.48, .82) if q.random() < .7 else q.uniform(.82, 1.12)) * (.85 if w else 1.); K.card('c_lav', (x, y, z - .05), s, s * q.uniform(.92, 1.22), q.uniform(0, TAU), tint=tn)
-N3 = 1500 if QUICK else 3400; X, Y = q.uniform(-1.2, 95.6, N3 * 4), q.uniform(-17.8, 25.8, N3 * 4); ok = growable(X, Y) & (q.random(len(X)) < .55 + .45 * np.sin(X * .5 + 2) * np.cos(Y * .37)); X, Y = X[ok][:N3], Y[ok][:N3]; Z = land(X, Y)
+N3 = 1500 if QUICK else 2800; X, Y = q.uniform(-1.2, 95.6, N3 * 4), q.uniform(-17.8, 25.8, N3 * 4); ok = growable(X, Y) & (q.random(len(X)) < .55 + .45 * np.sin(X * .5 + 2) * np.cos(Y * .37)); X, Y = X[ok][:N3], Y[ok][:N3]; Z = land(X, Y)
 for x, y, z in zip(X, Y, Z): s = q.uniform(.38, .78); K.card(['c_grass', 'c_grass', 'c_straw'][q.integers(3)], (x, y, z - .04), s, s * q.uniform(.6, .95), q.uniform(0, TAU), tint=np.array([1.30, 1.06, .74]) * q.uniform(.85, 1.15))
-N2 = 700 if QUICK else 2300
+N2 = 700 if QUICK else 1700
 for _ in range(N2):
     e = 2 + 46 * q.random() ** 1.6; a = q.uniform(0, TAU); x, y = 46 + math.cos(a) * (51 + e), 4 + math.sin(a) * (23 + e)
     if x < 1 or (P.x[0] < x < P.x[1] and P.y[0] < y < P.y[1]): continue

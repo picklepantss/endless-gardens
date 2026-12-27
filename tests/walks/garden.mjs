@@ -1,0 +1,7 @@
+// The tea tray. A gate that is shut, a shed that answers, a bench that turns out to be the other end of it.
+export const flags = { knocker: 1 };
+export default async ({ go, path, act, until, ok, ev, knock, face }) => {
+  await ok('up the path to the gate', path([[0, 20], [-1.6, 13.2], [-1.9, 1.5]], { near: .6 })); await face(-1.9, -1); await knock(3); await ok('which is shut', ev('G.w.byId("gate").on')); await ok('round to the back of a shed', path([[3.0, 3.4], [5.7, 1.2], [5.7, .62]], { near: .3 })); await face(5.7, -2); await ok('something in it answers', (async () => (await knock(5)) === 'woke')());
+  await ok('the long way round, past the pond', path([[7.3, 2.6], [7.2, 10.2], [8.2, 18.2], [13, 18.4], [17.9, 15.5], [17.6, 9.6], [16.2, 6.2], [15.2, 2.8], [12.8, -1], [11.2, -3.9]], { near: .6 })); await face(11.2, -6); await ok('somebody has left the tea on a bench', act('lift')); await ok('she moves it', until('G.state.flags.tray && !G.co', 20)); await go(11.2, -4.3, { near: .2 }); await face(11.15, -5.2); await ok('there is a worn place under it', (async () => (await knock(6)) === 'joined')());
+  await ok('and it opens', act('crawl in')); await ok('on the wrong side of the wall', until('!G.co && G.area.priv', 60)); await ok('up to the terrace', path([[3.2, -8.5], [.2, -13.4], [-1.6, -17.0], [-3.4, -18.6]], { near: .7 })); await ok('from where you can see all of it', until('G.pl.p.y > .9', 5));
+};

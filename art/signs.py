@@ -29,11 +29,17 @@ def atlas(name, items, k=1.):
     save_img(os.path.join(TEX, f'signs_{name}.png'), A); return UV
 # up the side of a door: how tall she was, in her gran's pencil. and then, in other people's, how tall they thought she must be by now
 GROWN = (.95, 2.10)                                         # the metres of doorframe that it covers
-def growth(w, h):
-    k = 6; im = Image.new('RGB', (w * k, h * k), '#d9c39c'); d = ImageDraw.Draw(im); r = random.Random(4); Y = lambda m: (GROWN[1] - m) / (GROWN[1] - GROWN[0]) * h * k; W = w * k
-    for m, s, f, z, c in ((1.055, '5', 'reenie-beanie', .62, '#4a4048'), (1.125, '6', 'reenie-beanie', .62, '#4a4048'), (1.195, '7', 'reenie-beanie', .62, '#4a4048'), (1.265, '8', 'reenie-beanie', .62, '#4a4048'), (1.355, '9?', 'milonga', .42, '#8a4a52'), (1.445, '10?', 'milonga', .40, '#4f6f78'), (1.535, '11?', 'milonga', .42, '#8a4a52'), (1.625, '12?', 'milonga', .40, '#4f6f78'), (1.74, '13?', 'milonga', .44, '#8a4a52'), (1.875, '14?', 'milonga', .40, '#4f6f78'), (2.045, '15?', 'milonga', .52, '#8a4a52')):
-        y = Y(m); d.line([(W * .06, y + r.uniform(-3, 3)), (W * .40, y + r.uniform(-3, 3)), (W * .94, y + r.uniform(-5, 5))], fill=c, width=int(W * .030)); f_ = F(f, int(W * z)); tw = d.textlength(s, font=f_); d.text((W * .54 - tw / 2 + r.uniform(-6, 6), y + W * .02), s, font=f_, fill=c)
+NEW = (1.392, 1.492, .60)                                   # the bare bit of it, on the right, where there is one more to come: bottom, top, how far across
+def growth(w, h, new=False):
+    k = 6; im = Image.new('RGB', (w * k, h * k), '#d9c39c'); d = ImageDraw.Draw(im); r = random.Random(4); Y = lambda m: (GROWN[1] - m) / (GROWN[1] - GROWN[0]) * h * k; W = w * k; G, P, B, N_ = '#4a4048', '#8a4a52', '#4f6f78', '#6a2f5a'
+    def mark(m, s, f, z, c, a=.05, b=.58):
+        y = Y(m); d.line([(W * a, y + r.uniform(-3, 3)), (W * (a + b) * .5, y + r.uniform(-3, 3)), (W * b, y + r.uniform(-5, 5))], fill=c, width=int(W * .030)); f_ = F(f, int(W * z)); tw = d.textlength(s, font=f_); d.text((W * (a + b) / 2 - tw / 2 + r.uniform(-5, 5), y + W * .02), s, font=f_, fill=c)
+    for m, s, f, z, c in ((1.055, '5', 'reenie-beanie', .56, G), (1.125, '6', 'reenie-beanie', .56, G), (1.195, '7', 'reenie-beanie', .56, G), (1.265, '8', 'reenie-beanie', .56, G), (1.335, '9?', 'milonga', .34, P), (1.405, '10?', 'milonga', .31, B), (1.475, '11?', 'milonga', .33, P), (1.56, '12?', 'milonga', .31, B), (1.67, '13?', 'milonga', .34, P), (1.82, '14?', 'milonga', .32, B), (2.045, '15?', 'milonga', .36, P)): mark(m, s, f, z, c)
+    if new: mark(1.472, '15', 'goudy-bookletter-1911', .37, N_, .62, .97)
     a = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float) / 255; z = np.kron(spectral(512, 2.0, 2, 200, 77), np.ones((2, 2)))[:h, :w]; return np.clip(a * (.88 + .24 * z[..., None]), 0, 1)
+def grown(w, h):
+    """just that bit of it, with the new mark on"""
+    H = round(h * (GROWN[1] - GROWN[0]) / (NEW[1] - NEW[0])); W_ = round(w / (1 - NEW[2])); a = growth(W_, H, True); y = round((GROWN[1] - NEW[1]) / (GROWN[1] - GROWN[0]) * H); return a[y:y + h, W_ - w:W_]
 def build():
     put('gate', 0, 0, panel(512, 200, CR, TE, [((0, 0, 512, 200), 'PLEASE SHUT\nTHE GATE', 'goudy-bookletter-1911', 68)], 1))
     put('gate2', 512, 0, panel(400, 110, CR, RO, [((0, 0, 400, 110), 'it has been shut', 'milonga', 46)], 2))

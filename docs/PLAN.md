@@ -1,58 +1,80 @@
-# How the garden is put together
+# How the kingdom is put together
 
-Milestone one, *The tea tray*. One corner of the Endless Gardens, playable from the back of the shop to the terrace.
+A street, a shop, five places and the way home. This page says how it's built and how to add to it. It gives none of the story
+away. [SPOILERS-the-whole-story.md](SPOILERS-the-whole-story.md) gives away all of it, along with how the places hand over to one another.
 
 ## The two halves
 
-**Blender makes everything you can see** (`art/`). Each file is a Python script for Blender 5.3 (`bpy`); there are no
-downloaded models and no generated images.
+**Blender makes everything you can see** (`art/`). Each file is a Python script for Blender 5.3 (`bpy`). There are no
+downloaded models and no generated images: only shapes, noise, light and brush filters.
 
 | Script | Makes |
 | --- | --- |
-| `textures.py`, `sky.py`, `signs.py` | Tiling painted textures, sky layers, hand-lettered signs. Noise put through a brush filter, so they read as gouache |
-| `sculpt.py` | The clay: soft blends of solids turned into meshes, plus cloth, stitches, eyes, rigs |
-| `face.py` | Nell's face. One skin wrapped over a sculpted head, with openings cut for the eyes and mouth. The eyes are shallow pieces behind the openings, and only the irises slide |
-| `nell.py`, `gardeners.py`, `smalls.py` | Nell; six gardeners from one pattern; window neighbours; the brass ear |
-| `oldstone.py` | Everything that has been standing a long time: fitted stone walls with broken tops, spires, arches, holes in the wall, roots and vines |
-| `setkit.py`, `world.py` | Carpentry, hedges, shed, bench, pond, terrace, the maze and the crooked town beyond them, and the collision that matches the near part |
-| `light.py` | Cycles light baked into vertex colour and one ground map |
-| `perches.py` | Tests the finished stone for places a glove could sit and be seen. Its list goes into `world.py` |
-| `check_winding.py` | Finds any solid that is inside out |
+| `textures.py`, `sky.py`, `signs.py` | Tiling painted textures, backcloth skies, hand-lettered signs |
+| `sculpt.py`, `folk.py` | The clay: soft blends of solids turned into meshes, cloth, stitches, eyes, bones. `folk.py` is a puppet with any proportions you like |
+| `nell.py`, `face.py`, `people.py`, `gardeners.py`, `smalls.py`, `nine.py` | Nell, her face, and everybody else |
+| `things.py`, `keepsakes.py`, `jumble.py` | Sixty-nine lost objects, what Nell carries, and heaps |
+| `setkit.py`, `oldstone.py`, `shared.py` | Carpentry, hedges, old walls, spires, arches, roots. Whatever is solid is written down as it's built |
+| `place.py` | The workshop. Ground, walls with holes in, crooked houses, doors, stairs, shelves, lamps, and the light, baked into vertex colour and one map of the ground |
+| `street.py` `shop.py` `maze.py` `borough.py` `archive.py` `valley.py` `tram.py` `palace.py` `sea.py` `home.py` | One place each, built in that workshop |
+| `world.py`, `light.py` | The garden, which came first and does it its own way |
+| `photo.py`, `oldmap.py` | Pictures of the kingdom that turn up inside it. The game itself is the camera |
 
 **The browser runs it** (`game/`). Three.js, plain modules, no build step.
 
 | Module | Owns |
 | --- | --- |
-| `routes.js` | The rule. Dormant → heard → joined. No rendering; tested on its own |
-| `knock.js` | Aiming, the swing, the moment of contact |
-| `player.js`, `collide.js` | Movement, climbing, crawling, what is solid |
-| `nell.js`, `puppetry.js` | Live posing: planted feet, swinging coat and knocker, eyes before heads |
-| `crew.js`, `windows.js` | Gardeners and their jobs, neighbours |
-| `wild.js` | Eyes in the wall holes, odd gloves that fly about in pairs, shafts of low sun. None of it is needed to finish |
-| `music.js` | The tune. Written out note by note in the code and played live; it dips when somebody speaks |
+| `game.js` | The engine: walking, knocking, looking, talking, remembering, getting from one place to the next. It knows nothing about any one place |
+| `area.js` | What a place is, with sensible defaults |
+| `areas/*.js` | One file per place: who lives there, what can be done, what happens. `areas/index.js` is the list |
+| `routes.js` | The rule about knocking. Dormant → heard → joined. No drawing; tested on its own |
+| `knock.js`, `player.js`, `collide.js` | Aiming and the swing; walking, climbing, crawling; what's solid |
+| `nell.js`, `actor.js`, `puppetry.js`, `seat.js` | Live posing: planted feet, swinging coat, eyes before heads, sitting down |
+| `friends.js`, `pocket.js` | Whoever is walking with her, and whoever lives in her coat |
+| `bottles.js`, `nine.js`, `glow.js`, `windows.js`, `wild.js` | Things that turn up in more than one place |
 | `talk.js` | Lines and sound captions. Never holds the player still |
+| `map.js`, `linen.js` | Her map, in biro. His map, in thread |
+| `audio.js`, `music.js` | Every sound and every tune, made as you play |
+| `look.js`, `fx.js`, `fuse.js`, `assets.js` | Light, fog, grading; dust and leaves; fewer trips to the graphics card; fetching |
 | `save.js` | Checkpoints, and where to wake up if one is wrong |
-| `camera.js`, `input.js`, `ui.js`, `map.js`, `inspect.js`, `audio.js`, `fx.js`, `look.js` | What they say |
-| `game.js` | The cues that connect them |
+| `credits.js` | The end |
 
-Data is separate: `data/routes.json` (paired marks, stable IDs), `data/words.json` (every line), `data/audio.json`.
+Data is separate: `data/routes.json` (paired marks, with ids that never change), `data/words/<place>.json` (every line anybody
+says), `data/words/all.json` (what isn't said in any one place), `data/audio.json`.
 
 ## Rules worth keeping
 
 - A knock is decided on **first contact**, not when the animation ends. Walking off early can't lose it.
-- `routes.js` has no way to move a route backwards.
-- Loading a save from behind the gate without a joined route puts Nell on the public side.
+- `routes.js` has no way to move a route backwards. Asking again gives the same clue.
+- Nothing is ever used up, timed, or needs ears. If it makes a sound that matters, it can also be seen.
+- Time of night moves when Nell finds something out, and at no other time.
 - Eyes move first. Heads wait until they have thought about it.
-- One amber light. Shadows are umber, never blue or black. Nell's coat is the only strong blue in the garden, which is how you find her.
-- The bench is not labelled. If players miss it, move the light, don't add a sign.
+- Whoever you knock for was in the middle of something.
+- One warm lamp in every place. Shadows are umber, never blue or black. Nell's coat is the strongest blue there is, which is how you find her.
+- If players miss something, move the light. Don't add a sign.
+- A place reads other places' flags and never writes them. Its private ones start with its own first letters.
+- When a scene goes wrong it must still let go: every wait in it has an end.
 
 ## Adding a pair of marks
 
-1. Call `mark(...)` twice in `art/world.py` and rebuild.
+1. Call `mark(...)` at each end, in the scripts of the places they're in, and build those again.
 2. Add the route to `data/routes.json` with a new `id`, both `ends`, a `reply` and a `passage`.
-3. Say in `game.js` what the far end does when it is knocked (`shake`) and how the route opens (`join`).
+3. In the place's file, say what the far end does when it's knocked (`shake`, `woke`) and how the way opens (`join`).
 
-## Not in this milestone
+## Adding a place
 
-The street, the shop, the clock and the photograph; Pell; travelling companions; the paper courier; the other four regions.
-`crew.js` is where companion behaviour would grow from, but there is no companion yet and so no companion recovery.
+1. `art/<id>.py`: `from place import *`, put things in the kit, fill in `P`, call `finish()`. Try it with `QUICK=1`.
+2. `game/src/areas/<id>.js`: `export const def = {…}` and a class that extends `Area`. Add it to `areas/index.js`.
+3. `game/data/words/<id>.json`: what everybody says.
+4. `tests/walks/<id>.mjs`: somebody has to be able to walk through it.
+5. `node tools/squeeze.mjs game/assets/<id>/<id>.glb`.
+
+## Tests
+
+`tests/walk.mjs` plays a place with the stick, the talk button and the knocker, using the script in `tests/walks`.
+`tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
+garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
+`tests/film.mjs` and `tests/peek.mjs` take pictures.
+
+They run in Chromium without a graphics card, with the test turning the handle, so they say nothing about how fast it is on
+a real phone.

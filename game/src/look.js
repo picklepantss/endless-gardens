@@ -8,7 +8,7 @@ export const look = {
   uTime: { value: 0 }, uWind: { value: 1 }, uSun: { value: SUN }, uFog: { value: 1 },
   uFogC: { value: [C(), C(), C(), C()] }, uFogP: { value: new THREE.Vector4() }, uSunC: { value: C() }, uRimC: { value: C() }, uLampC: { value: C() },
   uShadowMap: { value: null }, uShadowMat: { value: new THREE.Matrix4() }, uShadowOn: { value: 1 },
-  uDay: { value: C() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }, uNear: { value: 0 }
+  uDay: { value: C() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }, uNear: { value: 0 }, uPart: { value: 0 }
 };
 // What an evening is made of. A place gives only what differs from the garden's.
 export const EVENING = {
@@ -77,14 +77,15 @@ export function setMaterial(name, gain, scale, coat) {
       #endif
         vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: /* glsl */`
-      varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform sampler2D map; uniform vec3 uCoat; uniform float uGain, uFlash, uTime, uDim; ${FOG} ${SHADOW} ${GLITTER}
+      varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform sampler2D map; uniform vec3 uCoat; uniform float uGain, uFlash, uTime, uDim, uNear, uPart; uniform vec3 uNell; ${FOG} ${SHADOW} ${GLITTER}
       void main(){
       #ifdef LAMP
         vec3 c = vC * 4.0 * vec3(1.12, .64, .27) * uDim; c *= .94 + .06 * sin(uTime * 2.1 + vW.x * 3. + vW.y); gl_FragColor = vec4(applyFog(c * 1.25, vW), 1.); return;
       #else
         vec4 t = texture2D(map, vUv);
         #ifdef CARD
-          float nd = distance(vW, cameraPosition); if (t.a < .45 || nd < .50 + .60 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))))) discard;          // leaves right in front of the lens step aside
+          float nd = distance(vW, cameraPosition), dh = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); if (t.a < .45 || nd < .50 + .60 * dh) discard;          // leaves right in front of the lens step aside
+          if (uPart * uNear > 0.) { vec3 a = uNell + vec3(0., .58, 0.) - cameraPosition, b = vW - cameraPosition; float k = dot(b, a) / dot(a, a); if (k < .93 && dh > .10 + smoothstep(.45, 1., length(b - a * k) / (uPart * (.4 + .6 * k)))) discard; }          // and where a place asks for it, so do the ones between the lens and Nell
         #endif
         vec3 l = shade(vC, puppetShadow(vW, .0035)); vec3 c = t.rgb * l * uGain * uCoat;
         #ifdef GLINT

@@ -207,7 +207,7 @@
   "tea": [[["nell", "Somebody's sat here every night, looking out. There's a ring from the cup."]]],
   "mast": [[["nell", "It's got a jumper on. With a pocket."]], [["nell", "It goes all the way up. She must have used a ladder. Or a very long needle."]]],
   "table": [[["nell", "Twenty-four places. And a small spoon."]], [["nell", "Somebody's written “sea” on the salt, so you know which one it is."]]],
-  "gran": [[["nell", "That's Gran's side door."], ["nell", "Somebody's kept the step swept. There hasn't been anybody to sweep it for."]], [["nell", "There's the pencil. That's me at four. That's me at eight. It's got a whole lot of door left over."]]],
+  "gran": [[["nell", "That's Gran's side door."], ["nell", "Somebody's kept the step swept. There hasn't been anybody to sweep it for."]], [["nell", "There's the pencil. That's me at five. That's me at eight."], ["nell", "It goes on, after that. It isn't Gran's writing."]]],
   "gransh": [[["nell", "It's shut. It isn't locked. It's just… not the right way round, from here."]]],
   "bench": [[["nell", "It faces the wrong way. You can't see anything from it but sea."], ["nell", "…Oh. I see."]]],
   "stop": [[["nell", "“Next tram: in a bit.” Somebody's dusted it."]], [["nell", "There's a timetable. It only says “soon”, but it says it eleven times."]]],
@@ -215,6 +215,7 @@
   "boat": [[["nell", "“F to H.” Ferns, ferrets, fêtes, fog."]]]
  },
  "pal": {
+  "thimble": [{"if": "back", "say": [[["thimble", "I could've carried it."], ["nell", "The street?"], ["thimble", "…A door."]]]}, {"if": "plan", "say": [[["thimble", "I could've carried it."], ["nell", "The street?"], ["thimble", "…A door."]], [["thimble", "I'm good at hatches."], ["nell", "I know you are."], ["thimble", "I only want it saying."]]]}, {"say": [[["thimble", "'S all pockets, this."], ["nell", "What is?"], ["thimble", "The sea. 'S one big pocket."]], [["thimble", "There's more spoons than people."], ["nell", "Put it back."], ["thimble", "I did. I put it back better."]]]}],
   "pell": [
    { "if": "in:sea", "say": [[["pell", "I'm quite all right. I'm looking at the horizon. It's the only thing out here that's where I put it."]], [["pell", "You steer very like you did everything else. With your tongue out."]]] },
    { "if": "in:row", "say": [[["pell", "Seven editions, I've left a space for this. It's a good deal bigger than the space."]], [["pell", "I had my own hook in number five. …It's still there. It's still got my hat on."]]] },
@@ -238,5 +239,6 @@
   "morrow": { "heaps": [["morrow", "…Mm. It's very quiet, for so many things."]], "stop": [["morrow", "…There's something under that. Asleep. Two slow, three quick."]] },
   "thimble": { "heaps": [["thimble", "'S like my pockets."]], "desk": [["thimble", "She's got a drawer for ME. I looked. 'S empty. 'S nice of her."]], "table": [["thimble", "I lived under that stair. That one. Number two."]] }
  },
+ "map": { "lights": "lights. in a row", "fold": "(there is more of this than I’ve drawn)", "gone": "gone home" },
  "places": { "heaps": "what the tide brought", "frame": "sea, with something on it", "fire": "a fire (found)", "desk": "Miss Docket, and a bear", "berth": "ferry", "table": "supper", "pike": "Mr. Pike (up)", "stop": "number seven", "gran": "Gran’s side", "arch": "everywhere else" }
 }

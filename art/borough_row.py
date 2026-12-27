@@ -9,9 +9,15 @@ dip = lambda y: -1.55 * sm(DIP, MOUTH + .4, y)              # where the rails go
 P.name = 'borough_row'; P.x, P.y = (-10.5, 6.2), (9.5, 43.); P.gh = lambda x, y: np.full(np.broadcast(np.asarray(x), np.asarray(y)).shape, -7.); P.st = 1.
 P.tosun = sunfrom(-38, 13); P.sun = ((1, .60, .34), 5.6, .035); P.fill = ((.45, .55, -.75), (.86, .66, .82), .50, 1.6); P.env = 'w_borough'; P.envk = 2.1; P.least = (.170, .128, .124); P.leaf = (.17, .13, .11); P.res = 256; P.gs = 8; P.own = ['signs']; P.lampk = 30; P.path = None
 G_, KO, MI, RE = 'goudy-bookletter-1911', 'kotta-one', 'milonga', 'reenie-beanie'
-signs.atlas('borough_row', row.SIGNS + [('lr_sea', 360, 120, '#2f5f5c', '#f0dfb8', [('THE SEA', G_, 50), ('mind your feet', RE, 40)]), ('lr_welcome', 700, 130, '#efe2c4', '#8a4a62', ('WELCOME HOME, ALL OF IT', RE, 74), dict(border=False, wear=.3))], .9)
+signs.atlas('borough_row', row.SIGNS + [('lr_sea', 360, 120, '#2f5f5c', '#f0dfb8', [('THE SEA', G_, 50), ('mind your feet', RE, 40)]), ('lr_tram', 250, 96, '#ecd9b0', '#a8516c', ('TRAM', RE, 78), dict(border=False, wear=.4)), ('lr_new', 34, 49, '#d9c39c', '#6a2f5a', [], dict(draw=signs.grown))], .9)
 rr = np.random.default_rng(41)
-R = row.row((-3.9, Y0), 90, supper=True, stop=True, bow=.55)
+R = row.row((-3.9, Y0), 90, supper=2.55, stop=True, bow=.55)
+# at sea every house leans by itself. here they have stopped, so they can be one thing. the lamps stay separate: they come on one at a time
+K.group('st_row'); K.group('stop_lamp', light='none'); P.dark.add('stop_lamp'); K.g['stop_lamp']['parts'] += K.g['g_lamp2']['parts']; K.g['g_lamp2']['parts'] = []
+for i in range(6):
+    n = f'row_{i}'; K.g['st_row']['parts'] += K.g[n]['parts']; del K.g[n]
+    for q in K.g.values(): q['parent'] = None if q['parent'] == n else q['parent']
+K.cards[:] = [(*q[:-1], 'cards') if str(q[-1]).startswith('c_row_') and str(q[-1])[6:].isdigit() else q for q in K.cards]
 # ==================================================================== the street: cobbles, a worn way down the middle of them, and flags along the fronts
 def cob(x, y):
     c = np.array([.98, .82, .68]) * (.90 + .13 * n3(np.array([x * .9, y * .9, 3.]), 1., 5)); e = min(abs(x - AX) / 1.1, 1); return c * (.80 + .20 * e)
@@ -72,15 +78,31 @@ for i, x in enumerate((-4.6, -3.4)): set_(g, 'plant', x, 40.6, 0, 0, 1.6, i + 4,
 set_(g, 'chair', -4.55, 38.9, 0, 200, 1., 3, None, None, (.26, .46, 1)); set_(g, 'watering' if 'watering' in W else 'bucket' if 'bucket' in W else 'barrel', -9.0, 37.3, 0, 40, .8, 5, None, None, (.28, .7))
 for i, (x, y, k, s) in enumerate(((3.9, 35.2, 'crate', 1.), (4.5, 34.5, 'trunk', 1.), (4.3, 36.2, 'suitcase', 1.1), (4.55, 21.6, 'barrel', 1.), (4.7, 22.6, 'crate', .9), (4.6, 30.0, 'plant', 2.0), (4.75, 27.3, 'plant', 1.7))): set_(g, k, x, y, 0, rr.uniform(0, 360), s, i + 11, None, None, (.32, .6))
 lantern(GX[1] - .52, 20.0, 1.9, (GX[1] - .08, 20.0, 2.35), 1., 26); lantern(GX[1] - .52, 31.0, 1.9, (GX[1] - .08, 31.0, 2.35), 1., 26); lantern(AX - 2.3, MOUTH - .55, 1.55, (AX - 2.3, MOUTH - .06, 2.05), 1., 30)
+lantern(AX, 9.28, 4.42, (AX, 9.74, 4.92), 1.25, 34); K.group('arch_lamp', light='none'); P.dark.add('arch_lamp'); K.g['arch_lamp']['parts'].append(K.g['g_lamp2']['parts'].pop())          # the eighth
+# (R.gran is in the house's own frame, and measures from the middle of the wall, which is .3 thick)
+# her rose has gone on without her. it has gone over the door, and nobody liked to stop it. and the first of the sun comes over the end wall, on to the doorframe
+q_ = np.random.default_rng(77); on = lambda s, z, o: np.asarray(R.house[5]['fx'](np.asarray(R.gran(s, z, o + .15), float))); print('gran door at', on(2.06, 1., 0).round(2)); wd = on(2., 1., 0) - on(1., 1., 0); wa = math.atan2(wd[1], wd[0])
+def rose(pts, r0, n, lo=.7):
+    pts = np.array(pts, float); s = np.linspace(0, len(pts) - 1, 26); k = np.minimum(s.astype(int), len(pts) - 2); f = (s - k)[:, None]; f = f * f * (3 - 2 * f) * .5 + f * .5; Q = pts[k] * (1 - f) + pts[k + 1] * f
+    K.add('st_gran', tube([on(x + .03 * math.sin(i * 1.1), z, .06 + .025 * math.sin(i * 1.7)) for i, (x, z) in enumerate(Q)], np.linspace(r0, r0 * .4, 26), 5, oldstone.ROOTC * 1.1, (3, 1.2)), 'bark', True)
+    for _ in range(n):
+        x, z = Q[q_.integers(3, 26)] + q_.normal(0, .15, 2); w = q_.uniform(.50, .82)
+        if z < lo or x < .12 or (1.18 < x < 2.95 and z < 2.42) or (abs(x - 2.06) < .42 and z < 2.95): continue
+        K.card('c_bloom', on(x, z - w * .5, q_.uniform(.07, .17)), w, w * q_.uniform(.9, 1.15), wa + q_.normal(0, .16), tint=np.array([1.12, 1.0, .96]) * q_.uniform(.95, 1.2), sway=.10)
+rose([(.62, -.05), (.48, .8), (.72, 1.6), (.86, 2.35), (1.3, 2.85), (2.06, 3.22), (3.0, 3.12), (3.7, 2.75)], .055, 44); rose([(.55, .4), (.26, 1.2), (.24, 2.0), (.38, 2.9), (.8, 3.6)], .036, 26); rose([(.76, 2.0), (.52, 2.7), (1.05, 3.45), (1.9, 3.95)], .030, 24); rose([(3.0, 3.12), (3.35, 2.4), (3.25, 1.6), (3.6, 1.0)], .024, 18)
+light(-11.6, 44.6, 5.2, 3000, (1, .62, .30), .30)
 # a line of flags that somebody has kept, folded, for seven years
 def bunting(a, b, sag, n, seed):
     a, b = np.array(a, float), np.array(b, float); q = np.random.default_rng(seed); Q = lambda t: a + (b - a) * t - UP * sag * 4 * t * (1 - t); K.add('st_flags', tube([Q(t) for t in np.linspace(0, 1, 15)], [.008] * 15, 4, hexc('#d9c39c')), 'canvas'); d = unit(b - a)
     for i in range(n):
         t = (i + .5) / n; p = Q(t); c = [hexc(h) for h in ('#c9705a', '#8fb0a0', '#e0b85c', '#a87a98', '#ecd9b0')][i % 5] * 1.1; o = np.array([-d[1], d[0], 0]) * q.normal(0, .06); v = np.array([p - d * .13, p + d * .13, p - UP * q.uniform(.26, .32) + o]); K.add('st_flags', (np.concatenate([v, v]), np.array([(0, 1, 2), (5, 4, 3)]), np.array([[(0, 0), (.3, 0), (.15, .3)]] * 2, float), np.tile(c, (6, 1))), 'canvas')
-K.group('st_flags'); [bunting((-3.3, y + rr.uniform(-.6, .6), 4.6 + rr.uniform(-.3, .3)), (GX[1] + .1, y + d, float(lane(y)) + 2.4), .55, 15, i) for i, (y, d) in enumerate(((15., .8), (20.5, -1.), (26., .6), (31.5, -.8)))]
+K.group('st_flags')
+for i, (y, d) in enumerate(((15., .8), (20.5, -1.), (26., .6), (31.5, -.8))):            # high enough for a tram, if it ducks
+    h = max(float(lane(y)) + 2.6, 4.75); bunting((-3.3, y + rr.uniform(-.6, .6), 5.0 + rr.uniform(-.1, .2)), (GX[1] + .30, y + d, h), .42, 15, i); K.add('st_flags', tube([(GX[1] + .30, y + d, float(lane(y)) - .1), (GX[1] + .33, y + d, h * .6), (GX[1] + .30, y + d, h + .12)], [.035, .03, .02], 6, hexc('#8a6a4a')), 'wood', True)
 # the town, standing in its own light, so that the Row knows what it is in the shade of
 K.group('ghost'); [K.add('ghost', slab(c, s, .01, (2, 2, 2), None, hexc('#8a6a58')), 'plaster') for c, s in (((-16.2, 28.5, 5.4), (6, 37, 11)), ((12.2, 28.5, 5.4), (6, 37, 11)), ((-2, 49.5, 8), (40, 5, 14)), ((-8.4, 10.1, 1.2), (12, .4, 3.4)), ((6.4, 10.1, 1.2), (6, .4, 3.4)), ((1, 10.1, 3.7), (4, .4, 1.1)))]
 P.props = ['ghost', 'ground']; P.lamps = [q for q in P.lamps]
-at('row', AX, 18., 0); at('row_mid', AX, 27., 0); at('sea_end', AX, 36.6, 0); at('gran_out', -4.9, 38.6, 270); at('mark', -5.3, 37.75, 270)
+at('row', AX, 18., 0, 0.); at('row_mid', AX, 27., 0, 0.); at('sea_end', AX, 36.6, 0, 0.); at('gran_out', -4.9, 38.6, 270, 0.)
+MD = (GX[1] + .35, 21.2); sign('st_props', 'lr_tram', (MD[0] + .055, MD[1] - .03, float(lane(MD[1])) + 1.18), .62, .24, unit((0, 1, .06)), unit((0, -.06, 1)))          # the other half of a notice
 P.extra = dict(table=[round(float(v), 3) for v in R.table], seats=[[g2t(p), float(y)] for p, y in R.seats], stopat=g2t(R.W(R.stop.s, R.stop.t)), tunnel=[AX, MOUTH, zb])
 log('built'); finish()

@@ -1,0 +1,169 @@
+{
+"objective": "it knows the way. sit anywhere",
+"aims": { "ride": "it knows the way. sit anywhere", "photo": "get the photograph out. I think I know who everybody is", "on": "the palace next, if they’ve finished it", "off": "this is us" },
+"intro": [["nell", "It's longer inside."], ["brindle", "It breathed out, dear."]],
+"intro2": [["morrow", "I should sit down. It likes to know where everybody is."]],
+"hear": {
+ "off": "One bell. The valley lets go of it, a lamp at a time.",
+ "slow": "The wheels start saying it more slowly.",
+ "stop": "One bell. The door opens, for nobody.",
+ "wait": "It waits about as long as it takes to run for a tram. Then it waits a bit longer.",
+ "shut": "The door closes, quite slowly, in case.",
+ "land": "It stops as if it had been there all along.",
+ "tunnel": "Everything goes indoors for a minute.",
+ "cord1": "Ding. The wheels think better of it.",
+ "cord2": "Ding, ding. On it goes. It doesn't hold it against anybody.",
+ "cord3": "Ding, ding, ding. The whole tram hops.",
+ "hum": ["One hum, very low. The lamps notice.", "One hum, slightly up its nose.", "One hum, standing to attention.", "One hum, about the size of a button."],
+ "flash": "A lamp goes by, all at once, like somebody taking a picture."
+},
+"cord": { "once": [[["brindle", "Does somebody wish to get off?"], ["nell", "No. Sorry. I only wanted to see if it would."], ["thimble", "She pulled it! 'S allowed!"]], [["pell", "It's a hundred feet down, Miss Vale. I merely mention it."]], [["morrow", "It doesn't mind. It gets a rest."]]], "hello": [["nell", "Hello, Nine."]] },
+"tunnel": [["nell", "There's a front door in there! With milk outside!"], ["morrow", "Two and a half. She's lived there for years. It's very handy for the tram."]],
+"stop": {
+ "slow": [["nell", "Who pulled the cord?"], ["thimble", "Wasn't me."], ["nell", "Then why's it slowing down?"], ["morrow", "It always does, here."]],
+ "open": [["nell", "There's nobody there."], ["pell", "No."]],
+ "corner": [["nell", "There's a bit of pavement. And then there isn't."], ["pell", "That's the corner."], ["pell", "One used to turn left."]],
+ "on": [["brindle", "Nobody told it, you see. Or somebody did, and it was too polite to believe them."]]
+},
+"photo": {
+ "say": "Show them the photograph",
+ "text": ["Everybody's in it. And everybody's here.", "“Please don’t let me forget this place again.” …I did, though. I forgot all of it."],
+ "start": [["nell", "I know who everybody is."]],
+ "ask": { "pell": "The one with the beak", "brindle": "The one with the feather", "morrow": "The big one", "thimble": "The one on my head" },
+ "pell": [["nell", "You had all the paper. You used to let me do the sea."], ["pell", "You went over the edges."], ["nell", "You said that was all right."], ["pell", "I said it was accurate."], ["pell", "I've done it that way ever since."]],
+ "brindle": [["nell", "I wouldn't go past the coal hole. You went first, with a colander on."], ["brindle", "I was never so frightened in my life."], ["nell", "You said you weren't!"], ["brindle", "And you told everybody, dear. I've had to keep it up."]],
+ "morrow": [["nell", "I used to get inside your coat, when it thundered."], ["morrow", "You'd say, what's that? And I'd say, that's only Tuesday, moving the furniture."], ["nell", "I wasn't frightened of it, after that."], ["morrow", "No. …I was. But there wasn't room in there for both of us."]],
+ "thimble": [["nell", "What's he got?"], ["thimble", "'S yours."], ["nell", "That's a tooth."], ["brindle", "That's your tooth, dear."], ["nell", "That was YOU?"], ["thimble", "I left ten pence."], ["nell", "What did you want it for?"], ["thimble", "'S in case you wanted it back."]],
+ "knew": [["nell", "You knew. All of you. The whole time."], ["pell", "Yes."], ["nell", "Why didn't anybody SAY?"], ["pell", "It had to be you that remembered."], ["morrow", "Otherwise it's only something you were told."]],
+ "made": [["nell", "I thought I'd made you up."], ["brindle", "People do, dear. One tries not to take it personally."], ["pell", "I'd begun to think it about you, N—"], ["pell", "…Miss Vale."]],
+ "glass": [["nell", "Look. In the window. It's the same picture."], ["morrow", "Budge up."], ["brindle", "I should like my feet in, this time."], ["thimble", "'S me on top."]],
+ "who": [["nell", "Who took the first one?"], ["pell", "…Nobody in particular."]],
+ "after": [["nell", "I'm going to remember it this time."]]
+},
+"far": [["nell", "Is that it? With all the lights?"], ["pell", "That's most of it."], ["brindle", "They've had the men in since before I was carved."]],
+"land": {
+ "in": [["brindle", "This is us. Everybody look as if we meant it."]],
+ "who": [["nell", "Who's coming in with me?"]],
+ "list": { "pell": "Pell", "brindle": "Dame Brindle", "morrow": "Morrow", "none": "Just me, to start with" },
+ "pell": [["pell", "I'd better. It isn't on anything."]],
+ "brindle": [["brindle", "I shall go in front, dear. Just behind you."]],
+ "morrow": [["morrow", "I'll come. I'd like to hear a place that hasn't finished its sentence."]],
+ "none": [["thimble", "'S not just you. 'S me and all."]],
+ "rest": { "brindle": [["brindle", "The rest of us will catch you up. Somebody ought to stop and tell it how well it did."]], "morrow": [["morrow", "We'll be along. Somebody ought to stop and tell it how well it did."]] },
+ "stay": [["brindle", "There's no hurry, dear. It's never been early before. It's enjoying it."]]
+},
+"thanks": [[["nell", "Thank you, Nine."]], [["nell", "That was a lovely stop. You could hardly tell."]]],
+"thanksHear": ["It goes pink. You can feel it in your feet.", "The lamps go up a little, and then remember themselves."],
+"notyet": [[["nell", "It's going a bit fast for that."]], [["brindle", "Not here, dear. It isn't anywhere yet."]]],
+"seat": {
+ "first": [["nell", "It's warm!"], ["morrow", "It's been keeping it for you."]],
+ "menu": { "photo": "The photograph", "out": "Look out of the window", "ride": "Just ride along", "up": "Get up" },
+ "leave": "That'll do"
+},
+"window": {
+ "menu": { "breathe": "Breathe on the glass", "knock": "Knock on it", "up": "Get down" },
+ "draw": { "row": [["nell", "That's a street. That one's got a cat in."]], "beak": [["pell", "Is that meant to be anybody?"], ["nell", "It's a bird."], ["pell", "Hm. It's got a very good nose."]], "nine": [["nell", "It went pink. I felt it."]] },
+ "hat": [["nell", "I didn't draw that hat."], ["morrow", "No. That's from the other side."]],
+ "west": {
+  "valley": [[["nell", "The bells are all leaning over to look."]], [["nell", "There's sheep. They've got their backs to us. …No, they've got their fronts to us."]]],
+  "tunnel": [[["nell", "Bricks. One of them's got a face. It's only a brick, though."]]],
+  "under": [[["nell", "You can see the town's legs."], ["nell", "Some of them are crossed."]], [["nell", "Somebody lets a teapot down on a string, and somebody lower down fills it."]], [["nell", "It goes on down. There's a whole town that this one's standing on, and it's got its lamps on too."]]],
+  "stop": [[["nell", "There's a lamp, and a seat, and half a corner."]]],
+  "over": [[["nell", "There's another bridge, going the same way. I can't see what's on it."], ["nell", "I think it might be us."]], [["nell", "That's a boat. He's got a lamp, and a rod, and no hurry at all."]], [["nell", "The lamps go by like somebody counting."]]],
+  "cloud": [[["nell", "They're on strings. If you look."]], [["nell", "There's a ladder up to that one. Somebody's been over it with a brush."]]],
+  "palace": [[["nell", "All that light, and they've not put the doors in yet."]]]
+ },
+ "east": {
+  "valley": [[["nell", "It's lavender right up to the sky, and then it's sky."]], [["nell", "Goodbye, trees."]]],
+  "tunnel": [[["nell", "Number two and a half. It's got two milk bottles and a pair of boots."]]],
+  "under": [[["nell", "It's all kitchens and bathrooms, this side. They've left the curtains open."]], [["nell", "There's a table laid for two. We went by before anybody sat down."]], [["nell", "There's an umbrella up in that bath. I suppose it's for the taps."]], [["nell", "Somebody's asleep in that one, with a hat on. I think we went past on tiptoe."]], [["nell", "That was a gramophone playing to a piano."]], [["nell", "A whole room, just for hats. They all turned round."]]],
+  "stop": [[["nell", "It's only lavender, this side. It isn't looking."]]],
+  "over": [[["nell", "Those are much bigger arches. Somebody must have had something very tall to bring across."]], [["nell", "There's houses right down there, with their feet in the water. Everybody's in."]]],
+  "cloud": [[["nell", "There's a balloon! It's got a teapot in the basket."]], [["nell", "Just the tops of things. A bell tower, up to its neck."]]],
+  "palace": [[["nell", "Somebody's put a wardrobe out. Or it's waiting for a tram."]]]
+ },
+ "knock": {
+  "valley": ["Something outside says “Mm”, and goes by."],
+  "tunnel": [[["res", "Nobody in!"], ["res", "…Was that the TRAM?"]]],
+  "under": [[["res", "Round the front, please! This is a window!"]], [["res", "It's open! It's always been open! Come—"], ["nell", "We'd gone past."]], ["Somebody goes by with a soapy arm out, and knocks back, on the tram."]],
+  "stop": ["It sounds very loud, out there. The lamp looks round."],
+  "over": ["A long way down, somebody in a boat knocks back, on the boat.", "The next lamp goes ting. And the next. And the next one just waits for it to be over."],
+  "cloud": ["Nothing knocks back. It does it very softly.", "It gives a bit. It didn't use to be that sort of window."],
+  "palace": ["Somebody a long way in says “Come in”, and then “Oh, is there no door?”"]
+ }
+},
+"fares": {
+ "cap": [["nell", "It's Mrs. Tolley's hat. There's a toffee in it."], ["nell", "It's been in there so long it's gone soft again."]],
+ "take": "Go round with the hat",
+ "ask": [["nell", "Fares, please."]],
+ "morrow": [["morrow", "Is it still a hum?"], ["nell", "“There, one hum.” It's up on the wall."]],
+ "pell": [["pell", "I have a season ticket."], ["nell", "It says “Winter.”"], ["pell", "It was a very long season."]],
+ "brindle": [["brindle", "Staff."], ["nell", "Are you?"], ["brindle", "…I might be asked."]],
+ "thimble": [["thimble", "Here."], ["nell", "That's my bus pass!"], ["thimble", "'S still got till Friday on it."]],
+ "end": [["morrow", "That's nearly a tune, that is, end to end."], ["nell", "It's Mrs. Tolley's. It's how it starts."]],
+ "again": [["nell", "Everybody's paid. The toffee's still in it."]]
+},
+"pal": {},
+"people": {
+ "pell": [
+  { "if": "tr_end", "say": [[["pell", "I'd like it noted that we arrived. I've never put “arrived” on anything."]]] },
+  { "if": "faces", "say": [[["pell", "You may look at the sea on this one, if you like. It's gone all over my waistcoat."]], [["pell", "I've put you on the eighth edition. You'll have to stand still for a bit."], ["nell", "How long?"], ["pell", "Oh, one goes on being surprised."]]] },
+  { "if": "tr_stop", "say": [[["pell", "You may as well look at that photograph. You've been patting the pocket it's in since the sheds."]], [["pell", "I've left a space for it on seven editions. One gets fond of a space. It isn't the same."]]] },
+  { "if": "in:under", "say": [[["pell", "That's the underneath of the High Street."], ["nell", "How can you tell?"], ["pell", "It's got its slippers on."]], [["pell", "Nobody ever asks for a map of the underneath. I do one anyway. It's the only part that keeps still."]]] },
+  { "say": [[["pell", "I'm not talking. I'm surveying."], ["nell", "Surveying what?"], ["pell", "The inside. It's never been done. There's nearly a street of it."]], [["pell", "I've put us down as “hereabouts”. It's the most accurate thing I've ever written."]]] }
+ ],
+ "brindle": [
+  { "if": "tr_end", "say": [[["brindle", "Wipe your feet, dear. I know there isn't a mat. Wipe them in principle."]]] },
+  { "if": "faces", "say": [[["brindle", "It had a dent in it, that colander. I've just remembered."], ["nell", "That was my head."]], [["brindle", "Past the coal hole. Imagine. I'd do it again. I should have to be asked twice."]]] },
+  { "if": "tr_stop", "say": [[["brindle", "It stopped, and there was nobody there, and it stopped properly. That's what I call a bringing-up."]], [["brindle", "If you're going to get that photograph out, dear, do it before the palace. One's chin wants lamplight."]]] },
+  { "if": "in:under", "say": [[["brindle", "One doesn't look in at people's windows. …They've had that bath re-done."]], [["brindle", "I opened that house. No, the next one. No, that's a cupboard. I opened that as well."]]] },
+  { "say": [[["brindle", "I'm not standing on the seat, dear. I'm inspecting from it."]], [["brindle", "The sheep have moved over for us, look. Very handsomely done."]]] }
+ ],
+ "morrow": [
+  { "if": "tr_end", "say": [[["morrow", "It's gone very quiet in there. It's the sort you get when everybody's looking at one cake."]]] },
+  { "if": "faces", "say": [[["morrow", "I've still got the thunder. You can have it, if you like. It's come down to about the size of a cough."]], [["morrow", "Mm. That's the sort of quiet I'd keep, if I'd a bottle big enough."]]] },
+  { "if": "tr_stop", "say": [[["morrow", "You've gone quiet. It isn't a bad one. It's the sort you get just before somebody looks in their bag."]], [["morrow", "It rang for them. Did you hear? Same as if they'd been stood there."]]] },
+  { "say": [[["morrow", "I'm all right, so long as nobody wants the other half."], ["nell", "Which is the other half?"], ["morrow", "…No. I've got that, as well."]], [["morrow", "That's not a noise, wheels. That's somebody telling you something they've told you before."]]] }
+ ],
+ "thimble": [
+  { "if": "tr_end", "say": [[["thimble", "'S got no doorknobs. The whole palace. Wasn't me. I only got here."]]] },
+  { "if": "faces", "say": [[["thimble", "Got any more?"], ["nell", "Any more what?"], ["thimble", "Teeth."]], [["thimble", "I had your left sock, and all. 'S a curtain, now."]]] },
+  { "if": "tr_stop", "say": [[["thimble", "'S a photo in your bag."], ["nell", "I know there is."], ["thimble", "I only looked. 'S got me in it."]], [["thimble", "It WASN'T me."], ["nell", "I know."], ["thimble", "Just saying."]]] },
+  { "say": [[["thimble", "'S three pennies down the back of that seat."], ["nell", "Did you take them?"], ["thimble", "I put a better one."]], [["thimble", "I had the bell off this once. 'S back. It wouldn't stop saying hello."]]] }
+ ]
+},
+"knocked": {
+ "pell": [[["pell", "Come in. …No. Stop that. It's a waistcoat."]]],
+ "brindle": [[["brindle", "Pear wood, dear. All the way through."]]],
+ "morrow": [[["morrow", "Who is it?"], ["nell", "It's me."], ["morrow", "Oh, good."]]],
+ "thimble": [[["thimble", "'S open."]]],
+ "trunk": [[["trunk", "Is it the sea yet?"], ["nell", "No."], ["trunk", "Don't tell me when."]], [["trunk", "Not today, thank you. I'm travelling."]], [["trunk", "Is there a hat out there, in a cage?"], ["nell", "Yes."], ["trunk", "Good. Leave it in."]]],
+ "castle": ["Somewhere in the castle, a trumpet about as long as an eyelash.", "They've pulled the drawbridge up. It's a matchstick."],
+ "driver": "It goes pink. You can feel it in your feet.",
+ "driverSay": [[["nell", "Sorry! I wasn't speaking to you! I was only knocking!"]], [["nell", "It says it's sensitive. It's sensitive all the way down the pole."]]],
+ "under": "Something under the seat moves up, to make room.",
+ "pole": "Ting. It goes all the way to the front, and comes back as a ding.",
+ "end": "Hollow. Somebody's keeping their sandwiches in there."
+},
+"things": {
+ "nellv": [[["nell", "“Nell V., window seat.”"], ["nell", "That's my writing. I've done all the windows, with everybody waving."], ["nell", "I still do smoke like that."]], [["nell", "It's been rubbed out, and written in again. More than once. Somebody was saving it."]]],
+ "news": [[["nell", "“The Evening Thing. Nothing happens in High Street. Pictures, pages two to nine.”"]], [["nell", "“Weather: some.”"], ["nell", "“Lost: one street. Anybody knowing where to find the rest of us, please write to us there.”"]]],
+ "glove": [[["nell", "One green glove. It's saving the seat for the other one."]]],
+ "sand": [[["nell", "“Sand. For rails. Not castles.”"], ["nell", "One castle."]], [["nell", "It's got a flag, and five towers, and a very small washing line."]]],
+ "driver": [[["nell", "“Please do not speak to the driver.”"], ["nell", "And in pencil, “There isn't one, and it's sensitive about it.”"]]],
+ "front": [[["nell", "There's a stool, and a cup of tea, and nobody."], ["nell", "The tea's hot, though."]], [["nell", "Somebody's knitted the brake a cover. So it isn't cold to hold, I suppose. If you had hands."]]],
+ "trunk": [[["nell", "“Not wanted on journey.” And then, underneath, “Changed my mind.”"]]],
+ "cage": [[["nell", "It's a hat. It's in a birdcage. It's got its brim over its face."]]],
+ "tickets": [[["nell", "“Used tickets, and opinions.”"], ["nell", "“Sat next to a hat. Would sit next to it again.”"]], [["nell", "“Too short.” “Too long.” “About right, but the sea was late.”"]], [["nell", "“I got off one stop early once, and I've regretted it, and I've been very happy.”"]]],
+ "fares": [[["nell", "“There, one hum. Back, two hums. Dogs, as they think best.”"]]],
+ "seat22": [[["nell", "“To seat twenty-two. Or nineteen, and a Morrow.”"]]],
+ "route": [[["nell", "“The Valley, Underneath, Lantern Row, Cloud, the Palace, the Sea if in.”"], ["nell", "They've never taken it off."]]],
+ "strap": [[["nell", "I couldn't reach these when I was eight."], ["nell", "…I still can't."]], [["thimble", "I can. 'S a swing."]]],
+ "adsea": [[["nell", "“Visit the sea.” And somebody's written, “It visited us.”"]]],
+ "adleft": [[["nell", "“Have you left anything behind?”"], ["nell", "Only a street."]]],
+ "adpumm": [[["nell", "“Dr. Pumm's Waiting Powders. Nothing happens, gently.”"]]],
+ "adknock": [[["nell", "“Knock. Somebody is usually in.”"], ["nell", "That's not even selling anything."]]]
+},
+"map": { "pell": "Pell, surveying", "brindle": "Dame Brindle, inspecting", "morrow": "Morrow (both halves)", "thimble": "Thimble. it wasn’t him" },
+"places": { "seat": "my seat. it says so", "sand": "one castle", "front": "nobody, and a hot cup of tea", "back": "a hat, in a cage" }
+}

@@ -1,7 +1,7 @@
 // Friends. One of them walks with her at a time; the rest are somewhere, getting on with things.
 // They keep to the path she took, never stand in a doorway for long, and never say what the answer is unless they are asked.
 import * as THREE from 'three';
-import { damp, wrap } from './puppetry.js'; import { linenCloth } from './linen.js'; import { wear } from './bottles.js';
+import { damp, wrap } from './puppetry.js'; import { linenCloth } from './linen.js'; import { wear } from './bottles.js'; import { Lodger, ask } from './pocket.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), T = V();
 export const FRIENDS = {
   pell: { tall: 1.80, r: .24, gap: 1.5, v: 3.1, gait: 1 },
@@ -12,7 +12,7 @@ export class Friends {
   constructor(G) { this.G = G; this.path = []; this.g = null; this.hold = false; this.quiet = 0; }
   get id() { return this.G.state.pal; }
   // which puppets a place needs beyond its own
-  cast() { const q = []; if (this.id && FRIENDS[this.id]) q.push(this.id); if (this.G.state?.flags.thimble) q.push('thimble'); return q; }
+  cast() { const q = []; if (this.id && FRIENDS[this.id]) q.push(this.id); if (this.G.state?.flags.thimble && !this.G.state.flags.bo_bye) q.push('thimble'); return q; }
   // somebody she knows, standing in this place already or made for it now
   make(id) { const A = this.G.area; if (A.crew[id]) return A.crew[id]; if (!A.A.cast[id]) return null; const g = A.friend(id); A.targets.push(...A.crewTarget(g)); return g; }
   // everybody arrives together
@@ -25,9 +25,13 @@ export class Friends {
   // a bit of floor next to her that nobody is using
   beside(d) { const G = this.G, p = G.pl.p, w = G.w; for (const a of [2.5, -2.5, 2, -2, 3.1, 1.4, -1.4, .8, -.8]) { const f = G.pl.face + a; T.set(p.x + Math.sin(f) * d, p.y, p.z + Math.cos(f) * d); const q = T.clone(); w.resolve(q, .26); if (Math.hypot(q.x - T.x, q.z - T.z) < .05 && Math.abs(w.floor(q.x, q.z, p.y + .2, .5, 0) - p.y) < .5) return q; } return p.clone(); }
   seen(p) { T.copy(p).setY(p.y + .9).project(this.G.c3); return T.z < 1 && Math.abs(T.x) < 1.1 && Math.abs(T.y) < 1.2; }
-  update(dt) { const G = this.G, p = G.pl.p, P = this.path; this.quiet = Math.max(0, this.quiet - dt); this.linen?.update(dt); wear(G, dt); if (!this.g) return; const l = P[P.length - 1]; if (!l || l.distanceTo(p) > .38) { P.push(p.clone()); if (P.length > 90) P.shift(); } }
+  update(dt) { const G = this.G, p = G.pl.p, P = this.path; this.quiet = Math.max(0, this.quiet - dt); this.linen?.update(dt); wear(G, dt); if (!this.lodger && G.state.flags.thimble && G.area.A.cast.thimble) this.lodger = new Lodger(G, G.area.A.cast.thimble); this.lodger?.update(dt); if (!this.g) return; const l = P[P.length - 1]; if (!l || l.distanceTo(p) > .38) { P.push(p.clone()); if (P.length > 90) P.shift(); } }
   // what they have to say when she asks. the place knows best; failing that, they are themselves
-  lines(g) { const A = this.G.area, W = A.words.pal?.[g.id]; return (W && A.speak('pal_' + g.id, W)) || this.G.talk.next('pal.' + g.id, this.G.words.pal[g.id]); }
+  lines(g) { const A = this.G.area, W = A.words.pal?.[g.id]; return (W && A.speak('pal_' + g.id, W)) || this.G.talk.next('pal.' + g.id, this.G.data.words.pal[g.id]); }
+  // Thimble can be asked too, if she has stood about long enough for him to come and see why
+  get asked() { const G = this.G, T = this.lodger; return !!T && T.in && T.up > .8 && T.sleep < .4 && G.pl.mode === 'free' && G.pl.still > (this.toldAt === G.area.id ? 14 : 4) && !G.talk.busy; }
+  chat() { const G = this.G, A = G.area, W = A.words.pal?.thimble, i = W ? W.findIndex(q => A.is(q.if)) : -1, l = i >= 0 && (G.talk.n[`${A.id}.pal_thimble.${W[i].k ?? i}`] || 0) < W[i].say.length ? A.speak('pal_thimble', W) : G.talk.next('pal.thimble', G.data.words.pal.thimble);          // about here first, and then about pockets
+    this.toldAt = A.id; G.co = ask(G, l); }
   // and what they remark on, once, when she first gets somewhere
   remark(k) { const G = this.G, A = G.area, f = G.state.flags, seen = f.said ||= {}; for (const id of [this.id, f.thimble && 'thimble']) { const l = id && A.words.remarks?.[id]?.[k], key = A.id + '.' + k + '.' + id; if (!l || seen[key]) continue; seen[key] = 1; G.after(.7, () => { if (!G.co && !G.talk.busy) G.talk.say(l, { soft: 1, at: this.g || undefined }); }); return; } }
 }

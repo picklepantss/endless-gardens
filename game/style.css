@@ -66,8 +66,11 @@ kbd{font:inherit;font-size:.82em;display:inline-block;min-width:1.65em;text-alig
 .row select,.row button{font:inherit;color:var(--cream);background:#5a3318;border:0;border-radius:.5em .4em .55em .45em;padding:7px 12px;width:100%;text-align:center}
 .row :focus-visible,#settings .done:focus-visible,.round:focus-visible,.x:focus-visible{outline:3px dashed var(--apricot);outline-offset:3px}
 #settings .done{font-size:24px;padding:8px 0;color:#ffe3b0;border-bottom:3px dashed var(--apricot)}
-#map{place-items:center;padding:2.5vh 12px;background:rgba(30,14,6,.80)}
-#map canvas{height:min(94vh,120vw);width:auto;max-width:94vw;object-fit:contain;transform:rotate(-1.3deg);box-shadow:0 12px 50px #160a04;border-radius:3px 6px 4px 7px;animation:map .34s cubic-bezier(.2,.8,.3,1)}
+#map{place-items:center;padding:2vh 12px 8vh;background:rgba(30,14,6,.80)}
+#map canvas{height:min(88vh,120vw);width:auto;max-width:94vw;object-fit:contain;transform:rotate(-1.3deg);box-shadow:0 12px 50px #160a04;border-radius:3px 6px 4px 7px;animation:map .34s cubic-bezier(.2,.8,.3,1)}
+#map canvas.linen{height:auto;width:min(94vw,114vh);max-height:none;transform:rotate(.7deg);border-radius:2px 5px 3px 6px}
+.y{position:absolute;left:max(16px,2.4vw);bottom:max(14px,2.6vh);font-size:20px;padding:8px 4px;text-shadow:0 1px 6px #2a1408;pointer-events:auto}
+.y:focus-visible{outline:3px dashed var(--apricot);outline-offset:3px}
 @keyframes map{from{opacity:0;transform:translateY(60px) rotate(2deg)}}
 .x{position:absolute;right:max(16px,2.4vw);top:max(14px,2.6vh);font-size:20px;padding:8px 4px;text-shadow:0 1px 6px #2a1408;pointer-events:auto}
 #inspect{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 5vw max(24px,5vh);gap:12px;font-size:calc(clamp(17px,2.5vh,24px)*var(--cap));text-align:center}
@@ -85,5 +88,6 @@ kbd{font:inherit;font-size:.82em;display:inline-block;min-width:1.65em;text-alig
 .small button{padding:10px 4px}
 .touch #hint{display:none}
 @media (max-width:720px){#title{background:linear-gradient(0deg,rgba(40,20,8,.9),rgba(40,20,8,0) 74%)}.row{grid-template-columns:1fr 130px;gap:12px}.touch #talk{padding-bottom:176px}}
+@media (max-width:560px){#hear{flex-direction:column;gap:.3em}}          /* a heard thing on a narrow screen: the beats above, the words below */
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 .calm *{animation-duration:.01s!important;transition-duration:.01s!important}
