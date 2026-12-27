@@ -25,8 +25,15 @@ def atlas(name, items, k=1.):
         for t, f, s in lines: e = s * 1.12 * (t.count('\n') + 1); it.append(((0, y0, w, y0 + e), t, f, s)); y0 += e + gap
         r = next((q for q in rows if q[2] + w <= 1024 and h <= q[1]), None)
         if r is None: assert y + h <= 1024, (name, n, 'does not fit'); r = [y, h, 0]; rows.append(r); y += h
-        put(n, r[2], r[0], panel(w, h, bg, ink, it, i + 20, o.get('border', True), o.get('wear', .5))); r[2] += w
+        put(n, r[2], r[0], o['draw'](w, h) if 'draw' in o else panel(w, h, bg, ink, it, i + 20, o.get('border', True), o.get('wear', .5))); r[2] += w
     save_img(os.path.join(TEX, f'signs_{name}.png'), A); return UV
+# up the side of a door: how tall she was, in her gran's pencil. and then, in other people's, how tall they thought she must be by now
+GROWN = (.95, 2.10)                                         # the metres of doorframe that it covers
+def growth(w, h):
+    k = 6; im = Image.new('RGB', (w * k, h * k), '#d9c39c'); d = ImageDraw.Draw(im); r = random.Random(4); Y = lambda m: (GROWN[1] - m) / (GROWN[1] - GROWN[0]) * h * k; W = w * k
+    for m, s, f, z, c in ((1.055, '5', 'reenie-beanie', .62, '#4a4048'), (1.125, '6', 'reenie-beanie', .62, '#4a4048'), (1.195, '7', 'reenie-beanie', .62, '#4a4048'), (1.265, '8', 'reenie-beanie', .62, '#4a4048'), (1.355, '9?', 'milonga', .42, '#8a4a52'), (1.445, '10?', 'milonga', .40, '#4f6f78'), (1.535, '11?', 'milonga', .42, '#8a4a52'), (1.625, '12?', 'milonga', .40, '#4f6f78'), (1.74, '13?', 'milonga', .44, '#8a4a52'), (1.875, '14?', 'milonga', .40, '#4f6f78'), (2.045, '15?', 'milonga', .52, '#8a4a52')):
+        y = Y(m); d.line([(W * .06, y + r.uniform(-3, 3)), (W * .40, y + r.uniform(-3, 3)), (W * .94, y + r.uniform(-5, 5))], fill=c, width=int(W * .030)); f_ = F(f, int(W * z)); tw = d.textlength(s, font=f_); d.text((W * .54 - tw / 2 + r.uniform(-6, 6), y + W * .02), s, font=f_, fill=c)
+    a = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float) / 255; z = np.kron(spectral(512, 2.0, 2, 200, 77), np.ones((2, 2)))[:h, :w]; return np.clip(a * (.88 + .24 * z[..., None]), 0, 1)
 def build():
     put('gate', 0, 0, panel(512, 200, CR, TE, [((0, 0, 512, 200), 'PLEASE SHUT\nTHE GATE', 'goudy-bookletter-1911', 68)], 1))
     put('gate2', 512, 0, panel(400, 110, CR, RO, [((0, 0, 400, 110), 'it has been shut', 'milonga', 46)], 2))

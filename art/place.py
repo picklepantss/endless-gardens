@@ -257,7 +257,7 @@ def set_(g, kind, x, y, z=0., rz=0., s=1., seed=0, col=None, tilt=None, solid=No
 def light(x, y, z, e=30, col=(1, .72, .38), r=.08): P.lamps.append(((x, y, z), e, col, r))
 def hanglamp(x, y, z, top, col=TEAL, e=30, s=1., g='st_props', glow=(1.9, 1.3, .7)):
     """a shaded lamp on a long flex"""
-    K.add(g, tube([(x, y, top), (x + .01, y, (top + z) / 2), (x, y, z + .20 * s)], [.007] * 3, 5, INK * 1.6), 'canvas'); K.add(g, lathe((x, y, z), [(.20 * s, 0), (.18 * s, .05 * s), (.09 * s, .15 * s), (.035 * s, .18 * s), (.03 * s, .24 * s)], col, 14, capB=True), 'metal', True); K.add(g, flip(lathe((x, y, z - .004), [(.198 * s, 0), (.175 * s, .045 * s), (.085 * s, .14 * s)], np.array([.50, .34, .17]), 14)), 'metal', True); K.group('g_lamp2', light='none'); K.add('g_lamp2', ball((x, y, z + .045 * s), .055 * s, np.array(glow), 10, 7), 'lamp', True); light(x, y, z - .03, e, r=.05)
+    K.add(g, tube([(x, y, top), (x + .01, y, (top + z) / 2), (x, y, z + .20 * s)], [.007] * 3, 5, INK * 1.6), 'canvas'); K.add(g, lathe((x, y, z), [(.20 * s, 0), (.18 * s, .05 * s), (.09 * s, .15 * s), (.035 * s, .18 * s), (.03 * s, .24 * s)], col, 14, capB=True), 'metal', True); K.add(g, flip(lathe((x, y, z - .002), [(.190 * s, .014 * s), (.175 * s, .050 * s), (.087 * s, .143 * s)], np.array([.62, .46, .30]), 14)), 'metal', True); K.group('g_lamp2', light='none'); K.add('g_lamp2', flip(lathe((x, y, z - .004), [(.1975 * s, .002 * s), (.172 * s, .047 * s), (.083 * s, .140 * s)], [np.array([1.0, .52, .18]) * k for k in (.8, 1.1, 1.5)], 14)), 'lamp', True); K.add('g_lamp2', ball((x, y, z + .045 * s), .055 * s, np.array(glow), 10, 7), 'lamp', True); light(x, y, z - .03, e, r=.05)
 
 def flatrug(g, c, w, h, rz, col, col2, col3, z=.012, fringe=True):
     """a rug that has been unrolled. three borders and a middle somebody's aunt designed"""
@@ -367,6 +367,9 @@ def calm(a, it=2):                                      # small edge-preserving 
             for dx in (-1, 0, 1): b = np.roll(a, (dy, dx), (0, 1)); wt = np.exp(-((b.mean(-1, keepdims=True) - l) / (.10 + .10 * l)) ** 2); num = num + b * wt; den = den + wt
         a = num / den
     return a
+def settle(a, k=3):                                     # sparks: a texel much brighter or darker than everything round it takes after its neighbours
+    from scipy.ndimage import median_filter
+    m = np.stack([median_filter(a[..., i], k) for i in range(3)], -1); l, q = a.mean(-1), m.mean(-1); bad = (l > q * 1.22 + .02) | (l < q * .74 - .02); return np.where(bad[..., None], m, a)
 def again(I):
     """ground that repeats: P.again = [(x0, x1, y0, y1, dy), ...] is copied dy further north (pictures here have their first row in the south or north; both are handled by the caller's order)"""
     if not getattr(P, 'again', None): return I
@@ -411,8 +414,8 @@ def finish():
     log('vertex light', tot); RES = 768 if QUICK else P.res
     im = bpy.data.images.new('lm', RES, RES, float_buffer=True); nt = m.node_tree; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = im; nt.nodes.active = tx
     for o in s.objects: o.select_set(False)
-    GO.select_set(True); bpy.context.view_layer.objects.active = GO; s.cycles.samples = 12 if QUICK else 40; bpy.ops.object.bake(type='DIFFUSE', pass_filter={'INDIRECT', 'DIRECT'}, margin=4, target='IMAGE_TEXTURES')
-    a = np.empty(RES * RES * 4, np.float32); im.pixels.foreach_get(a); nt.nodes.remove(tx); LM = calm(a.reshape(RES, RES, 4)[::-1, :, :3].astype(float), 3); LM = np.maximum(LM, np.array(P.least) * .8); LM = again(LM); save_img(f'{out}/ground_light.webp', srgb(LM / SC), 94); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
+    GO.select_set(True); bpy.context.view_layer.objects.active = GO; s.cycles.samples = 12 if QUICK else getattr(P, 'gs', 40); bpy.ops.object.bake(type='DIFFUSE', pass_filter={'INDIRECT', 'DIRECT'}, margin=4, target='IMAGE_TEXTURES')
+    a = np.empty(RES * RES * 4, np.float32); im.pixels.foreach_get(a); nt.nodes.remove(tx); LM = calm(settle(a.reshape(RES, RES, 4)[::-1, :, :3].astype(float), 5 if QUICK else 3), 3); LM = np.maximum(LM, np.array(P.least) * .8); LM = again(LM); save_img(f'{out}/ground_light.webp', srgb(LM / SC), 94); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
     MR = 1024; X, Y = np.meshgrid(np.linspace(*P.x, MR), np.linspace(P.y[1], P.y[0], MR)); PP = np.stack([X, Y], -1); jit = (spectral(MR, 1.7, 6, 200, 8) - .5) * P.rough
     pv_ = np.clip(.5 - (P.path(PP) + jit * .55) / .34, 0, 1) if P.path else np.ones((MR, MR)); soil = np.clip(.5 - (P.soil(PP) + jit * .5) / .5, 0, 1) if P.soil else np.zeros((MR, MR)); save_img(f'{out}/ground_mask.webp', again(np.stack([pv_, soil, spectral(MR, 2.4, 1, 24, 14)], -1)), 92)
     by = {}; rr = np.random.default_rng(2)

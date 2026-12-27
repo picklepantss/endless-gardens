@@ -15,7 +15,7 @@ RED, WHITE, SOOT = np.array([1.5, .72, .55]) * .92, hexc('#f0e2c6') * 1.02, hexc
 WARM = np.array([1.35, .92, .50])
 SIGNS = [('lr_stop', 420, 116, '#2f5f5c', '#f0dfb8', ('LANTERN ROW', 'goudy-bookletter-1911', 50), {'wear': .8}), ('lr_name', 340, 84, '#33506a', '#f0dfb8', ('LANTERN ROW', 'goudy-bookletter-1911', 38), {'wear': .9}),
     ('lr_time', 170, 210, '#ecd9b0', '#3a2a38', [('No. 9', 'milonga', 44), ('every so\noften', 'reenie-beanie', 46)], {'border': True}), ('lr_duck', 190, 92, '#ecd9b0', '#a8516c', ('PLEASE DUCK', 'kotta-one', 25), {'border': False}),
-    ('lr_pencil', 84, 560, '#d9c39c', '#4a4048', [('—', 'reenie-beanie', 40), ('9  no', 'reenie-beanie', 34), ('—', 'reenie-beanie', 40), ('8', 'reenie-beanie', 46), ('—', 'reenie-beanie', 40), ('7', 'reenie-beanie', 46), ('—', 'reenie-beanie', 40), ('6', 'reenie-beanie', 46), ('—', 'reenie-beanie', 40), ('5', 'reenie-beanie', 46)], {'border': False, 'gap': -8, 'wear': .3})] + \
+    ('lr_pencil', 84, 560, '#d9c39c', '#4a4048', [], {'draw': signs.growth})] + \
     [(f'lr_{n}', 64, 64, bg, ink, (str(n), 'milonga', 42), {'wear': .4}) for n, bg, ink in ((1, '#2f5f5c', '#f0dfb8'), (2, '#a8516c', '#f0dfb8'), (3, '#f0dfb8', '#2f5f5c'), (4, '#33506a', '#f0dfb8'), (5, '#c9983c', '#3a2a38'), (6, '#f0dfb8', '#a8516c'))]
 # as they stand in the photograph, left to right. col, width, floors, storey, hat, (lean across, lean out, belly across, twist), door, shutters, what it has on its hat
 HOUSES = [dict(col='#c9705a', w=3.9, n=4, st=2.22, hat=4.1, bend=(-.040, .014, .42, .05), door='#4f8078', shut='#7a5a6a', top='bird'),
@@ -161,7 +161,7 @@ def row(origin, bearing, z=0., solid=True, supper=True, stop=True, lights=1., bo
                 if i == 2: L_ = w + .2; hh = 1.10; zc = FIRST + h['st'] * .54; pike_room(top[1], .73 * L_ - .53, .73 * L_ + .53, zc - .55, zc + .55)
                 if gran:
                     ps = top['side']; gran_hall(ps); plain = hexc('#b99468'); place.door('gran_door', ps, 1.62, 2.50, .0, 2.0, plain, hinge=1, style='planks', out=-.02); casing('H', ps, 1.62, 2.50, 0, 2.0, hexc('#d9c39c'), .13, (1,), .24); place.K.add('H', slab(ps(2.06, .06, .34), (.50, 1.2, .16), .03, (2, 3, 2), None, np.array([1.02, .95, .84]), .012, .5, 8), 'oldstone', True)
-                    p = ps(1.62 - .065, 1.06, .140); place.sign('H', 'lr_pencil', p, .118, 1.12, (0, 1, 0), UP, frame=False)                                     # up the left-hand side of the frame
+                    p = ps(1.62 - .065, sum(signs.GROWN) / 2, .140); place.sign('H', 'lr_pencil', p, .118, signs.GROWN[1] - signs.GROWN[0], (0, 1, 0), UP, frame=False)                                     # up the left-hand side of the frame
                     bracket('H', ps(2.06, 2.42, .12), (1, 0, 0), 12); put(place.K, 'H', 'plant', ps(2.86, 0, .36), 0, 1.7, 6); put(place.K, 'H', 'boots', ps(1.25, 0, .30), math.pi / 2, .9, 8)
                 if i == 0: place.sign('H', 'lr_name', top[1](w * .5, FIRST + .30, .135), 1.02, .25, (1, 0, 0), UP, frame=False)
             Q.turn = rz + yaw * 1.; Q.lamps = [(p, e * lights, c_, r) for p, e, c_, r in Q.lamps]; Q.carry(fx, {'main': name, 'H': name, 'L': f'rowl_{i}', 'L2': f'lamp_{i}'}, c)

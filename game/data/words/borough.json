@@ -1,436 +1,56 @@
 {
- "intro": [
-  ["pell", "There. The Crooked Borough. I've drawn it seven times, and it's never once sat still for it."],
-  ["nell", "Those rails go straight into that wall."],
-  ["pell", "Yes."],
-  ["nell", "Why?"],
-  ["pell", "I expect they were tired."]
- ],
- "leaving": [
-  ["pell", "The archive's on the left. The one with handles. It writes down everything that was ever lost."],
-  ["pell", "I must open up. I've been shut since Tuesday, checking."]
- ],
- "aims": {
-  "gap": "a town that’s missing a street ought to look as if it is. up past that wall?",
-  "archive": "the archive will have written it down. he won’t let me in. so: some other way in",
-  "in": "the archive. quick, while he’s busy",
-  "pell": "tell Pell it was me",
-  "road": "Number Nine had it last. out by the valley road, on the east side",
-  "call": "Mrs. Tolley, at the stop. Number Nine only comes for that",
-  "back": "back to the valley, before the call goes cold",
-  "map": "Pell’s got a map from before the gap. he’ll be in the yard",
-  "move": "the café’s standing in front of it",
-  "paper": "there’s something under all that paper",
-  "hatch": "a very small door, and a very small thief",
-  "knock": "knock",
-  "other": "it wants knocking at both ends. down through the archive, over the water, under the tram stop",
-  "home": "say goodbye to people. all of them",
-  "mark": "Gran’s side door, at the far end of the Row"
- },
- "gap": [
-  ["nell", "What's that?"],
-  ["lamplighter", "What's what?"],
-  ["nell", "That. There's an enormous hole."],
-  ["lamplighter", "Oh, that. That's nothing."],
-  ["nell", "It's the size of a street."],
-  ["lamplighter", "Is it? We just go round it."]
- ],
- "gap2": [
-  ["nell", "What are you doing now?"],
-  ["lamplighter", "Lighting the lamps."],
-  ["nell", "There aren't any."],
-  ["lamplighter", "No."],
-  ["lamplighter", "I've always done eight along here. I don't like to skip them."]
- ],
- "gap3": [["nell", "…It lit."], ["lamplighter", "They always do. I just can't see where."]],
- "gapAlone": [["nell", "It's the size of a street. It's exactly the size of a street."]],
- "unfair": [
-  ["latch", "And another thing. There's a patch on that coat."],
-  ["nell", "It's a good patch."],
-  ["latch", "It's a municipal building. What if everybody came as they were?"]
- ],
- "pardon": [["brindle", "I beg your pardon!"]],
- "wasme": [["brindle", "…Oh dear. That was me."]],
- "reproach": [
-  ["brindle", "Somebody sewed that patch on, Corporal. With a double thread. One does not say halt to a double thread."],
-  ["latch", "Who's this?"],
-  ["brindle", "Dame Brindle. Retired. Weddings, openings, light reproach."],
-  ["brindle", "That was the light reproach."]
- ],
- "knees": [["brindle", "My knees have gone. Is he still there?"], ["nell", "Yes."], ["brindle", "Then there's nothing for it."]],
- "standby": [["brindle", "Corporal! Stand by for inspection!"], ["latch", "What, now?"], ["brindle", "It is always now, Corporal."], ["brindle", "What does one inspect? I've forgotten. Say something. Anything."]],
- "inspect": {
-  "pick": ["His buttons.", "His boots.", "Behind his ears."],
-  "say": [
-   [["brindle", "Buttons! Count them!"], ["latch", "One. Two. Three. …One."], ["brindle", "Take your time, Corporal. Then do the holes."]],
-   [["brindle", "Boots!"], ["latch", "Which, ma'am?"], ["brindle", "Both. One does not inspect half a pair."], ["latch", "At once? I'll fall over."], ["brindle", "Then you'll be excused the marching."]],
-   [["brindle", "Behind the ears!"], ["latch", "I haven't got ears, ma'am. I've got a hinge."], ["brindle", "Then we shall be some time."]]
-  ],
-  "go": [["brindle", "Go on, dear. I can keep this up until I faint."]],
-  "during": [
-   [["brindle", "Again, Corporal. From the left."]],
-   [["latch", "Permission to breathe, ma'am?"], ["brindle", "Out. …In. That will do."]],
-   [["brindle", "And what do we say about dust, Corporal?"], ["latch", "We say, where."]],
-   [["latch", "Ma'am, somebody's shoes are going past."], ["brindle", "Those are not on the list, Corporal."]]
-  ]
- },
- "latchHalt": [
-  [["latch", "Halt. Are you expected?"], ["nell", "I don't think so."], ["latch", "Then you can't come in. Nobody goes in who isn't expected."]],
-  [["nell", "Who is expected?"], ["latch", "Nobody. It's been very quiet."]],
-  [["nell", "Could you expect me?"], ["latch", "I'd have to have been told beforehand."], ["nell", "If I go away and come back, then this'll have been beforehand."], ["latch", "…Don't do that."]]
- ],
- "expected": [
-  ["latch", "You've been in."],
-  ["nell", "Yes."],
-  ["latch", "Were you expected?"],
-  ["nell", "There was a drawer with my name on."],
-  ["latch", "…That's the most expected anybody's ever been."]
- ],
- "notpast": [
-  ["latch", "I've stood here the whole time, and nobody's gone in."],
-  ["nell", "I went in."],
-  ["latch", "Not past me, you didn't."],
-  ["latch", "So that's all right."]
- ],
- "joinAfter": [["brindle", "I had him down to his bootlaces. I've not enjoyed myself so much since the Mayor's sister."], ["brindle", "Where are we going?"], ["nell", "The Valley of Bells. To see a tram about a street."], ["brindle", "Then there'll be a gate. I do gates."]],
- "joinFirst": [
-  ["brindle", "Forgive me. I've been behind that barrel since you came."],
-  ["brindle", "You went right over his head. With the pillowcases. I've never seen anybody do that and not be shouted at."],
-  ["nell", "I'm going to the Valley of Bells. Do you want to come?"],
-  ["brindle", "I should be terrified."],
-  ["nell", "So am I, a bit."],
-  ["brindle", "Oh, well. If there are two of us."],
-  ["brindle", "Dame Brindle. Weddings, openings, light reproach."]
- ],
- "joinWall": [
-  ["brindle", "Forgive me. I've been behind that barrel since you came."],
-  ["brindle", "You took the front off a house. Before supper! I've been trying to ask him the time since March."],
-  ["nell", "I'm going to the Valley of Bells. Do you want to come?"],
-  ["brindle", "I should be terrified."],
-  ["nell", "So am I, a bit."],
-  ["brindle", "Oh, well. If there are two of us."],
-  ["brindle", "Dame Brindle. Weddings, openings, light reproach."]
- ],
- "told": [
-  ["nell", "It was me. I handed it in. It's in my writing."],
-  ["pell", "Yes."],
-  ["nell", "You knew?"],
-  ["pell", "I knew it was somebody who could only do capitals."],
-  ["nell", "I didn't know it'd go. I was eight. I thought it meant they'd look after it."],
-  ["pell", "…"],
-  ["pell", "I should like to be extremely angry for a while. Would you mind?"],
-  ["nell", "No."],
-  ["pell", "Thank you."]
- ],
- "told2": [["pell", "The valley road isn't on the map."], ["pell", "It will be when you come back up it."]],
- "gate": [["brindle", "Stand well back. This is what I'm for."], ["brindle", "By the power vested in me by eleven weddings and a swimming bath, I declare this road…"], ["brindle", "…It's been shut for seven years. One wants the right word."]],
- "gatePick": ["Open.", "Overdue.", "Ours."],
- "gateSay": [[["brindle", "Open!"]], [["brindle", "Overdue!"]], [["brindle", "Ours!"]]],
- "gateAfter": [
-  [["brindle", "The old words are the best. They've had the practice."]],
-  [["brindle", "It heard me. Did you see? It was positively ashamed."]],
-  [["brindle", "I've never said that one before. I shall have to sit down."]]
- ],
- "gateShut": [
-  [["nell", "It's locked. It's been locked for ages."]],
-  [["nell", "There are bells over it. They're trying not to ring."]]
- ],
- "gateNot": [["nell", "That's the way to the valley. I don't know why I'd want the valley, yet."]],
- "tolleyKeep": [
-  ["nell", "Mrs. Tolley? Could you do it once more? The stop?"],
-  ["tolley", "Who's it for?"],
-  ["nell", "Number Nine. It won't come out for us."],
-  ["tolley", "…No. It wouldn't, would it."],
-  ["morrow", "When you're ready. I'll only borrow the sound of it."]
- ],
- "tolleyCall": [["tolley", "Lantern Row! Change here for home!"]],
- "tolleyKept": [["tolley", "Did you get it?"], ["morrow", "Every bit. Even the end, where you nearly stopped."], ["tolley", "Give it to it gently. It's shy."]],
- "callCaption": "Lantern Row! Change here for home!",
- "ride": {
-  "in": [["town", "Is that the pillowcases?"], ["nell", "It's me. I'm Nell."], ["town", "Then you'd best go in with the coloureds. Hold on to the side, and don't lean out over the Corporal."]],
-  "mid": [["nell", "Oh."], ["nell", "It isn't a hole. It's got two sides, and kerbs, and a corner."], ["nell", "It's a street with the street taken out."]],
-  "over": [["latch", "Somebody's vest is on very low this evening."]],
-  "end": [["nell", "“Miscellaneous.” That's me, then."]]
- },
- "piano": {
-  "flatdoor": [["child", "It's open! We can't come down. There's a piano outside, and Mum says one thing at a time."]],
-  "in": [["nell", "…It's really quiet."], ["child", "I'm practising."]],
-  "open": [["ho", "Heave."], ["ho", "Heave, the house has opened."]],
-  "swing": [["ho", "To me! To you! To the house!"]],
-  "roll": [["ho", "Whoa. Whoa! It's got wheels!"]],
-  "fits": [["ho", "It fits."], ["heave", "…"], ["heave", "It FITS."]],
-  "child": [["child", "There's a hole in our wall."], ["child", "There's a library in the hole."], ["child", "Can I…?"]],
-  "played": [["child", "Oh. That's what it sounds like."], ["child", "I thought it was sad. It's only sad for a bit."]],
-  "crate": [["ho", "That leaves us with a crate."], ["heave", "Mm."], ["ho", "He says he's always wanted one."]]
- },
- "mitten": [
-  ["nell", "Is it the other half of this one?"],
-  ["knitter", "…Where did you get that?"],
-  ["nell", "It was in a box with my name on it."],
-  ["knitter", "That's my thumb. I mended that thumb. And somebody else has been at it since, with the wrong green."],
-  ["knitter", "Give me your hand. …Goodness, no. I shall have to start again."]
- ],
- "mitten2": [["knitter", "Left hand, please."], ["knitter", "There. I've left room."]],
- "courier": {
-  "call": [[["courier", "Parcel! Signature!"]], [["courier", "Miss! It's only a small one!"]], [["courier", "I've seen you now! It counts if I've seen you!"]]],
-  "lost": [["courier", "Not in. I'll leave a card."]],
-  "card": [[["nell", "“We called while you were hiding.”"]]],
-  "got": [["courier", "Got you. Sign here."], ["courier", "And here. And initial the string. And that's just to say you've got a pen."]],
-  "pick": ["“Nell Vale.”", "Who's it for?", "“Pell.”"],
-  "say": [
-   [["courier", "Lovely. Is that a V? …It isn't for you."], ["nell", "You asked me to sign for it!"], ["courier", "I ask everybody. It's for number four, Lantern Row. There's never a Lantern Row. There's a number four nearly everywhere."]],
-   [["courier", "Number four, Lantern Row. Seven years, I've had it."], ["nell", "I'm looking for that."], ["courier", "So am I!"], ["courier", "Well. One of us had better get on."]],
-   [["courier", "Pell. Pell with a beak?"], ["nell", "It's my day off."], ["courier", "Fair enough. …It's not for him either. Number four, Lantern Row."]]
-  ],
-  "end": [["courier", "Thank you for your patience. There'll be a form."]]
- },
- "people": {
-  "pell": [
-   {"if": "back", "say": [[["pell", "I've had to unpick the whole middle. I've never been so happy to be so wrong."]], [["pell", "Look at it. It's not even straight. I shall have to do it freehand."]]]},
-   {"if": "bo_hatch heard:lantern", "say": [[["pell", "Both ends, it wants. That's the thing about a way there. Go on. I'll keep my hand on this one."]]]},
-   {"if": "bo_hatch", "say": [[["pell", "Well, don't look at me. It isn't my knock."]]]},
-   {"if": "bo_arch", "say": [[["pell", "There's a hatch. There's always a hatch. It'll want somebody with no manners and very long fingers."]]]},
-   {"if": "plan", "say": [[["pell", "I'll hold it. You look."]]]},
-   {"if": "nine", "say": [[["pell", "Go on. You'll miss it. I'll be along."]]]},
-   {"if": "bo_told", "say": [[["pell", "I'm still angry. It's going very well, thank you."]], [["pell", "I got as far as your name, and then I'd threaded the needle, so it seemed a waste not to."]], [["nell", "How long do you think you'll be?"], ["pell", "I'd set aside till Tuesday."]]]},
-   {"if": "bo_gap", "k": "hint", "say": [[["nell", "He won't let me into the archive."], ["pell", "Well, no. He's a lock. One doesn't go at a lock, Miss Vale. One goes round."]], [["pell", "There's a washing line, from the roofs over there to a top drawer that's never been shut. I mention it as a mapmaker."]], [["pell", "The flat next door shares a wall with it. So does the wallpaper. I only mention it."]], [["pell", "There's Dame Brindle, of course. She could have him standing on one leg. If somebody were rude enough to bring her out."]]]},
-   {"say": [[["nell", "They've all got the same hole in."], ["pell", "It's not a hole. It's reserved."]], [["pell", "Don't touch the fourth edition. It's damp."]], [["pell", "Go and look at the north end, if you must. Everybody goes round it. I'd be interested to know what you see."]]]}
-  ],
-  "heel": [
-   {"if": "back", "say": [[["heel", "Whole ones today, dear. I don't know what's come over me."]], [["heel", "There's a gentleman at number three wants just the corners. I nearly kissed him."]]]},
-   {"if": "plan", "say": [[["heel", "You're up late. Or you're up early. I had it written down."]]]},
-   {"if": "registry", "say": [[["nell", "Do you remember a street? Lantern Row?"], ["heel", "No, dear."], ["heel", "…Only I always cut for seven more than I've got. I give them to the birds."]], [["heel", "You've had a shock. Have a corner."]]]},
-   {"say": [[["heel", "Corners, dear? Fresh cut. Two for a ha'penny, or one for nothing if you're looking peaky."], ["nell", "Just the corners?"], ["heel", "The middles aren't up to much."]], [["nell", "What happens to the rest of the sandwich?"], ["heel", "You know, nobody's ever asked. There's a very tired-looking cupboard."]], [["heel", "Egg and cress, no crusts. That's you."], ["nell", "How did you know?"], ["heel", "I don't, dear. My hands did."]]]}
-  ],
-  "ho": [
-   {"if": "back", "say": [[["ho", "He's asked if the tram wants moving."], ["nell", "It moves by itself."], ["heave", "…"], ["ho", "Don't tell him that."]], [["ho", "We're having the evening off. We've put it over there."]]]},
-   {"if": "bo_piano", "say": [[["ho", "Went in like a letter. Did you see?"], ["heave", "Mm."], ["ho", "He's very moved. It's usually the other way about."]], [["ho", "Heave's put an awning on it. Nobody asked him. It just came out of him."]], [["ho", "It's called The Crate. We had a longer name, but it didn't fit through the sign."]]]},
-   {"if": "plan", "say": [[["ho", "In the end we took a bit off the house. Don't tell the house."]]]},
-   {"if": "heard:piano", "say": [[["ho", "It answered you! We've leaned on that wall for three days, and it never said a word."], ["nell", "It sounded as if it was upstairs."], ["ho", "Then somebody wants to be up there, to answer it back. Can't be us. We're holding this."]]]},
-   {"say": [[["ho", "This is Heave. I'm Ho."], ["heave", "Mm."], ["ho", "People ask if we ever swap. We did, once. It was chaos."]], [["nell", "How long's it been up there?"], ["ho", "Since Tuesday. It goes up lovely. It's the in we're having trouble with."]], [["nell", "It won't go through that window."], ["ho", "It's not that it won't. It's that it hasn't."]], [["nell", "Couldn't you take it up the stairs?"], ["ho", "We did the stairs on Wednesday."], ["heave", "…"], ["ho", "We don't talk about Wednesday."]], [["ho", "There's somebody taps, inside that wall. One. Then you've time for a sandwich. Then the other one."]]]}
-  ],
-  "heave": [
-   {"if": "bo_piano", "say": [[["heave", "It fits."]], [["heave", "Cup of tea?"]]]},
-   {"say": [[["heave", "Mm."]], [["heave", "Heavy."]], [["heave", "…Nice evening."], ["ho", "He never says that much. He must like you."]]]}
-  ],
-  "latch": [
-   {"if": "back", "say": [[["latch", "They've asked me to expect a tram."], ["latch", "I've never been so happy."]]]},
-   {"if": "registry", "say": [[["latch", "Go on in, whenever you like. I'm expecting you. I've started already."]], [["latch", "I had it put in the book. “One, in a coat, with patch.”"]]]},
-   {"if": "bo_inspect", "say": [[["latch", "I can't talk, miss. I'm being looked at."]]]}
-  ],
-  "brindle": [
-   {"if": "bo_inspect !registry", "say": [[["brindle", "Do go in, dear. I'm running out of him."]]]},
-   {"if": "registry", "say": [[["brindle", "Fit and ready. In that order, if there's a choice."]]]},
-   {"say": [[["brindle", "I'm not here, strictly speaking."], ["nell", "You're behind a barrel."], ["brindle", "Behind it, yes. Not here."]], [["brindle", "Is he looking?"], ["nell", "No."], ["brindle", "He has such a loud way of saying halt."]], [["brindle", "Anybody of rank may inspect a sentry. It's in the book. He'd have to stand still for as long as one liked."], ["nell", "Are you of rank?"], ["brindle", "Dame. But it would mean speaking to him."]]]}
-  ],
-  "tolley": [
-   {"if": "back", "say": [[["tolley", "Ticket, please."], ["nell", "I haven't got one."], ["tolley", "I know, love. I've been keeping it for you."]], [["tolley", "Return. I told you. Never let them sell you a single."]]]},
-   {"if": "nine", "say": [[["tolley", "I heard its bell. Right across the town, I heard it."]]]},
-   {"if": "kept", "say": [[["tolley", "Go on, then. Before it goes cold."]]]},
-   {"if": "registry", "say": [[["nell", "Number Nine had it last. The street. It's written down."], ["tolley", "My Nine?"], ["tolley", "They put it away in the valley. It's shy, you know. It never came out for a whistle. It only came for the stop."]], [["tolley", "If you see it, tell it I've kept my hand in."]]]},
-   {"say": [[["tolley", "Lantern Row! Change here for home!"], ["nell", "Is there a tram coming?"], ["tolley", "No, love. I'm keeping my hand in."]], [["nell", "Where did it go, when it went?"], ["tolley", "Straight on."], ["nell", "That's a wall."], ["tolley", "It wasn't when we were late."]], [["tolley", "Single or return?"], ["nell", "Return, please."], ["tolley", "That's right. Never let them sell you a single."]]]}
-  ],
-  "lamplighter": [
-   {"if": "back", "say": [[["lamplighter", "Eight. Count them. I have, twice."]], [["lamplighter", "They did it themselves. I only stood there. I hardly knew what to do with my arms."]]]},
-   {"if": "plan", "say": [[["lamplighter", "They were all lit when I got here. I never touched them."], ["lamplighter", "Somebody's sitting up."]]]},
-   {"if": "registry", "say": [[["nell", "It's called Lantern Row. There really were eight."], ["lamplighter", "Eight! I said to the wife, eight. She said I was showing off."]]]},
-   {"if": "!bo_gap", "say": [[["lamplighter", "Mind the edge, miss. We go round it."]]]},
-   {"say": [[["lamplighter", "I can feel them catch. It's like shaking hands in the dark."]], [["lamplighter", "Nobody's complained. You'd think, if they were somebody's, somebody would complain."]]]}
-  ],
-  "knitter": [
-   {"if": "back bo_mitten", "say": [[["knitter", "It'll stretch. You will, and it'll stretch."]]]},
-   {"if": "bo_mitten", "say": [[["knitter", "Don't rush me. I've got to do one I haven't done before."]]]},
-   {"say": [[["knitter", "There. That's another right-hand one."], ["nell", "Who's got two right hands?"], ["knitter", "Nobody, dear. It's been worrying me."]], [["knitter", "Seven years of rights. There was a left. I'd swear there was a left."]]]}
-  ],
-  "pip": [
-   {"if": "back", "say": [[["pip", "It was HIM. It was him the whole time. He says my buns were stale."]], [["pip", "He's going to show me the bow one."]]]},
-   {"say": [[["pip", "Shh."], ["nell", "What are you fishing for?"], ["pip", "Nothing."], ["nell", "Is there any?"], ["pip", "It's full of it."]], [["pip", "I had a bite once. It took my bun and sent up a fish."], ["nell", "That's a good swap."], ["pip", "I wanted the bun."]], [["pip", "It ties my string in bows. I tie it back again, only ruder."]]]}
-  ],
-  "child": [
-   {"if": "back", "say": [[["child", "They want me to play for the tram. I've only got the one song."], ["child", "They said it's the right one."]]]},
-   {"if": "bo_piano", "say": [[["child", "It's loud."], ["child", "It's really loud."]], [["child", "The library likes it. They said shush, but they meant again."]]]},
-   {"if": "heard:piano", "say": [[["child", "That was you! Down there! It only goes if you do both of it."]]]},
-   {"say": [[["child", "I'm practising."], ["nell", "I can't hear anything."], ["child", "It's chalk."]], [["child", "I've got all the way to the end. I don't know what it sounds like. I think it's sad."]], [["child", "The wall knocks. Mum says it's the pipes. We haven't got pipes."]]]}
-  ],
-  "courier": [{"if": "back", "say": [[["courier", "Number four! It was next to number three! Who'd have thought of that?"]], [["nell", "What was in it, in the end?"], ["courier", "A card. To say the parcel had been delayed."]]]}, {"say": [[["courier", "Can't stop. I'm late. I'm seven years late."]]]}]
- },
- "knocked": {
-  "latch": [["latch", "That's me, miss. The door's behind."]],
-  "brindle": [["brindle", "Occupied! …I do beg your pardon."]],
-  "heel": [["heel", "Not on the bread, dear."]],
-  "ho": [["ho", "Who's there? No, don't tell me. Heave, there's somebody here."]],
-  "heave": [["heave", "In."]],
-  "tolley": [["tolley", "Mind my tickets, love."]],
-  "lamplighter": [["lamplighter", "I'm lit, miss. Mind the drips."]],
-  "knitter": [["knitter", "You've made me drop one."]],
-  "pip": [["pip", "You'll scare it."], ["nell", "Scare what?"], ["pip", "The nothing."]],
-  "child": [["child", "That's middle C."]],
-  "courier": [["courier", "Do not bend!"]]
- },
- "doors": {
-  "d_soup": [
-   {"if": "back", "say": [[["town", "She's in! She's sat down! She says she's only been round the corner."], ["town", "And it was still warm. Seven years! That's a good pan."]]]},
-   {"if": "registry", "say": [[["nell", "I think I know who the bowl's for."], ["town", "Don't tell me. Tell her to hurry up."]]]},
-   {"say": [[["town", "We're having soup. There's always one bowl over. Are you the bowl over?"], ["nell", "I don't think so."], ["town", "No. Well. It's keeping warm."]], [["town", "It isn't you, is it? You'd tell us if it was you."]]]}
-  ],
-  "d_sisters": [
-   {"if": "back", "say": [[["town", "Tell her I'm sorry."], ["small", "She's sorry."], ["town", "I heard."]], [["small", "We're moving. Over there. We want to look at it."]]]},
-   {"if": "registry", "say": [[["nell", "There was a street. It's called Lantern Row. It's written down."], ["small", "HA."], ["town", "…Tell her she's not to say ha."]]]},
-   {"say": [[["town", "She's not in."], ["small", "Tell them I'm not in either."]], [["nell", "Are you having an argument?"], ["town", "We haven't spoken for years. She says there used to be somewhere, just there."], ["small", "There DID."]]]}
-  ],
-  "d_clock": [
-   {"if": "back", "say": [[["town", "It's done! It's perfect! Seven minutes!"], ["town", "It was a very long seven minutes."]]]},
-   {"say": [[["town", "Is it eight o'clock yet?"], ["nell", "Not quite."], ["town", "It's been not quite for ages. This egg's never going to be done."]], [["town", "Is it eight now?"]]]}
-  ],
-  "d_child": [
-   {"if": "back", "say": [[["small", "I can hear a tram."], ["nell", "Come and see."], ["small", "I can't. I'm asleep."], ["small", "…What colour is it?"]]]},
-   {"say": [[["small", "I'm asleep."], ["nell", "You're talking."], ["small", "I'm talking in my sleep."], ["nell", "Goodnight, then."], ["small", "Goodnight."]], [["small", "Is it nice out?"], ["nell", "It's lovely."], ["small", "I knew it."]]]}
-  ],
-  "d_letter": [
-   {"if": "back", "say": [[["town", "Four hundred letters, and she's answered all of them! They've come at once. I can't get out."]]]},
-   {"say": [[["town", "Is that the post?"], ["nell", "No, sorry."], ["town", "I write to my friend every week. I put it through the little gate up there. It's never once come back."], ["town", "So somebody's having it."]], [["town", "I don't put the address. I can't think what it was. I put “you know.”"]]]}
-  ],
-  "d_party": [
-   {"if": "back", "say": [[["town", "There are people in my view."], ["town", "They waved."], ["town", "I'm putting the rent down."]]]},
-   {"say": [[["town", "Have you come about the room? It looks out on nothing. Very peaceful. You pay extra for nothing."], ["nell", "Doesn't it make you sad?"], ["town", "Only on that side."]], [["town", "It's a good strong nothing. You could hang a picture on it."]]]}
-  ],
-  "d_owl": [
-   {"if": "back", "say": [[["town", "Is that the morning? I'll be off to bed, then."], ["town", "I left you some, over the river. The nice blue bit."]]]},
-   {"say": [[["town", "Is it morning?"], ["nell", "It's evening."], ["town", "Oh, thank goodness. I thought I'd slept through the night."]], [["nell", "What do you do?"], ["town", "Nights. The dark comes down from the gardens in rolls. Somebody's got to put it up."]]]}
-  ],
-  "d_chairs": [
-   {"if": "back", "say": [[["town", "It's moving! It's MOVING!"], ["nell", "What's it for?"], ["town", "There's a tram!"]]]},
-   {"say": [[["town", "This is the queue."], ["nell", "What for?"], ["town", "We don't like to ask. It moved, in the spring."]], [["town", "If you're joining, it's behind the lady with the lamp. If you're not, would you mind shutting the door? You're letting the front out."]]]}
-  ],
-  "d_dark": [
-   {"if": "back", "say": [[["small", "It's all right. I've got them open."]]]},
-   {"say": [[["small", "Excuse me. Is there a light on in here?"], ["nell", "Yes. A little one."], ["small", "Oh, good. I've got my eyes shut."]], [["small", "Is it still on?"], ["nell", "Still on."]]]}
-  ],
-  "d_music": [
-   {"if": "bo_tune", "say": [[["town", "All the way through! I've had it all the way through nine times!"]]]},
-   {"k": "a", "set": "bo_tune1", "if": "!bo_tune1", "say": [[["town", "Dum, dum, da dee… No."], ["town", "I know how it starts, and I know how it stops. I've lost the middle."]]]}
-  ]
- },
- "tune": [["town", "Dum, dum, da dee…"], ["nell", "It goes up. Then it comes down the other side."], ["nell", "Like… hmm hm, hmm hmm hm…"], ["town", "That's it! That's IT! Where did you learn that?"], ["nell", "…I don't know."]],
- "windows": {
-  "1": [{"if": "back", "say": [[["res", "It's got trams in it again! Did you do that?"]]]}, {"say": [[["res", "If you want the archive, it's shut. If you don't, it's open."]], [["res", "We used to be on the way to somewhere. It was very good for the curtains."]]]}],
-  "2": [{"say": [[["res", "Are you the piano?"], ["nell", "No."], ["res", "It was only a thought."]], [["res", "Lovely evening. I've been leaning on it."]]]}],
-  "3": [{"if": "back", "say": [[["res", "I said to him, that's never a street. And it was a street!"]]]}, {"say": [[["res", "Don't lean on the house, dear. It leans back."]], [["res", "He's asleep. I'm asleep as well, but I heard you."]]]}],
-  "4": [{"say": [[["res", "Those stairs only go to the roof. That's washing, up there. It goes over by itself."]], [["res", "If you find a sock with a clock on it, that's Tuesday's."]]]}],
-  "5": [{"say": [[["res", "I like to watch the basket go across. It's the nearest thing we've got to a tram."]], [["res", "It goes over his head every evening, and he's never once looked up."]]]}],
-  "6": [{"if": "back", "say": [[["res", "There's somebody opposite! I've been drying up at nobody for seven years, and there's somebody opposite!"]]]}, {"say": [[["res", "I always wave when I'm drying up. I don't know who at."]], [["res", "It's a very good view, if you're fond of the sky."]]]}],
-  "7": [{"say": [[["res", "She's knitting for somebody who isn't there. We don't like to say."]], [["res", "Listen. When it's quiet, you can hear the sea in it."], ["nell", "In what?"], ["res", "In nothing."]]]}],
-  "8": [{"say": [[["res", "They leave two pints on that step every morning. And every morning they're gone."], ["nell", "Who drinks it?"], ["res", "I don't like to ask. I'd have to start paying for mine."]]]}],
-  "9": [{"if": "back", "say": [[["res", "Goodnight, dear. Good morning, I mean. Oh, it doesn't matter. Look at it!"]]]}, {"say": [[["res", "The Palace? Up the steps. It isn't finished."], ["nell", "When will it be?"], ["res", "That's what I mean, dear."]]]}]
- },
- "things": {
-  "rails": [{"if": "back", "say": [[["nell", "They were never going into a wall. The wall was going across the rails."]]]}, {"say": [[["nell", "They go in under the bricks and they don't come out."]], [["nell", "They're shiny. Something used to use these a lot."]]]}],
-  "posters": [{"if": "bo_arch", "say": [[["nell", "It was behind all that the whole time."]]]}, {"say": [[["nell", "“Dancing, Tuesday.” “Found: one cat, answers to anything.” It's about forty deep."]], [["nell", "Nobody ever takes one down. They just put the next one over the top."]]]}],
-  "crate": [{"if": "bo_piano", "say": [[["nell", "“The Crate.” There's a menu. It says “tea,” and then it says “tea” again."]]]}, {"say": [[["nell", "“Piano.” And “This way up.” It's upside down."]]]}],
-  "letters": [{"say": [[["nell", "It's got a letterbox, and it's polished. There isn't any path."]], [["nell", "I can hear them land. Ages after."]]]}],
-  "steps": [{"say": [[["nell", "Four steps, down from somebody's front door. There's no door. There's milk."]], [["nell", "“Two pints, please, and one for the cat.”"]]]}],
-  "mind": [{"say": [[["nell", "“Mind the.” Somebody forgot what."]]]}],
-  "mantel": [{"say": [[["nell", "There's a fireplace down there, with nobody's house round it. The kettle's still on the side."]], [["nell", "The clock's right."]]]}],
-  "sentry": [{"say": [[["nell", "“In case of rain, please expect rain.”"]]]}],
-  "sevens": [{"if": "back", "say": [[["nell", "He's started an eighth. It hasn't got a space in it."]]]}, {"say": [[["nell", "Seven maps. There's a space in every one, the same shape, with a little card. “Reserved.”"]], [["nell", "This one's got a coffee ring on it, and he's drawn it in as a pond."]]]}],
-  "maptable": [{"say": [[["nell", "Tiny houses. He's done all the washing."]], [["nell", "There's a mouse on the back of it, asleep. It's stitched. I checked."]]]}],
-  "chalk": [{"if": "bo_piano", "say": [[["nell", "The chalk's nearly gone from the middle ones."]]]}, {"say": [[["nell", "Eighty-eight keys. Somebody's rubbed the middle ones nearly away."]]]}],
-  "copper": [{"say": [[["town", "Whites at six, coloureds at seven. People when there's room."]], [["nell", "There's a voice in the wash-house, and there isn't anybody in the wash-house."], ["town", "I'm behind the sheets, dear."]]]}],
-  "view": [{"say": [[["nell", "You can see all of it from here. It goes right round. Nobody's looking at it."]]]}],
-  "palgate": [{"if": "faces", "say": [[["nell", "It's open from this side now."]]]}, {"say": [[["nell", "It's shut. There are lights on up there. Somebody's having a party, and they've been having it for ages."]]]}],
-  "bench": [{"say": [[["nell", "“Reserved for people who are waiting.” That's everybody."]]]}],
-  "board": [{"if": "back", "say": [[["nell", "“Next tram: this one.”"]]]}, {"say": [[["nell", "“Next tram: soon.” The ink's gone brown."]]]}]
- },
- "pal": {
-  "pell": [{"say": [[["pell", "Wipe your feet. They've only just got it level."], ["nell", "It isn't level."], ["pell", "Don't let them hear you."]]]}],
-  "brindle": [
-   {"if": "!bo_told", "say": [[["brindle", "There's a person in that doorway with a beak, who is trying very hard not to look at you."]]]},
-   {"if": "!bo_road", "say": [[["brindle", "The valley road is on the east side. There'll be a gate. I've been rehearsing."]]]},
-   {"if": "back", "say": [[["brindle", "I've been asked to do the Opening. Properly. With a ribbon. I've said yes, and now I feel unwell."]], [["brindle", "He saluted me. Did you see? I saluted back. We're practically engaged."]]]},
-   {"say": [[["brindle", "Corporal Latch has asked whether I might inspect him again. On Thursday."]], [["brindle", "Lead on. I'm never frightened of anything that's in front of somebody else."]]]}
-  ],
-  "morrow": [
-   {"if": "nine !plan", "say": [[["morrow", "It's quieter, with the call gone out of it. A good sort of quiet."]]]},
-   {"if": "kept", "say": [[["morrow", "It's all right. It's only sleeping. You can feel it humming, if you put your hand on my coat."]]]},
-   {"if": "!nine", "say": [[["morrow", "Listen. There, by the rails. Somebody keeps saying the same thing, so as not to lose it."]], [["nell", "How will the tram know it's meant?"], ["morrow", "It'll know the voice. You'd know the voice, wouldn't you? Whoever used to call you in."]]]},
-   {"if": "plan !back", "say": [[["morrow", "They're all awake over there. I can hear them trying not to be."]]]},
-   {"say": [[["morrow", "It's got very loud. I like it. I shan't keep any of it."]]]}
-  ]
- },
- "remarks": {
-  "brindle": {
-   "gap": [["brindle", "I've never cared for this lane. One feels one ought to be apologising to somebody."]],
-   "valley": [["brindle", "Is it a tall gate? It looks tall. No, no. I'm quite all right."]],
-   "terrace": [["brindle", "I shan't look down. I spend a good deal of time quite near down as it is."]]
-  },
-  "morrow": {
-   "gap": [["morrow", "…There's a kettle in there. A long way down. It's just coming to the boil."]],
-   "stop": [["morrow", "Mm. There it is."]]
-  },
-  "thimble": {
-   "stall": [["thimble", "She's got four hundred corners. She won't miss a corner."], ["nell", "Put it back."], ["thimble", "'S back. I put a button with it."]],
-   "knitter": [["thimble", "Can I have one? I don't need the thumb."]]
-  }
- },
- "plan": {
-  "meet": [
-   ["pell", "You've sand in your shoes."],
-   ["nell", "It isn't mine. The street. It never was, it's theirs. It's not even lost."],
-   ["nell", "It's only the way there that's lost. And the way there was from here. You could walk it."],
-   ["pell", "…Say that again. I want to write it down."],
-   ["nell", "You must have drawn it. Before."],
-   ["pell", "Once. The first one. Before I knew how to leave things out."],
-   ["pell", "I've never shown it to anybody. The stitching's a disgrace."]
-  ],
-  "lift": "put his town on top of the real one",
-  "again": [[["pell", "The palace is the big one, on the hill. Start with that."]], [["pell", "Down a stitch. You've got us all standing on the roofs."]], [["pell", "Near enough. It always was, with me."]]],
-  "fit": [
-   ["nell", "There's an arch."],
-   ["pell", "There's a wall."],
-   ["nell", "There's a wall NOW."],
-   ["pell", "…"],
-   ["pell", "I go past that wall every day. I've leaned on it. I ate a sandwich against it in the spring."]
-  ],
-  "cafe": [["nell", "It's right behind the café."], ["ho", "What is?"], ["nell", "The way through."], ["ho", "We only put it there because there was nothing there."], ["nell", "I know. Could you…?"], ["ho", "Heave. It wants to go over there a bit."], ["heave", "With people in?"], ["ho", "They'll want their tea."]],
-  "paper": [["tolley", "Oh, my stars. That's it. That's where it went."], ["tolley", "Straight on!"]],
-  "hatch": [["nell", "There's a little door in the big door."], ["thimble", "'S not locked. 'S only shut from the inside. Hold my foot."]],
-  "hatch2": [["thimble", "There. Found a key, too. Didn't need it. Do you want it?"], ["nell", "Whose is it?"], ["thimble", "'S yours. 'S out of your bag."]],
-  "heard": [["nell", "They're in."], ["pell", "Of course they're in. It's supper."], ["pell", "It wants knocking at both ends, Miss Vale. That's the trouble with a way there. You have to go."]]
- },
- "back": {
-  "turn": [["nell", "Wait. Listen."]],
-  "tram": [["tolley", "Lantern Row! Change here for home!"]],
-  "here": [["pell", "Nell. Nell, LOOK at it!"], ["nell", "You called me Nell."], ["pell", "I did not."], ["pell", "…I may have. I was looking at something else."]],
-  "four": [["courier", "Number four! NUMBER FOUR!"]]
- },
- "mark": {
-  "see": [["nell", "“Nell, 4.” “Nell, 6 and a bit.” “Nell, 8.” And then it stops."]],
-  "still": [["pell", "Stand up straight. Heels against the wood. Don't cheat."], ["nell", "I'm not cheating."], ["pell", "You always cheated."]],
-  "done": [["pell", "There. …You've got taller."], ["nell", "You said that was inconsiderate."], ["pell", "It is. I'm very glad of it."]],
-  "map": [["pell", "This is the eighth. It's not finished. I've left room round the edges."], ["nell", "What's going there?"], ["pell", "How should I know? You haven't been yet."]],
-  "corner": [["nell", "What's this, in the corner? This tiny one."], ["pell", "Ah. That's the way back. It's only small. It's only just been put in."], ["pell", "It'll want walking on."]],
-  "door": [["nell", "I'll have to go and see Mum. The streetlights'll be going off."], ["pell", "Yes. Well. Wipe your feet."]],
-  "others": [["brindle", "I don't do goodbyes. I've looked in the book, and there isn't a procedure."], ["morrow", "Then we shan't have one."], ["thimble", "I've put something in your pocket."], ["nell", "What?"], ["thimble", "'S a surprise. 'S a button."]]
- },
- "places": {
-  "yard": "THE YARD",
-  "archive": "archive (he’s a lock)",
-  "pell": "Pell. maps",
-  "stall": "corners!",
-  "stop": "next tram: soon",
-  "gap": "nothing. they go round it",
-  "gap2": "still nothing",
-  "terrace": "washing. it goes over",
-  "flat": "a very quiet piano",
-  "valley": "the valley road",
-  "palace": "up to the palace",
-  "elbow": "in by the maze"
- },
- "hear": {
-  "piano": "Upstairs, somebody small says “It did it again.”",
-  "bell": "Up on the terrace, something rings back.",
-  "tune": "Somebody, further up the lane, is humming the beginning of something."
- },
- "bell": [["nell", "That's the terrace! Right up at the top of the garden."]],
- "stairs": [["nell", "It comes out by the gardens. So that's a short cut."]]
+  "intro": [["pell", "There. The Crooked Borough. I've drawn it seven times, and it's never once sat still for it."], ["nell", "Those rails go straight into that wall."], ["pell", "Yes."], ["nell", "Why?"], ["pell", "I expect they were tired."]],
+  "leaving": [["pell", "The archive's on the left. The one with handles. It writes down everything that was ever lost."], ["pell", "I must open up. I've been shut since Tuesday, checking."]],
+  "aims": {"gap": "a town that’s missing a street ought to look as if it is. up past that wall?", "archive": "the archive will have written it down. he won’t let me in. so: some other way in", "in": "the archive. quick, while he’s busy", "pell": "tell Pell it was me", "road": "Number Nine had it last. out by the valley road, on the east side", "call": "Mrs. Tolley, at the stop. Number Nine only comes for that", "back": "back to the valley, before the call goes cold", "map": "Pell’s got a map from before the gap. he’ll be in the yard", "move": "the café’s standing in front of it", "paper": "there’s something under all that paper", "hatch": "a very small door, and a very small thief", "knock": "knock", "other": "it wants knocking at both ends. down through the archive, over the water, under the tram stop", "home": "say goodbye to people. all of them. then Gran’s side door, at the far end of the Row", "mark": "home. whenever I like", "out": "Number Nine had it last. out past the Corporal: somebody ought to know"},
+  "gap": [["nell", "What's that?"], ["lamplighter", "What's what?"], ["nell", "That. There's an enormous hole."], ["lamplighter", "Oh, that. That's nothing."], ["nell", "It's the size of a street."], ["lamplighter", "Is it? We just go round it."]],
+  "gap2": [["nell", "What are you doing now?"], ["lamplighter", "Lighting the lamps."], ["nell", "There aren't any."], ["lamplighter", "No."], ["lamplighter", "I've always done eight along here. I don't like to skip them."]],
+  "gap3": [["nell", "…It lit."], ["lamplighter", "They always do. I just can't see where."]],
+  "gapAlone": [["nell", "It's the size of a street. It's exactly the size of a street."]],
+  "unfair": [["latch", "And another thing. There's a patch on that coat."], ["nell", "It's a good patch."], ["latch", "It's a municipal building. What if everybody came as they were?"]],
+  "pardon": [["brindle", "I beg your pardon!"]],
+  "wasme": [["brindle", "…Oh dear. That was me."]],
+  "reproach": [["brindle", "Somebody sewed that patch on, Corporal. With a double thread. One does not say halt to a double thread."], ["latch", "Who's this?"], ["brindle", "Dame Brindle. Retired. Weddings, openings, light reproach."], ["brindle", "That was the light reproach."]],
+  "knees": [["brindle", "My knees have gone. Is he still there?"], ["nell", "Yes."], ["brindle", "Then there's nothing for it."]],
+  "standby": [["brindle", "Corporal! Stand by for inspection!"], ["latch", "What, now?"], ["brindle", "It is always now, Corporal."], ["brindle", "What does one inspect? I've forgotten. Say something. Anything."]],
+  "inspect": {"pick": ["His buttons.", "His boots.", "Behind his ears."], "say": [[["brindle", "Buttons! Count them!"], ["latch", "One. Two. Three. …One."], ["brindle", "Take your time, Corporal. Then do the holes."]], [["brindle", "Boots!"], ["latch", "Which, ma'am?"], ["brindle", "Both. One does not inspect half a pair."], ["latch", "At once? I'll fall over."], ["brindle", "Then you'll be excused the marching."]], [["brindle", "Behind the ears!"], ["latch", "I haven't got ears, ma'am. I've got a hinge."], ["brindle", "Then we shall be some time."]]], "go": [["brindle", "Go on, dear. I can keep this up until I faint."]], "during": [[["brindle", "Again, Corporal. From the left."]], [["latch", "Permission to breathe, ma'am?"], ["brindle", "Out. …In. That will do."]], [["brindle", "And what do we say about dust, Corporal?"], ["latch", "We say, where."]], [["latch", "Ma'am, somebody's shoes are going past."], ["brindle", "Those are not on the list, Corporal."]]]},
+  "latchHalt": [[["latch", "Halt. Are you expected?"], ["nell", "I don't think so."], ["latch", "Then you can't come in. Nobody goes in who isn't expected."]], [["nell", "Who is expected?"], ["latch", "Nobody. It's been very quiet."]], [["nell", "Could you expect me?"], ["latch", "I'd have to have been told beforehand."], ["nell", "If I go away and come back, then this'll have been beforehand."], ["latch", "…Don't do that."]]],
+  "expected": [["latch", "You've been in."], ["nell", "Yes."], ["latch", "Were you expected?"], ["nell", "There was a drawer with my name on."], ["latch", "…That's the most expected anybody's ever been."]],
+  "notpast": [["latch", "I've stood here the whole time, and nobody's gone in."], ["nell", "I went in."], ["latch", "Not past me, you didn't."], ["latch", "So that's all right."]],
+  "joinAfter": [["brindle", "I had him down to his bootlaces. I've not enjoyed myself so much since the Mayor's sister."], ["brindle", "Where are we going?"], ["nell", "The Valley of Bells. To see a tram about a street."], ["brindle", "Then there'll be a gate. I do gates."]],
+  "joinFirst": [["brindle", "Forgive me. I've been behind that barrel since you came."], ["brindle", "You went right over his head. With the pillowcases. I've never seen anybody do that and not be shouted at."], ["nell", "I'm going to the Valley of Bells. Do you want to come?"], ["brindle", "I should be terrified."], ["nell", "So am I, a bit."], ["brindle", "Oh, well. If there are two of us."], ["brindle", "Dame Brindle. Weddings, openings, light reproach."]],
+  "joinWall": [["brindle", "Forgive me. I've been behind that barrel since you came."], ["brindle", "You took the front off a house. Before supper! I've been trying to ask him the time since March."], ["nell", "I'm going to the Valley of Bells. Do you want to come?"], ["brindle", "I should be terrified."], ["nell", "So am I, a bit."], ["brindle", "Oh, well. If there are two of us."], ["brindle", "Dame Brindle. Weddings, openings, light reproach."]],
+  "told": [["nell", "It was me. I handed it in. It's in my writing."], ["pell", "Yes."], ["nell", "You knew?"], ["pell", "I knew it was somebody who could only do capitals."], ["nell", "I didn't know it'd go. I was eight. I thought it meant they'd look after it."], ["pell", "…"], ["pell", "I should like to be extremely angry for a while. Would you mind?"], ["nell", "No."], ["pell", "Thank you."]],
+  "told2": [["pell", "The valley road isn't on the map."], ["pell", "It will be when you come back up it."]],
+  "gate": [["brindle", "Stand well back. This is what I'm for."], ["brindle", "By the power vested in me by eleven weddings and a swimming bath, I declare this road…"], ["brindle", "…It's been shut for seven years. One wants the right word."]],
+  "gatePick": ["Open.", "Overdue.", "Ours."],
+  "gateSay": [[["brindle", "Open!"]], [["brindle", "Overdue!"]], [["brindle", "Ours!"]]],
+  "gateAfter": [[["brindle", "The old words are the best. They've had the practice."]], [["brindle", "It heard me. Did you see? It was positively ashamed."]], [["brindle", "I've never said that one before. I shall have to sit down."]]],
+  "gateShut": [[["nell", "It's locked. It's been locked for ages."]], [["nell", "There are bells over it. They're trying not to ring."]]],
+  "gateNot": [["nell", "That's the way to the valley. I don't know why I'd want the valley, yet."]],
+  "tolleyKeep": [["nell", "Mrs. Tolley? Could you do it once more? The stop?"], ["tolley", "Who's it for?"], ["nell", "Number Nine. It won't come out for us."], ["tolley", "…No. It wouldn't, would it."], ["morrow", "When you're ready. I'll only borrow the sound of it."]],
+  "tolleyCall": [["tolley", "Lantern Row! Change here for home!"]],
+  "tolleyKept": [["tolley", "Did you get it?"], ["morrow", "Every bit. Even the end, where you nearly stopped."], ["tolley", "Give it to it gently. It's shy."]],
+  "callCaption": "Lantern Row! Change here for home!",
+  "ride": {"in": [["town", "Is that the pillowcases?"], ["nell", "It's me. I'm Nell."], ["town", "Then you'd best go in with the coloureds. Hold on to the side, and don't lean out over the Corporal."]], "mid": [["nell", "Oh."], ["nell", "It isn't a hole. It's got two sides, and kerbs, and a corner."], ["nell", "It's a street with the street taken out."]], "over": [["latch", "Somebody's vest is on very low this evening."]], "end": [["nell", "“Miscellaneous.” That's me, then."]], "down": [[["nell", "It goes down, this way."]], [["nell", "…Again."]]]},
+  "piano": {"flatdoor": [["child", "It's open! We can't come down. There's a piano outside, and Mum says one thing at a time."]], "in": [["nell", "…It's really quiet."], ["child", "I'm practising."]], "open": [["ho", "Heave."], ["ho", "Heave, the house has opened."]], "swing": [["ho", "To me! To you! To the house!"]], "roll": [["ho", "Whoa. Whoa! It's got wheels!"]], "fits": [["ho", "It fits."], ["heave", "…"], ["heave", "It FITS."]], "child": [["child", "There's a hole in our wall."], ["child", "There's a library in the hole."], ["child", "Can I…?"]], "played": [["child", "Oh. That's what it sounds like."], ["child", "I thought it was sad. It's only sad for a bit."]], "crate": [["ho", "That leaves us with a crate."], ["heave", "Mm."], ["ho", "He says he's always wanted one."]]},
+  "mitten": [["nell", "Is it the other half of this one?"], ["knitter", "…Where did you get that?"], ["nell", "It was in a box with my name on it."], ["knitter", "That's my thumb. I mended that thumb. And somebody else has been at it since, with the wrong green."], ["knitter", "Give me your hand. …Goodness, no. I shall have to start again."]],
+  "mitten2": [["knitter", "Left hand, please."], ["knitter", "There. I've left room."]],
+  "courier": {"call": [[["courier", "Parcel! Signature!"]], [["courier", "Miss! It's only a small one!"]], [["courier", "I've seen you now! It counts if I've seen you!"]]], "lost": [["courier", "Not in. I'll leave a card."]], "card": [[["nell", "“We called while you were hiding.”"]]], "got": [["courier", "Got you. Sign here."], ["courier", "And here. And initial the string. And that's just to say you've got a pen."]], "pick": ["“Nell Vale.”", "Who's it for?", "“Pell.”"], "say": [[["courier", "Lovely. Is that a V? …It isn't for you."], ["nell", "You asked me to sign for it!"], ["courier", "I ask everybody. It's for number four, Lantern Row. There's never a Lantern Row. There's a number four nearly everywhere."]], [["courier", "Number four, Lantern Row. Seven years, I've had it."], ["nell", "I'm looking for that."], ["courier", "So am I!"], ["courier", "Well. One of us had better get on."]], [["courier", "Pell. Pell with a beak?"], ["nell", "It's my day off."], ["courier", "Fair enough. …It's not for him either. Number four, Lantern Row."]]], "end": [["courier", "Thank you for your patience. There'll be a form."]]},
+  "people": {"pell": [{"if": "back bo_bye", "say": [[["pell", "I'm not waiting. I'm only standing."]], [["pell", "Go on. It'll still be here. I've done it in double thread."]]]}, {"if": "back", "say": [[["pell", "I've had to unpick the whole middle. I've never been so happy to be so wrong."]], [["pell", "Look at it. It's not even straight. I shall have to do it freehand."]], [["pell", "That's the sun."], ["nell", "It went down there."], ["pell", "It doesn't like to be a bother. It only goes round the back."]]]}, {"if": "bo_hatch heard:lantern", "say": [[["pell", "Both ends, it wants. That's the thing about a way there. Go on. I'll keep my hand on this one."]]]}, {"if": "bo_hatch", "say": [[["pell", "Well, don't look at me. It isn't my knock."]]]}, {"if": "bo_arch", "say": [[["pell", "There's a hatch. There's always a hatch. It'll want somebody with no manners and very long fingers."]]]}, {"if": "plan", "say": [[["pell", "I'll hold it. You look."]]]}, {"if": "nine", "say": [[["pell", "Go on. You'll miss it. I'll be along."]]]}, {"if": "bo_told ar_let !bo_let", "set": "bo_let", "say": [[["pell", "You've got a reading-other-people's-letters sort of face on."], ["nell", "They were addressed to me."], ["pell", "They were UNSENT. It says so on the drawer."], ["nell", "You should've posted them."], ["pell", "Where to? “The Girl, Elsewhere”?"], ["nell", "…I'd have written back."], ["pell", "Well. I've plenty of envelopes."]]]}, {"if": "bo_told", "say": [[["pell", "I'm still angry. It's going very well, thank you."]], [["pell", "I got as far as your name, and then I'd threaded the needle, so it seemed a waste not to."]], [["nell", "How long do you think you'll be?"], ["pell", "I'd set aside till Tuesday."]]]}, {"if": "bo_gap", "k": "hint", "say": [[["nell", "He won't let me into the archive."], ["pell", "Well, no. He's a lock. One doesn't go at a lock, Miss Vale. One goes round."]], [["pell", "There's a washing line, from the roofs over there to a top drawer that's never been shut. I mention it as a mapmaker."]], [["pell", "The flat next door shares a wall with it. So does the wallpaper. I only mention it."]], [["pell", "There's Dame Brindle, of course. She could have him standing on one leg. If somebody were rude enough to bring her out."]]]}, {"say": [[["nell", "They've all got the same hole in."], ["pell", "It's not a hole. It's reserved."]], [["pell", "Don't touch the fourth edition. It's damp."]], [["pell", "Go and look at the north end, if you must. Everybody goes round it. I'd be interested to know what you see."]]]}], "heel": [{"if": "back", "say": [[["heel", "Whole ones today, dear. I don't know what's come over me."]], [["heel", "There's a gentleman at number three wants just the corners. I nearly kissed him."]]]}, {"if": "plan", "say": [[["heel", "You're up late. Or you're up early. I had it written down."]]]}, {"if": "registry", "say": [[["nell", "Do you remember a street? Lantern Row?"], ["heel", "No, dear."], ["heel", "…Only I always cut for seven more than I've got. I give them to the birds."]], [["heel", "You've had a shock. Have a corner."]]]}, {"say": [[["heel", "Corners, dear? Fresh cut. Two for a ha'penny, or one for nothing if you're looking peaky."], ["nell", "Just the corners?"], ["heel", "The middles aren't up to much."]], [["nell", "What happens to the rest of the sandwich?"], ["heel", "You know, nobody's ever asked. There's a very tired-looking cupboard."]], [["heel", "Egg and cress, no crusts. That's you."], ["nell", "How did you know?"], ["heel", "I don't, dear. My hands did."]]]}], "ho": [{"if": "back", "say": [[["ho", "He's asked if the tram wants moving."], ["nell", "It moves by itself."], ["heave", "…"], ["ho", "Don't tell him that."]], [["ho", "We're having the evening off. We've put it over there."]]]}, {"if": "bo_piano", "say": [[["ho", "Went in like a letter. Did you see?"], ["heave", "Mm."], ["ho", "He's very moved. It's usually the other way about."]], [["ho", "Heave's put an awning on it. Nobody asked him. It just came out of him."]], [["ho", "It's called The Crate. We had a longer name, but it didn't fit through the sign."]]]}, {"if": "plan", "say": [[["ho", "In the end we took a bit off the house. Don't tell the house."]]]}, {"if": "heard:piano", "say": [[["ho", "It answered you! We've leaned on that wall for three days, and it never said a word."], ["nell", "It sounded as if it was upstairs."], ["ho", "Then somebody wants to be up there, to answer it back. Can't be us. We're holding this."]]]}, {"say": [[["ho", "This is Heave. I'm Ho."], ["heave", "Mm."], ["ho", "People ask if we ever swap. We did, once. It was chaos."]], [["nell", "How long's it been up there?"], ["ho", "Since Tuesday. It goes up lovely. It's the in we're having trouble with."]], [["nell", "It won't go through that window."], ["ho", "It's not that it won't. It's that it hasn't."]], [["nell", "Couldn't you take it up the stairs?"], ["ho", "We did the stairs on Wednesday."], ["heave", "…"], ["ho", "We don't talk about Wednesday."]], [["ho", "There's somebody taps, inside that wall. One. Then you've time for a sandwich. Then the other one."]]]}], "heave": [{"if": "bo_piano", "say": [[["heave", "It fits."]], [["heave", "Cup of tea?"]]]}, {"say": [[["heave", "Mm."]], [["heave", "Heavy."]], [["heave", "…Nice evening."], ["ho", "He never says that much. He must like you."]]]}], "latch": [{"if": "back", "say": [[["latch", "They've asked me to expect a tram."], ["latch", "I've never been so happy."]]]}, {"if": "registry", "say": [[["latch", "Go on in, whenever you like. I'm expecting you. I've started already."]], [["latch", "I had it put in the book. “One, in a coat, with patch.”"]]]}, {"if": "bo_inspect", "say": [[["latch", "I can't talk, miss. I'm being looked at."]]]}], "brindle": [{"if": "bo_bye", "say": [[["brindle", "There really isn't a procedure. I've been making one up. It's mostly bowing."]]]}, {"if": "back", "say": [[["brindle", "I held a ferry. By the rope. It was quite wet, and I did not let go."]], [["brindle", "I've been asked to do the Opening. Properly. With a ribbon. I've said yes, and now I feel unwell."]], [["brindle", "He saluted me. Did you see? I saluted back. We're practically engaged."]]]}], "tolley": [{"if": "back", "say": [[["tolley", "Ticket, please."], ["nell", "I haven't got one."], ["tolley", "I know, love. I've been keeping it for you."]], [["tolley", "Return. I told you. Never let them sell you a single."]]]}, {"if": "nine", "say": [[["tolley", "I heard its bell. Right across the town, I heard it."]]]}, {"if": "kept", "say": [[["tolley", "Go on, then. Before it goes cold."]]]}, {"if": "registry", "say": [[["nell", "Number Nine had it last. The street. It's written down."], ["tolley", "My Nine?"], ["tolley", "They put it away in the valley. It's shy, you know. It never came out for a whistle. It only came for the stop."]], [["tolley", "If you see it, tell it I've kept my hand in."]]]}, {"say": [[["tolley", "Lantern Row! Change here for home!"], ["nell", "Is there a tram coming?"], ["tolley", "No, love. I'm keeping my hand in."]], [["nell", "Where did it go, when it went?"], ["tolley", "Straight on."], ["nell", "That's a wall."], ["tolley", "It wasn't when we were late."]], [["tolley", "Single or return?"], ["nell", "Return, please."], ["tolley", "That's right. Never let them sell you a single."]]]}], "lamplighter": [{"if": "back", "say": [[["lamplighter", "Eight. Count them. I have, twice."]], [["lamplighter", "They did it themselves. I only stood there. I hardly knew what to do with my arms."]]]}, {"if": "plan", "say": [[["lamplighter", "They were all lit when I got here. I never touched them."], ["lamplighter", "Somebody's sitting up."]]]}, {"if": "registry", "say": [[["nell", "It's called Lantern Row. There really were eight."], ["lamplighter", "Eight! I said to the wife, eight. She said I was showing off."]]]}, {"if": "!bo_gap", "say": [[["lamplighter", "Mind the edge, miss. We go round it."]]]}, {"say": [[["lamplighter", "I can feel them catch. It's like shaking hands in the dark."]], [["lamplighter", "Nobody's complained. You'd think, if they were somebody's, somebody would complain."]]]}], "knitter": [{"if": "back bo_mitten", "say": [[["knitter", "It'll stretch. You will, and it'll stretch."]]]}, {"if": "bo_mitten", "say": [[["knitter", "Don't rush me. I've got to do one I haven't done before."]]]}, {"say": [[["knitter", "There. That's another right-hand one."], ["nell", "Who's got two right hands?"], ["knitter", "Nobody, dear. It's been worrying me."]], [["knitter", "Seven years of rights. There was a left. I'd swear there was a left."]]]}], "pip": [{"if": "back", "say": [[["pip", "It was HIM. It was him the whole time. He says my buns were stale."]], [["pip", "He's going to show me the bow one."]]]}, {"say": [[["pip", "Shh."], ["nell", "What are you fishing for?"], ["pip", "Nothing."], ["nell", "Is there any?"], ["pip", "It's full of it."]], [["pip", "I had a bite once. It took my bun and sent up a fish."], ["nell", "That's a good swap."], ["pip", "I wanted the bun."]], [["pip", "It ties my string in bows. I tie it back again, only ruder."]]]}], "child": [{"if": "back", "say": [[["child", "They want me to play for the tram. I've only got the one song."], ["child", "They said it's the right one."]]]}, {"if": "bo_piano", "say": [[["child", "It's loud."], ["child", "It's really loud."]], [["child", "The library likes it. They said shush, but they meant again."]]]}, {"if": "heard:piano", "say": [[["child", "That was you! Down there! It only goes if you do both of it."]]]}, {"say": [[["child", "I'm practising."], ["nell", "I can't hear anything."], ["child", "It's chalk."]], [["child", "I've got all the way to the end. I don't know what it sounds like. I think it's sad."]], [["child", "The wall knocks. Mum says it's the pipes. We haven't got pipes."]]]}], "courier": [{"if": "back", "say": [[["courier", "Number four! It was next to number three! Who'd have thought of that?"]], [["courier", "That's it. That was the last one. I don't know what to do with my wings."], ["nell", "You could take one the other way."], ["courier", "…There's another WAY?"]]]}, {"say": [[["courier", "Can't stop. I'm late. I'm seven years late."]]]}], "morrow": [{"if": "bo_bye", "say": [[["morrow", "I shall keep this one."], ["nell", "Which one?"], ["morrow", "You. Not going yet."]]]}, {"if": "back", "say": [[["morrow", "Don't mind me. I'm only listening. …They've got a clock that's wrong. I'd missed that."]], [["morrow", "I let the call go, and it came home. They do, mostly. I never get to see it."]]]}], "thimble": [{"if": "bo_bye", "say": [[["thimble", "'S a GOOD button."]]]}, {"if": "back", "say": [[["thimble", "There's six houses. That's six kitchens."], ["nell", "Thimble."], ["thimble", "I'm only COUNTING."]]]}], "ladle": [{"if": "back", "say": [[["ladle", "She says corners want soup, and I say soup wants corners. It turns out it's called supper."]], [["nell", "Is it still onion?"], ["ladle", "It's always been onion, dear. It's got a view now."]], [["ladle", "I took the shelf down. She's put it up at hers."]]]}], "spill": [{"if": "back", "say": [[["spill", "He does four and I do four. Then we swap over, and each of us says how well the other one did his."]], [["nell", "Which of you's the tall one?"], ["lamplighter", "He is."], ["spill", "He is."]]]}], "tuck": [{"if": "bo_bye", "say": [[["tuck", "We'll do you a sixteen. In case."]]]}, {"if": "back", "say": [[["tuck", "There's a LANE. You can go round and round. I've been round nine times and it's still THERE."]], [["tuck", "That's my cousin. He's got an inch on me."], ["tuck", "It's all SOCKS."]]]}], "crumb": [{"if": "bo_bye", "say": [[["crumb", "You can come and be measured. You don't have to be taller."]]]}, {"if": "back", "say": [[["crumb", "I've decided. It's that one."], ["nell", "Which one?"], ["crumb", "He followed us on the tram. He had a TICKET."]], [["crumb", "Somebody says I can have a go on the low notes."]]]}], "tack": [{"if": "back", "say": [[["tack", "I'm not to expect it before August."], ["nell", "That's a whole year."], ["tack", "I KNOW!"]], [["tack", "I've put the scissors back where they live. I shall need to know where they are."]]]}], "plain": [{"if": "back", "say": [[["plain", "She does lefts. I do rights. Seven years, and neither of us had a pair."]], [["plain", "I posted the lot on the way past. Four hundred. I do hope they've got a big mat."]]]}], "pike": [{"if": "back", "say": [[["nell", "What have you caught?"], ["pike", "A bun. A hat. A corporal, briefly."]], [["pike", "They've given me a ticket. Out Thursdays, back Fridays. With SANDWICHES."], ["pike", "I'm still cross. I'm only cross on the tram."]], [["pike", "He ties a very decent bow, that boy. Don't tell him."]]]}]},
+  "knocked": {"latch": [["latch", "That's me, miss. The door's behind."]], "brindle": [["brindle", "Occupied! …I do beg your pardon."]], "heel": [["heel", "Not on the bread, dear."]], "ho": [["ho", "Who's there? No, don't tell me. Heave, there's somebody here."]], "heave": [["heave", "In."]], "tolley": [["tolley", "Mind my tickets, love."]], "lamplighter": [["lamplighter", "I'm lit, miss. Mind the drips."]], "knitter": [["knitter", "You've made me drop one."]], "pip": [["pip", "You'll scare it."], ["nell", "Scare what?"], ["pip", "The nothing."]], "child": [["child", "That's middle C."]], "courier": [["courier", "Do not bend!"]], "ladle": [["ladle", "It's only soup, love. You don't have to knock."]], "spill": [["spill", "Mind the wick."]], "tuck": [["tuck", "Who's there?"], ["nell", "Nell."], ["tuck", "WE know."]], "crumb": [["crumb", "I'm still not a door."]], "tack": [["tack", "PARCEL? …Oh. No, no, not yet."]], "plain": [["plain", "One moment. I'm counting."]], "morrow": [["morrow", "…Mm. Hollow, in places."]]},
+  "doors": {"d_soup": [{"if": "back", "say": [[["town", "She's in! She's sat down! She says she's only been round the corner."], ["town", "And it was still warm. Seven years! That's a good pan."]]]}, {"if": "registry", "say": [[["nell", "I think I know who the bowl's for."], ["town", "Don't tell me. Tell her to hurry up."]]]}, {"say": [[["town", "We're having soup. There's always one bowl over. Are you the bowl over?"], ["nell", "I don't think so."], ["town", "No. Well. It's keeping warm."]], [["town", "It isn't you, is it? You'd tell us if it was you."]]]}], "d_sisters": [{"if": "back", "say": [[["town", "Tell her I'm sorry."], ["small", "She's sorry."], ["town", "I heard."]], [["small", "We're moving. Over there. We want to look at it."]]]}, {"if": "registry", "say": [[["nell", "There was a street. It's called Lantern Row. It's written down."], ["small", "HA."], ["town", "…Tell her she's not to say ha."]]]}, {"say": [[["town", "She's not in."], ["small", "Tell them I'm not in either."]], [["nell", "Are you having an argument?"], ["town", "We haven't spoken for years. She says there used to be somewhere, just there."], ["small", "There DID."]]]}], "d_clock": [{"if": "back", "say": [[["town", "It's done! It's perfect! Seven minutes!"], ["town", "It was a very long seven minutes."]]]}, {"say": [[["town", "Is it eight o'clock yet?"], ["nell", "Not quite."], ["town", "It's been not quite for ages. This egg's never going to be done."]], [["town", "Is it eight now?"]]]}], "d_child": [{"if": "back", "say": [[["small", "I can hear a tram."], ["nell", "Come and see."], ["small", "I can't. I'm asleep."], ["small", "…What colour is it?"]]]}, {"say": [[["small", "I'm asleep."], ["nell", "You're talking."], ["small", "I'm talking in my sleep."], ["nell", "Goodnight, then."], ["small", "Goodnight."]], [["small", "Is it nice out?"], ["nell", "It's lovely."], ["small", "I knew it."]]]}], "d_letter": [{"if": "back", "say": [[["town", "Four hundred letters, and she's answered all of them! They've come at once. I can't get out."]]]}, {"say": [[["town", "Is that the post?"], ["nell", "No, sorry."], ["town", "I write to my friend every week. I put it through the little gate up there. It's never once come back."], ["town", "So somebody's having it."]], [["town", "I don't put the address. I can't think what it was. I put “you know.”"]]]}], "d_party": [{"if": "back", "say": [[["town", "There are people in my view."], ["town", "They waved."], ["town", "I'm putting the rent down."]]]}, {"say": [[["town", "Have you come about the room? It looks out on nothing. Very peaceful. You pay extra for nothing."], ["nell", "Doesn't it make you sad?"], ["town", "Only on that side."]], [["town", "It's a good strong nothing. You could hang a picture on it."]]]}], "d_owl": [{"if": "back", "say": [[["town", "Is that the morning? I'll be off to bed, then."], ["town", "I left you some, over the river. The nice blue bit."]]]}, {"say": [[["town", "Is it morning?"], ["nell", "It's evening."], ["town", "Oh, thank goodness. I thought I'd slept through the night."]], [["nell", "What do you do?"], ["town", "Nights. The dark comes down from the gardens in rolls. Somebody's got to put it up."]]]}], "d_chairs": [{"if": "back", "say": [[["town", "It's moving! It's MOVING!"], ["nell", "What's it for?"], ["town", "There's a tram!"]]]}, {"say": [[["town", "This is the queue."], ["nell", "What for?"], ["town", "We don't like to ask. It moved, in the spring."]], [["town", "If you're joining, it's behind the lady with the lamp. If you're not, would you mind shutting the door? You're letting the front out."]]]}], "d_dark": [{"if": "back", "say": [[["small", "It's all right. I've got them open."]]]}, {"say": [[["small", "Excuse me. Is there a light on in here?"], ["nell", "Yes. A little one."], ["small", "Oh, good. I've got my eyes shut."]], [["small", "Is it still on?"], ["nell", "Still on."]]]}], "d_music": [{"if": "bo_tune", "say": [[["town", "All the way through! I've had it all the way through nine times!"]]]}, {"k": "a", "set": "bo_tune1", "if": "!bo_tune1", "say": [[["town", "Dum, dum, da dee… No."], ["town", "I know how it starts, and I know how it stops. I've lost the middle."]]]}]},
+  "tune": [["town", "Dum, dum, da dee…"], ["nell", "It goes up. Then it comes down the other side."], ["nell", "Like… hmm hm, hmm hmm hm…"], ["town", "That's it! That's IT! Where did you learn that?"], ["nell", "…I don't know."]],
+  "windows": {"1": [{"if": "back", "say": [[["res", "It's got trams in it again! Did you do that?"]]]}, {"say": [[["res", "If you want the archive, it's shut. If you don't, it's open."]], [["res", "We used to be on the way to somewhere. It was very good for the curtains."]]]}], "2": [{"say": [[["res", "Are you the piano?"], ["nell", "No."], ["res", "It was only a thought."]], [["res", "Lovely evening. I've been leaning on it."]]]}], "3": [{"if": "back", "say": [[["res", "I said to him, that's never a street. And it was a street!"]]]}, {"say": [[["res", "Don't lean on the house, dear. It leans back."]], [["res", "He's asleep. I'm asleep as well, but I heard you."]]]}], "4": [{"say": [[["res", "Those stairs only go to the roof. That's washing, up there. It goes over by itself."]], [["res", "If you find a sock with a clock on it, that's Tuesday's."]]]}], "5": [{"say": [[["res", "I like to watch the basket go across. It's the nearest thing we've got to a tram."]], [["res", "It goes over his head every evening, and he's never once looked up."]]]}], "6": [{"if": "back", "say": [[["res", "There's somebody opposite! I've been drying up at nobody for seven years, and there's somebody opposite!"]]]}, {"say": [[["res", "I always wave when I'm drying up. I don't know who at."]], [["res", "It's a very good view, if you're fond of the sky."]]]}], "7": [{"say": [[["res", "She's knitting for somebody who isn't there. We don't like to say."]], [["res", "Listen. When it's quiet, you can hear the sea in it."], ["nell", "In what?"], ["res", "In nothing."]]]}], "8": [{"say": [[["res", "They leave two pints on that step every morning. And every morning they're gone."], ["nell", "Who drinks it?"], ["res", "I don't like to ask. I'd have to start paying for mine."]]]}], "9": [{"if": "back", "say": [[["res", "Goodnight, dear. Good morning, I mean. Oh, it doesn't matter. Look at it!"]]]}, {"say": [[["res", "The Palace? Up the steps. It isn't finished."], ["nell", "When will it be?"], ["res", "That's what I mean, dear."]]]}]},
+  "things": {"rails": [{"if": "back", "say": [[["nell", "They were never going into a wall. The wall was going across the rails."]]]}, {"say": [[["nell", "They go in under the bricks and they don't come out."]], [["nell", "They're shiny. Something used to use these a lot."]]]}], "posters": [{"if": "bo_arch", "say": [[["nell", "It was behind all that the whole time."]]]}, {"say": [[["nell", "“Dancing, Tuesday.” “Found: one cat, answers to anything.” It's about forty deep."]], [["nell", "Nobody ever takes one down. They just put the next one over the top."]]]}], "crate": [{"if": "bo_piano", "say": [[["nell", "“The Crate.” There's a menu. It says “tea,” and then it says “tea” again."]]]}, {"say": [[["nell", "“Piano.” And “This way up.” It's upside down."]]]}], "letters": [{"say": [[["nell", "It's got a letterbox, and it's polished. There isn't any path."]], [["nell", "I can hear them land. Ages after."]]]}], "steps": [{"say": [[["nell", "Four steps, down from somebody's front door. There's no door. There's milk."]], [["nell", "“Two pints, please, and one for the cat.”"]]]}], "mind": [{"if": "back", "say": [[["nell", "“Mind the.” And then, on another bit of wood, “TRAM.”"]]]}, {"say": [[["nell", "“Mind the.” Somebody forgot what."]]]}], "mantel": [{"say": [[["nell", "There's a fireplace down there, with nobody's house round it. The kettle's still on the side."]], [["nell", "The clock's right."]]]}], "sentry": [{"say": [[["nell", "“In case of rain, please expect rain.”"]]]}], "sevens": [{"if": "back", "say": [[["nell", "He's started an eighth. It hasn't got a space in it."]]]}, {"say": [[["nell", "Seven maps. There's a space in every one, the same shape, with a little card. “Reserved.”"]], [["nell", "This one's got a coffee ring on it, and he's drawn it in as a pond."]]]}], "maptable": [{"say": [[["nell", "Tiny houses. He's done all the washing."]], [["nell", "There's a mouse on the back of it, asleep. It's stitched. I checked."]]]}], "chalk": [{"if": "bo_piano", "say": [[["nell", "The chalk's nearly gone from the middle ones."]]]}, {"say": [[["nell", "Eighty-eight keys. Somebody's rubbed the middle ones nearly away."]]]}], "copper": [{"say": [[["town", "Whites at six, coloureds at seven. People when there's room."]], [["nell", "There's a voice in the wash-house, and there isn't anybody in the wash-house."], ["town", "I'm behind the sheets, dear."]]]}], "view": [{"say": [[["nell", "You can see all of it from here. It goes right round. Nobody's looking at it."]]]}], "palgate": [{"if": "faces", "say": [[["nell", "It's open from this side now."]]]}, {"say": [[["nell", "It's shut. There are lights on up there. Somebody's having a party, and they've been having it for ages."]]]}], "bench": [{"say": [[["nell", "“Reserved for people who are waiting.” That's everybody."]]]}], "board": [{"if": "back", "say": [[["nell", "“Next tram: this one.”"]]]}, {"say": [[["nell", "“Next tram: soon.” The ink's gone brown."]]]}], "supper": [[["nell", "They've left the end one. It's got the small spoon."]]], "tunnel": [[["nell", "You can see the sea from here. It's about as big as a stamp."]], [["nell", "It smells of tide, and a bit of onion."]]], "stop2": [[["nell", "There's an oval on the stone. It's warm."]]]},
+  "pal": {"pell": [{"say": [[["pell", "Wipe your feet. They've only just got it level."], ["nell", "It isn't level."], ["pell", "Don't let them hear you."]]]}], "brindle": [{"if": "!bo_told", "say": [[["brindle", "There's a person in that doorway with a beak, who is trying very hard not to look at you."]]]}, {"if": "!bo_road", "say": [[["brindle", "The valley road is on the east side. There'll be a gate. I've been rehearsing."]]]}, {"if": "back", "say": [[["brindle", "I've been asked to do the Opening. Properly. With a ribbon. I've said yes, and now I feel unwell."]], [["brindle", "He saluted me. Did you see? I saluted back. We're practically engaged."]]]}, {"say": [[["brindle", "Corporal Latch has asked whether I might inspect him again. On Thursday."]], [["brindle", "Lead on. I'm never frightened of anything that's in front of somebody else."]]]}], "morrow": [{"if": "nine !plan", "say": [[["morrow", "It's quieter, with the call gone out of it. A good sort of quiet."]]]}, {"if": "kept", "say": [[["morrow", "It's all right. It's only sleeping. You can feel it humming, if you put your hand on my coat."]]]}, {"if": "!nine", "say": [[["morrow", "Listen. There, by the rails. Somebody keeps saying the same thing, so as not to lose it."]], [["nell", "How will the tram know it's meant?"], ["morrow", "It'll know the voice. You'd know the voice, wouldn't you? Whoever used to call you in."]]]}, {"if": "plan !back", "say": [[["morrow", "They're all awake over there. I can hear them trying not to be."]]]}, {"say": [[["morrow", "It's got very loud. I like it. I shan't keep any of it."]]]}]},
+  "remarks": {"brindle": {"gap": [["brindle", "I've never cared for this lane. One feels one ought to be apologising to somebody."]], "valley": [["brindle", "Is it a tall gate? It looks tall. No, no. I'm quite all right."]], "terrace": [["brindle", "I shan't look down. I spend a good deal of time quite near down as it is."]]}, "morrow": {"gap": [["morrow", "…There's a kettle in there. A long way down. It's just coming to the boil."]], "stop": [["morrow", "Mm. There it is."]]}, "thimble": {"stall": [["thimble", "She's got four hundred corners. She won't miss a corner."], ["nell", "Put it back."], ["thimble", "'S back. I put a button with it."]], "knitter": [["thimble", "Can I have one? I don't need the thumb."]]}},
+  "plan": {"meet": [["pell", "You've sand in your shoes."], ["nell", "It isn't mine. The street. It never was, it's theirs. It's not even lost."], ["nell", "It's only the way there that's lost. And the way there was from here. You could walk it."], ["pell", "…Say that again. I want to write it down."], ["nell", "You must have drawn it. Before."], ["pell", "Once. The first one. Before I knew how to leave things out."], ["pell", "I've never shown it to anybody. The stitching's a disgrace."]], "lift": "put his town on top of the real one", "again": [[["pell", "The palace is the big one, on the hill. Start with that."]], [["pell", "Down a stitch. You've got us all standing on the roofs."]], [["pell", "Near enough. It always was, with me."]]], "fit": [["nell", "There's an arch."], ["pell", "There's a wall."], ["nell", "There's a wall NOW."], ["pell", "…"], ["pell", "I go past that wall every day. I've leaned on it. I ate a sandwich against it in the spring."]], "cafe": [["nell", "It's right behind the café."], ["ho", "What is?"], ["nell", "The way through."], ["ho", "We only put it there because there was nothing there."], ["nell", "I know. Could you…?"], ["ho", "Heave. It wants to go over there a bit."], ["heave", "With people in?"], ["ho", "They'll want their tea."]], "paper": [["tolley", "Oh, my stars. That's it. That's where it went."], ["tolley", "Straight on!"]], "hatch": [["nell", "There's a little door in the big door."], ["thimble", "'S not locked. 'S only shut from the inside. Hold my foot."]], "hatch2": [["thimble", "There. Found a key, too. Didn't need it. Do you want it?"], ["nell", "Whose is it?"], ["thimble", "'S yours. 'S out of your bag."]], "heard": [["nell", "They're in."], ["pell", "Of course they're in. It's supper."], ["pell", "It wants knocking at both ends, Miss Vale. That's the trouble with a way there. You have to go."]]},
+  "back": {"hush": [["nell", "Wait."], ["nell", "Listen."]], "eight": [["lamplighter", "…Eight."]], "tram": [["tolley", "LANTERN ROW! Change here for home!"]], "after": [["tolley", "…I've been practising that."]], "salute": [["latch", "Halt! Who goes… oh, it's you."], ["brindle", "At ease, Corporal."], ["latch", "I never am, ma'am."]], "sisters": [["ladle", "You've flour on your nose."], ["heel", "Have I? How long's that been there?"], ["ladle", "I couldn't say, could I? I've been out."]], "sisters2": [["heel", "You'll want a whole one."]], "twins": [["spill", "That was you, doing the lamps."], ["lamplighter", "That was you, saying well done."], ["spill", "You never heard that."], ["lamplighter", "No. But they burned as if somebody had."]], "four": [["courier", "Number four! NUMBER FOUR!"], ["tack", "I'm IN! I've been in for SEVEN YEARS!"]], "card": [["tack", "It's a card. It's to say the parcel's been delayed."], ["courier", "Oh, I AM sorry."], ["tack", "Don't you SEE? There's another one COMING!"]], "here": [["pell", "Nell. Nell, LOOK at it!"], ["nell", "You called me Nell."], ["pell", "I did not."], ["pell", "…I may have. I was looking at something else."]]},
+  "mark": {"label": "Look at the doorframe", "see": [["nell", "“Nell, five.” “Six.” “Seven.” “Eight.” That's Gran's pencil."], ["nell", "…It doesn't stop."]], "guess": [["nell", "“Nine, query.” “Ten, query.” Who did these?"], ["crumb", "Us. Every summer. We had to guess."], ["tuck", "We thought you'd be up to THERE by now."], ["nell", "That's the top of the door."], ["tuck", "You were going ever so fast."]], "still": [["pell", "Stand up straight. Heels against the wood. Don't cheat."], ["nell", "I'm not cheating."], ["pell", "You always cheated."]], "done": [["pell", "There."], ["crumb", "She's only come up to ELEVEN!"], ["nell", "I'm fifteen."], ["tuck", "You'd better get on, then."]], "taller": [["pell", "You've got taller, all the same."], ["nell", "You said that was inconsiderate."], ["pell", "It is. I'm very glad of it."]], "map": [["pell", "This is the eighth. It's not finished. I've left room round the edges."], ["nell", "What's going there?"], ["pell", "How should I know? You haven't been yet."]], "text": "There’s the Row, in blue, where the space was. All round the edge there’s nothing yet. And in one corner, very small, there’s a lane between two houses.", "corner": [["nell", "What's this, in the corner? This tiny one."], ["pell", "Ah. That's the way back. It's only small. It's only just been put in."], ["pell", "It'll want walking on."]], "others": [["brindle", "I don't do goodbyes. I've looked in the book, and there isn't a procedure."], ["morrow", "Then we shan't have one."], ["thimble", "I've put something in your pocket."], ["nell", "What?"], ["thimble", "'S a surprise. 'S a button."]], "go": "Go home", "door": [["nell", "I'll have to go and see Mum. The streetlights'll be going off."], ["pell", "Yes. Well. Wipe your feet."], ["nell", "Goodbye, Pell."], ["pell", "Goodbye, Miss V…"], ["pell", "Goodbye, Nell."]]},
+  "places": {"yard": "THE YARD", "archive": "archive (he’s a lock)", "pell": "Pell. maps", "stall": "corners!", "stop": "next tram: soon", "gap": "nothing. they go round it", "gap2": "still nothing", "terrace": "washing. it goes over", "flat": "a very quiet piano", "valley": "the valley road", "palace": "up to the palace", "elbow": "in by the maze", "row": "LANTERN ROW"},
+  "hear": {"piano": "Upstairs, somebody small says “It did it again.”", "bell": "Up on the terrace, something rings back.", "tune": "Somebody, further up the lane, is humming the beginning of something."},
+  "bell": [["nell", "That's the terrace! Right up at the top of the garden."]],
+  "stairs": [["nell", "It comes out by the gardens. So that's a short cut."]],
+  "nine": [[["nine", "(Once. It’s shy.)"]], [["nine", "(Twice, and then it goes pink.)"]]],
+  "rowdoors": [[[["row", "It's open! We've moved! We've moved BACK!"]]], [[["row", "There's nobody in. I'm only next door, shouting."]]], [[["pike", "I'm at the WINDOW!"]]], [[["tack", "Is it here? …Oh. Do that again tomorrow, would you?"]]], [[["nell", "“Gone fishing. Back Fridays.”"]]], [[["nell", "That's Gran's front. We never used the front. The front was for doctors."]]]]
 }

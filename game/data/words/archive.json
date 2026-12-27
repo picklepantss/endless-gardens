@@ -1,0 +1,102 @@
+{
+  "intro": [["nell", "It's all drawers."], ["nell", "…It's all drawers, all the way UP."]],
+  "introLoft": [["nell", "It's drawers. It's all drawers, all the way DOWN."]],
+  "introFlat": [["child", "Is it a library?"], ["nell", "It's drawers."], ["child", "That's better."]],
+  "aims": {
+    "in": "it’s all drawers. somebody in here must know where things go",
+    "up": "“handed in”: the tall cabinet, all the way up. the stairs start at A",
+    "top": "1982. it wants to open, and it won’t",
+    "heard": "something in here answered. it wants knocking at the other end as well",
+    "open": "1982 has come open. right at the top",
+    "done": "the Valley of Bells. ask for Number Nine",
+    "plan": "out by the front door. Pell’s got a map from before the gap",
+    "other": "down in the filing lift, over the water, and knock under the tram stop"
+  },
+  "ask": {
+    "hello": [["drawer", "Lost, or handed in?"]],
+    "pick": ["Lost.", "Handed in."],
+    "say": [
+      [["drawer", "Then it isn't here. We don't keep lost. If it was lost, nobody'd know where to put it."], ["nell", "So what have you got?"], ["drawer", "Handed in."]],
+      [["drawer", "Oh, well done. Most people get that wrong, and then we have to start again."]]
+    ],
+    "what": [["drawer", "And what was it?"], ["nell", "A street. Lantern Row."], ["drawer", "Ooh. That's not a drawer. That's more of a cabinet."], ["drawer", "It's the tall one, right at the top. People don't like to be reminded."], ["drawer", "It sticks, mind. It's stuck since eighty-two."], ["nell", "What do you do when a drawer sticks?"], ["drawer", "I don't like to say. I'm a drawer."]],
+    "known": [["drawer", "That'll be the cabinet, then. It's stuck since eighty-two."], ["nell", "What do you do when a drawer sticks?"], ["drawer", "I don't like to say. I'm a drawer."]]
+  },
+  "people": {
+    "drawer": [
+      { "if": "back", "say": [[["drawer", "It's gone, then. I felt it go. There's ever such a lot of room."]]] },
+      { "if": "plan heard:lantern", "say": [[["drawer", "Down again? Mind your elbows."]], [["drawer", "You smell of fish. I like it. It makes a change from paper."]]] },
+      { "if": "plan", "say": [[["drawer", "Are you taking it out?"], ["nell", "I'm letting it go home."], ["drawer", "Then we'll want the space."], ["nell", "What for?"], ["drawer", "…Nothing. It's just nice, space."]], [["drawer", "Go on. Before I get sentimental. I swell."]]] },
+      { "if": "registry", "say": [[["drawer", "Found it, then."], ["nell", "It had my name on."], ["drawer", "They nearly all have somebody's."]], [["drawer", "You've got that look. People come down from there with that look."], ["drawer", "There's a drawer for it, if you like. It's quite deep."]]] },
+      { "if": "route:drawer", "say": [[["drawer", "It's come open. Did you do that? Did you KNOCK?"], ["nell", "Was that rude?"], ["drawer", "It was very direct."]], [["drawer", "There's one left out for you, just along from me. It goes right up. It's quicker than the alphabet."]]] },
+      { "if": "heard:drawer", "say": [[["drawer", "Something moved. It went right up my back."]], [["drawer", "There's two of those. One here, one up there. Don't tell anybody I told you. It's filed under T."]]] },
+      { "say": [[["drawer", "The stairs start at A. I couldn't tell you who A is. We've never been introduced."]], [["nell", "Don't you get bored?"], ["drawer", "I've got a very good view of a door."]], [["nell", "Where is everybody?"], ["drawer", "Miss Docket's at the pier. She's always at the pier. There's more comes in by sea."]], [["nell", "Do they all talk? The drawers?"], ["drawer", "Only if you ask at the desk."]]] }
+    ],
+    "child": [
+      { "if": "registry", "say": [[["child", "Did you find your street?"], ["nell", "I found out who lost it."], ["child", "Are they in trouble?"], ["nell", "…I don't know yet."]]] },
+      { "say": [[["child", "I'm not in the library. I'm only looking at it out of our wall."]], [["child", "I'm allowed as far as the edge of the carpet."]], [["child", "I play a bit, and it plays it back from the top. Only slower. Listen."]]] }
+    ]
+  },
+  "bell": [[["nell", "…I can hear it ringing. Miles down. It sounds wet."]], [["nell", "Nobody's coming."], ["drawer", "She'll have heard. She'll be writing it down."]]],
+  "bellCap": "a very small bell, a very long way down",
+  "hole": [[["nell", "There's a hole in the middle of the desk, with a rope down it."], ["nell", "It smells of the seaside."]], [["nell", "I can hear waves. I'm at the top of a hill."]]],
+  "az": [
+    [[["nell", "“Sorry about your hedge.” “Sorry about your hedge again.” “Sorry about the goat.”"]]],
+    [[["nell", "Candles. A bit of ribbon. Half a wish."]]],
+    [[["nell", "Somebody's kept a sandwich in here."]]],
+    [[["nell", "There's nothing in it. It goes in a bit at the front."]]],
+    [[["nell", "Hello?"], ["nobody", "…hello?"]], [["nell", "Is there anybody in there?"], ["nobody", "…anybody in there?"]], [["nell", "I'm only looking."], ["nobody", "…So am I."]]],
+    [[["nell", "One feather. The card says “one pillow.”"]]],
+    [[["nell", "“Well.” “Right, then.” “Mind how you go.” It's nearly all “Well.”"]]],
+    [[["nell", "It's hiccups. It just… Ow!"]]],
+    [[["nell", "I'm not putting my hand in there."]]],
+    [[["nell", "“Two bishops and a duck get into a lift.” …That's it. That's all it says."]]],
+    [[["nell", "“Wobbly.” “Grazed.” “Weak.” “The bee's.” That one's got its own little box."]]],
+    [[["nell", "They're all to me."], ["nell", "“Dear Miss Vale, I am not writing to you. Yours, P.” Eighty-three."]], [["nell", "“Dear Miss Vale, Second edition today. There is a gap in it. It was a mistake. I have kept the mistake.”"]], [["nell", "“Dear Miss Vale, It rained on the third edition. I expect it's sunny where you are. I expect you haven't noticed.”"]], [["nell", "“Dear Miss Vale, Dame Brindle asks after you. I don't.”"]], [["nell", "“Dear Miss Vale, I kept the space again. It isn't for you. It's for the map.”"]], [["nell", "“Dear Miss Vale, You would be fourteen. I don't know how tall that is.”"]], [["nell", "“Dear Nell,” and he's crossed it out. That's this year's."], ["nell", "And then there isn't anything."]], [["nell", "He's sewn the envelopes."], ["nell", "I'll leave them how they were."]]],
+    [[["nell", "It's very full. Nobody's ever been back for one."]]],
+    [[["nell", "It's warm. …I could do with ten minutes."], ["nell", "No. Get OFF."]]],
+    [[["nell", "It says owls."], ["nell", "…It's owls."]], [["nell", "Still owls."]]],
+    [[["nell", "“I'll write every week.” “I'll give it straight back.” “I won't forget.”"], ["nell", "…That last one's in felt tip."]]],
+    [[["nell", "That's really good quiet."]]],
+    [[["nell", "“Because.” “Because.” “Because I said so.” “It seemed like a good idea in the boat.”"]]],
+    [[["nell", "They've all been folded."]]],
+    [[["nell", "It's just a Tuesday. The kettle's on. Somebody's got the radio going, next door."], ["nell", "There's nothing special about it at all."], ["nell", "…I'd better put it back."]], [["nell", "It's still Tuesday."]]],
+    [[["nell", "“Under the bed.” “Under the stairs.” “Under the weather.” That one's leaking."]]],
+    [[["nobody", "(…could you shut that, please? There's a draught.)"], ["nell", "Sorry."]]],
+    [[["nell", "It's a thing. You know. One of those. With the… thing."]]],
+    [[["nell", "“Marked the spot.”"], ["nell", "Did. It DID mark the spot."]]],
+    [[["nell", "Don't. Don't look at them. Don't… hhhaaah."]]],
+    [[["nell", "It's stuck halfway."]]]
+  ],
+  "q": [[["nell", "Q won't come out."]], [["nell", "It wants to. You can hear it wanting to."]]],
+  "qOut": [["nell", "It just wanted asking."]],
+  "cab": [
+    { "if": "registry", "say": [[["nell", "“Handed in.” By me."]]] },
+    { "if": "heard:drawer", "say": [[["nell", "It moved. It nearly came."]]] },
+    { "say": [[["nell", "“Handed in.” Seventy-nine, eighty, eighty-one…"], ["nell", "Eighty-two won't open. It gives a bit, and then it doesn't."]], [["nell", "I was eight in eighty-two."]]] }
+  ],
+  "desk": { "top": [["nell", "That was the desk. That was the desk knocking back."]], "bottom": [["nell", "That came from the very top."]] },
+  "stiff": "somewhere, a drawer gives a very small amount, and stops",
+  "all": "every drawer in the building",
+  "open": [["nell", "…I only wanted the one."]],
+  "openTop": [["nell", "Eighty-two."]],
+  "leftOut": [["drawer", "Well, get in, if you're going. It's quicker than the alphabet."]],
+  "ride": [["nell", "Ow."], ["nell", "It's all PAPER in here."], ["nell", "Which way's… ow."]],
+  "filed": [["nell", "…I've been filed."]],
+  "unfiled": [["nell", "…And I've been taken out again."]],
+  "page": "“31. ONE STREET, WITH PEOPLE IN IT. NELL VALE, AGE 8.” And underneath, smaller: “Last carried by: Number Nine. Put away: the sheds, Valley of Bells.”",
+  "entry": [["nell", "That's my writing."], ["nell", "…"], ["nell", "Nobody lost it."], ["nell", "I handed it in."]],
+  "entry2": [["nell", "“Last carried by: Number Nine.”"], ["nell", "Then Number Nine knows the way."]],
+  "again": [["nell", "“One street, with people in it.” I even put the comma."]],
+  "lift": { "up": [["drawer", "Oh! It's you. You've come up in the post."]], "down": [["nell", "Down, please."]], "not": [["nell", "It's a long way down, and there isn't any floor."]] },
+  "things": {
+    "quiet": [[["nell", "“Quiet, please. Things are being remembered.”"]]],
+    "globe": [[["nell", "It's a globe, only it's just the town. All the way round."]]],
+    "clock": [[["nell", "Every hour just says “later.”"]]],
+    "chair": [[["nell", "It's still warm. There's nobody here, and it's still warm."]]],
+    "dupes": [[["nell", "“Duplicates.” And under it, “Duplicates.”"]]],
+    "full": [[["nell", "It says it's full. It says it's sorry."]]],
+    "misc": [[["nell", "“Miscellaneous.” That's how I came in."]], [["nell", "I've never been miscellaneous before."]]]
+  },
+  "places": { "desk": "the desk. it talks", "stairs": "A", "top": "Z, and the tall cabinet", "nook": "a piano, in the wall", "door": "out" }
+}
