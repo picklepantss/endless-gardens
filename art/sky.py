@@ -25,7 +25,10 @@ SKIES = {
         bands=[(22, 60, .57, 5, '#54426a', '#b08494', .6), (6, 28, .56, 8, '#80566a', '#e8a878', .8), (-2, 10, .54, 13, '#a2685c', '#ffc884', .8)]),
     # the sea, a little before anybody is up. peach, and the tide coming in over it
     'sea': dict(az=8, stars=60, near=[(-12, '#d9a084'), (-2, '#ffdcae'), (2, '#fff0c8'), (7, '#ffdfb0'), (15, '#fbc49c'), (27, '#efac98'), (42, '#d79c9c'), (60, '#b58f9e'), (78, '#988498')], far=[(-12, '#b08c88'), (0, '#eec0a4'), (9, '#e4b0a0'), (22, '#cf9f9f'), (40, '#b392a0'), (60, '#98869a'), (78, '#837a92')],
-        bands=[(24, 60, .58, 5, '#c0949c', '#ffd8b4', .6), (10, 32, .565, 8, '#e0a898', '#ffeac4', .8), (2, 14, .56, 12, '#f0b890', '#fff6d4', .85), (-2, 6, .53, 16, '#e8ac84', '#fff0c8', .7)]) }
+        bands=[(24, 60, .58, 5, '#c0949c', '#ffd8b4', .6), (10, 32, .565, 8, '#e0a898', '#ffeac4', .8), (2, 14, .56, 12, '#f0b890', '#fff6d4', .85), (-2, 6, .53, 16, '#e8ac84', '#fff0c8', .7)]),
+    # home again, and it is morning. the same honey as the evening it started with, let down with a good deal of milk
+    'home': dict(az=98, stars=14, near=[(-12, '#d2a27c'), (-2, '#ffe6b4'), (2, '#fff4d0'), (8, '#ffe7b8'), (17, '#fbd2a4'), (28, '#ecc2a4'), (42, '#d0b8ac'), (58, '#b2aeb4'), (78, '#9ba4b4')], far=[(-12, '#a8968c'), (0, '#ecccb4'), (8, '#e0beb0'), (20, '#c8b0b0'), (36, '#aea8b2'), (56, '#989eb0'), (78, '#8b98ae')],
+        bands=[(26, 60, .60, 6, '#c4aeb0', '#ffe4c4', .5), (12, 34, .575, 8, '#e4b8a0', '#fff0cc', .75), (3, 15, .565, 12, '#f2c49a', '#fff8dc', .8), (-2, 6, .53, 16, '#e8b890', '#fff2cc', .6)]) }
 def paint(o=GARDEN):
     az = (np.arange(W) / W - .5) * 360; el = np.linspace(78, -12, H); A, E = np.meshgrid(az, el); near, far = grad(o['near'], E), grad(o['far'], E)
     t = (.5 + .5 * np.cos(np.radians(A - o['az'])))[..., None] ** 1.3; im = mix(far, near, t)

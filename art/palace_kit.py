@@ -7,6 +7,14 @@ R, RW, LZ, XS, E1 = 7.5, 7.8, -.54, -16.5, np.array([3.45, 0, 1.06])          # 
 WD, WDD = hexc('#8a5636') * 1.2, hexc('#5c3a2c') * 1.2
 lampc = lambda r, g, b: np.array([r / 1.4, g / .8, b / .3375])          # the lamp shader warms everything. this is the colour to write down for the colour one wants
 PALE, WARM, ROSY = lampc(.95, .90, 1.02), lampc(1.35, .86, .42), lampc(1.0, .30, .62)
+import setkit as _sk
+def lathe(c, prof, col, seg=16, uv=(2, 2), capA=False, capB=True, rot=None, sq=(1, 1), rfun=None):
+    """setkit's, but a profile that goes up and comes down again (a cup, a rim) keeps its rings the same way round. there the inside came out mirrored, which put a lid on it"""
+    v, f, u, k = _sk.lathe((0, 0, 0), prof, col, seg, uv, capA, capB, None, sq, rfun); v = np.array(v); f = np.array(f); n = len(prof); r = v[:n * seg].reshape(n, seg, 3); bad = np.sign(r[:, 1, 1]) != np.sign(r[0, 1, 1])
+    if bad.any():
+        r[bad, :, 1] *= -1; v[:n * seg] = r.reshape(-1, 3); a = v[f]; t = np.concatenate([a[:, [0, 1, 2]], a[:, [0, 2, 3]]])
+        if (np.cross(t[:, 0], t[:, 1]) * t[:, 2]).sum() < 0: f = f[:, ::-1]; u = np.array(u)[:, ::-1]
+    return (v if rot is None else v @ np.asarray(rot, float).T) + np.asarray(c, float), f, u, k
 
 # ------------------------------------------------------------------ stone
 def block(c, size, rot=None, col=(1, 1, 1), b=.03, jit=0., uv=.5, seed=0):
@@ -29,6 +37,9 @@ def block(c, size, rot=None, col=(1, 1, 1), b=.03, jit=0., uv=.5, seed=0):
     F = np.array(F)
     if jit: V = V + n3(V + seed * 1.7, 2.1, seed)[:, None] * V / (np.linalg.norm(V, axis=1, keepdims=True) + 1e-6) * jit
     U = uv_box(V, F, uv) + np.random.default_rng(abs(int(seed)) + 3).random(2) * 3; V = V if rot is None else V @ np.asarray(rot, float).T; return V + np.asarray(c, float), F, U, np.tile(np.asarray(col, float), (len(V), 1))
+def unseen(part, n, lim=.5):
+    """leave out the sides that look along n: into a wall, or at the floor's own feet. nobody paints the back of the scenery"""
+    nm = lambda p: np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]) + np.cross(p[:, 2] - p[:, 0], p[:, 3] - p[:, 0]); v = np.asarray(part[0], float); p = v[np.asarray(part[1])]; part = flip(part) if np.einsum('ij,ij->i', nm(p), p.mean(1) - v.mean(0)).sum() < 0 else part; v, f, u, c = part; v = np.asarray(v, float); f = np.asarray(f); m = nm(v[f]); m = m / (np.linalg.norm(m, axis=1, keepdims=True) + 1e-12); k = m @ np.asarray(n, float) < lim; ids, inv = np.unique(f[k], return_inverse=True); return v[ids], inv.reshape(-1, 4), np.asarray(u, float)[k], np.asarray(c, float)[ids]
 def flatmap(a, b):
     """a plain wall from plan point a to b: (s, z, out) -> xyz. out is to the right of somebody walking from a to b. returns the map and its length"""
     o, d, n, L = frame2(a, b); return (lambda s, z, out=0.: np.array([o[0] + d[0] * s + n[0] * out, o[1] + d[1] * s + n[1] * out, z])), L
@@ -80,11 +91,11 @@ def stones(g, pos, h, n=11, d=.30, t=.12, out=.2, col=SAND, mat='slabs', key=1.3
     for sd in (1, -1) if both else (1,):
         for i in range(n):
             a = (an[i] + an[i + 1]) / 2; k = key if i == n // 2 and n % 2 else 1.; r = w + d * k / 2 - .02; x, z = s - math.cos(a) * r, zc + math.sin(a) * r; es = e(x, z, out * sd); nn = unit(pos(x, z, out * sd + .1) - pos(x, z, out * sd)); rad = -math.cos(a) * es + math.sin(a) * UP; tan = math.sin(a) * es + math.cos(a) * UP
-            K.add(g, block(pos(x, z, out * sd), ((an[1] - an[0]) * (w + d / 2) - gap, t * q.uniform(.9, 1.25) * (1.3 if k > 1 else 1), d * k), np.stack([tan, nn, rad], 1), np.asarray(col) * q.uniform(.88, 1.12), .025, .006, .5, i + seed), mat)
+            K.add(g, unseen(block(pos(x, z, out * sd), ((an[1] - an[0]) * (w + d / 2) - gap, t * q.uniform(.9, 1.25) * (1.3 if k > 1 else 1), d * k), np.stack([tan, nn, rad], 1), np.asarray(col) * q.uniform(.88, 1.12), .025, .006, .5, i + seed), -nn), mat)
         if h['kind'] == 'arch' and jambs:
             m = max(1, int(round((zc - h['z0']) / jambs))); hz = (zc - h['z0']) / m
             for i in range(m):
-                for q_ in (-1, 1): x = s + q_ * (w + d * (.5 if i % 2 else .62) - .02); z = h['z0'] + (i + .5) * hz; es = e(x, z, out * sd); nn = unit(pos(x, z, out * sd + .1) - pos(x, z, out * sd)); K.add(g, block(pos(x, z, out * sd), (d * (1. if i % 2 else 1.24), t * q.uniform(.9, 1.2), hz - gap), np.stack([es, nn, UP], 1), np.asarray(col) * q.uniform(.88, 1.12), .025, .006, .5, i * 3 + seed), mat)
+                for q_ in (-1, 1): x = s + q_ * (w + d * (.5 if i % 2 else .62) - .02); z = h['z0'] + (i + .5) * hz; es = e(x, z, out * sd); nn = unit(pos(x, z, out * sd + .1) - pos(x, z, out * sd)); K.add(g, unseen(block(pos(x, z, out * sd), (d * (1. if i % 2 else 1.24), t * q.uniform(.9, 1.2), hz - gap), np.stack([es, nn, UP], 1), np.asarray(col) * q.uniform(.88, 1.12), .025, .006, .5, i * 3 + seed), -nn), mat)
 def moulding(g, P_, prof, col=SAND, mat='stone', closed=False, up=UP, uv=.6):
     """a cornice: a profile [(out, up)] dragged along a line. the line's right-hand side is out"""
     P_ = np.asarray(P_, float); T = np.gradient(P_, axis=0) if not closed else np.roll(P_, -1, 0) - np.roll(P_, 1, 0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.cross(T, up); N /= np.linalg.norm(N, axis=1)[:, None]; m, n = len(prof), len(P_); V = np.array([[P_[i] + N[i] * o + np.asarray(up) * z for o, z in prof] for i in range(n)]).reshape(-1, 3); F, U = [], []; ln = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(np.vstack([P_, P_[:1]]), axis=0), axis=1))]) * uv; pr = np.concatenate([[0], np.cumsum([math.dist(prof[j], prof[j + 1]) for j in range(m - 1)])]) * uv

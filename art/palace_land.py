@@ -11,7 +11,7 @@ def flags(g, x0, x1, y0, y1, z, sx, sy, keep=None, seed=0, col=SAND, t=.14, mat=
             if b - a < .16: continue
             c = np.array([(a + b) / 2, y0 + (j + .5) * sy, z - t / 2 + r.normal(0, .004)]); e = 1. if keep is None else keep(c[0], c[1])
             if e < r.random(): continue
-            K.add(g, block(c, (b - a - .014, sy - .014, t), rotm(r.normal(0, tilt), r.normal(0, tilt), 0), np.asarray(col) * r.uniform(.84, 1.12) * [1, r.uniform(.97, 1.02), r.uniform(.94, 1.04)], .018, .006, uv, int(r.integers(99))), mat)
+            K.add(g, unseen(block(c, (b - a - .014, sy - .014, t), rotm(r.normal(0, tilt), r.normal(0, tilt), 0), np.asarray(col) * r.uniform(.84, 1.12) * [1, r.uniform(.97, 1.02), r.uniform(.94, 1.04)], .018, .006, uv, int(r.integers(99))), (0, 0, -1)), mat)
 edge = lambda x, y: min(x - X0, X1 - x, y - Y0 + .0) + .35 * math.sin(x * 2.1 + y) + .3 * math.sin(y * 1.7)
 flags(f, X0, X1, Y0, Y1, LZ, 1.0, .74, lambda x, y: 1. if edge(x, y) > .42 else .35 if edge(x, y) > .1 else 0., 4)
 # what it all stands on: a bite taken out of somewhere bigger

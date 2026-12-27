@@ -8,7 +8,7 @@ export const look = {
   uTime: { value: 0 }, uWind: { value: 1 }, uSun: { value: SUN }, uFog: { value: 1 },
   uFogC: { value: [C(), C(), C(), C()] }, uFogP: { value: new THREE.Vector4() }, uSunC: { value: C() }, uRimC: { value: C() }, uLampC: { value: C() },
   uShadowMap: { value: null }, uShadowMat: { value: new THREE.Matrix4() }, uShadowOn: { value: 1 },
-  uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }, uNear: { value: 0 }
+  uDay: { value: C() }, uRings: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -99, 0)) }, uNell: { value: new THREE.Vector3() }, uNear: { value: 0 }
 };
 // What an evening is made of. A place gives only what differs from the garden's.
 export const EVENING = {
@@ -21,7 +21,7 @@ export const EVENING = {
 export function evening(o = {}) { const E = EVENING, m = (a, b) => b === null ? null : { ...a, ...(b || {}) }; return { ...E, ...o, fog: m(E.fog, o.fog), grade: m(E.grade, o.grade), sky: m(E.sky, o.sky) }; }
 // put a place's light on. k < 1 eases toward it
 export function dress(E, post, k = 1) {
-  const v = (u, a) => k >= 1 ? u.set(...a) : u.lerp(V3.set(...a), k), f = E.fog, g = E.grade; v(SUN, E.sun); SUN.normalize(); v(look.uSunC.value, E.sunC); v(look.uRimC.value, E.rimC); v(look.uLampC.value, E.lampC);
+  const v = (u, a) => k >= 1 ? u.set(...a) : u.lerp(V3.set(...a), k), f = E.fog, g = E.grade; v(SUN, E.sun); SUN.normalize(); v(look.uSunC.value, E.sunC); v(look.uRimC.value, E.rimC); v(look.uLampC.value, E.lampC); v(look.uDay.value, E.day || [0, 0, 0]);
   [f.near[0], f.near[1], f.far[0], f.far[1]].forEach((c, i) => v(look.uFogC.value[i], c)); const q = look.uFogP.value; q.x += (f.from - q.x) * k; q.y += (f.k - q.y) * k; q.z += (f.thin - q.z) * k; q.w += (f.most - q.w) * k;
   if (post) { const u = post.out.uniforms; u.uGrade.value.x += (g.exp - u.uGrade.value.x) * k; u.uGrade.value.y += (g.dark - u.uGrade.value.y) * k; u.uGrade.value.z += (g.glow - u.uGrade.value.z) * k; v(u.uLift.value, g.lift); v(u.uWarm.value, g.warm); v(u.uEdge.value, g.edge); }
 }
@@ -33,12 +33,12 @@ vec3 fogTint(vec3 dir){ float s = max(dot(normalize(dir.xz + 1e-5), normalize(uS
 vec3 applyFog(vec3 c, vec3 wp){ vec3 v = wp - cameraPosition; float d = length(v); vec3 dir = v / d; float low = exp(-max(wp.y, 0.) * uFogP.z);
   float f = 1. - exp(-max(d - uFogP.x, 0.) * uFogP.y * (.55 + .45 * low) * uFog); f = min(f, uFogP.w); return mix(c, fogTint(dir), f); }`;
 const SHADOW = /* glsl */`
-uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform float uShadowOn;
+uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform float uShadowOn; uniform vec3 uDay;          // uDay: a little more sky than there was when the light was painted
 float puppetShadow(vec3 wp, float bias){ vec4 q = uShadowMat * vec4(wp, 1.); vec3 p = q.xyz * .5 + .5; if (p.x < .01 || p.x > .99 || p.y < .01 || p.y > .99 || p.z > 1.) return 0.;
   float s = 0.; for (int i = 0; i < 5; i++) { vec2 o = i == 0 ? vec2(0.) : i == 1 ? vec2(.9, .4) : i == 2 ? vec2(-.4, .9) : i == 3 ? vec2(-.9, -.4) : vec2(.4, -.9); s += step(texture2D(uShadowMap, p.xy + o / 900.).r, p.z - bias); }
   vec2 e = smoothstep(vec2(.5), vec2(.42), abs(p.xy - .5)); return s * .2 * e.x * e.y * uShadowOn; }
 // how much of a baked light value came straight from the sun (warm) rather than the sky (cool)
-vec3 shade(vec3 light, float s){ float sunny = clamp((light.r - light.b * 1.12) * 1.5, 0., 1.); return light * mix(vec3(1.), vec3(.40, .42, .50), s * sunny); }`;
+vec3 shade(vec3 light, float s){ float sunny = clamp((light.r - light.b * 1.12) * 1.5, 0., 1.); return light * mix(vec3(1.), vec3(.40, .42, .50), s * sunny) + uDay; }`;
 
 // Painted textures, fetched the first time anything asks for one. A place's own (its signs, its ground light) are put on the shelf when Nell walks in.
 const tex = {}, waiting = new Set(); let loader = null, home = '', aniso = 4;
@@ -159,7 +159,7 @@ export function puppetMaterial(name, gain, probe, plain) {
       #endif
         vec3 a = texture2D(map, uv).rgb * vC * uGain * uTint; vec3 N = normalize(vN), V = normalize(cameraPosition - vW); if (!gl_FrontFacing) N = -N; float nl = dot(N, uSun);
         float sh = uSunny * (1. - puppetShadow(vW + N * .03, .006) * smoothstep(-.1, .3, nl)); float w = max((nl + .28) / 1.28, 0.); w *= w;
-        vec3 up = mix(vec3(.52, .30, .27), vec3(1.), N.y * .5 + .5); vec3 l = mix(uAmb, vec3(dot(uAmb, vec3(.4, .45, .15))) * vec3(1.06, 1., .90), .45) * up * 1.45 + uSunC * w * sh;
+        vec3 up = mix(vec3(.52, .30, .27), vec3(1.), N.y * .5 + .5), amb = uAmb + uDay * 2.6; vec3 l = mix(amb, vec3(dot(amb, vec3(.4, .45, .15))) * vec3(1.06, 1., .90), .45) * up * 1.45 + uSunC * w * sh;
         l += uLampC * pow(max(dot(N, V), 0.), 1.5);          // a small lamp by the camera, so that faces with their backs to the sun can still be read
         float back = max(dot(uSun.xz, -V.xz), 0.); float rim = pow(1. - max(dot(N, V), 0.), 2.6) * (.25 + 1.1 * back) * smoothstep(-.55, .35, nl); l += uRimC * rim * (.22 + .78 * sh); vec3 c = a * l;
       #ifdef PLAIN
@@ -196,9 +196,9 @@ export function puppetMaterial(name, gain, probe, plain) {
 // ---------------------------------------------------------------- sky
 export function buildSky(K) {
   const g = new THREE.Group(), add = (m, o) => { m.renderOrder = o; m.frustumCulled = false; g.add(m); return m; };
-  add(new THREE.Mesh(new THREE.SphereGeometry(700, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { sky: { value: texture(K.map) }, uTint: { value: C(...K.tint) } },
+  add(new THREE.Mesh(new THREE.SphereGeometry(700, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { sky: { value: texture(K.map) }, uTint: { value: C(...K.tint) }, uTurn: { value: K.turn || 0 } },
     vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); }`,
-    fragmentShader: `varying vec3 vD; uniform sampler2D sky; uniform vec3 uTint; void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z) / 6.28318 + .5, el = degrees(asin(d.y)); vec2 u = vec2(az, clamp((78. - el) / 90., .004, .996)); gl_FragColor = vec4(textureGrad(sky, u, vec2(.0006, 0.), vec2(0., .0012)).rgb * 1.04 * uTint, 1.); }` })), -10);
+    fragmentShader: `varying vec3 vD; uniform sampler2D sky; uniform vec3 uTint; uniform float uTurn; void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z) / 6.28318 + .5 + uTurn, el = degrees(asin(d.y)); vec2 u = vec2(az, clamp((78. - el) / 90., .004, .996)); gl_FragColor = vec4(textureGrad(sky, u, vec2(.0006, 0.), vec2(0., .0012)).rgb * 1.04 * uTint, 1.); }` })), -10);
   const flat = (w, h, az, el, map, frag, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { map: { value: map }, uTime: look.uTime }, vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * mat4(mat3(viewMatrix)) * modelMatrix * vec4(position, 1.); }`, fragmentShader: `varying vec2 vUv; uniform sampler2D map; uniform float uTime; void main(){ ${frag} }` }));
     const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el); m.position.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)).multiplyScalar(500); m.lookAt(0, 0, 0); return add(m, order); }, V = a => `vec3(${a.map(q => q.toFixed(3)).join(',')})`;
   const G = K.glow, D = K.disc; if (G) flat(G.size, G.size, G.az, G.el, null, `float r = length(vUv - .5) * 2.; float a = pow(max(1. - r, 0.), 2.2); gl_FragColor = vec4(${V(G.c)} * a * ${G.a.toFixed(3)}, a * ${G.a.toFixed(3)});`, -9).material.blending = THREE.AdditiveBlending;
