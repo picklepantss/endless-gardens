@@ -1,6 +1,12 @@
 # The Kingdom of Lost Things
 
-**Part one: the tea tray.** One corner of the Endless Gardens, an old stone maze at sundown, with a locked gate.
+It's the last Friday of summer, 1989. Nell Vale is fifteen and walking home with some photographs. Between the launderette and
+the little yellow house there is a street that wasn't there this morning, and somebody at the end of it is taking down a sign.
+
+A small adventure about getting lost on purpose. A maze that isn't a wall, a town with a hole in it, a valley that everybody
+whispers in, a palace nobody finished, and the sea. Nothing in it can hurt you and nothing is on a clock.
+
+![An old stone wall with spires at sundown, and a root-covered gate with a town showing over the top of it](docs/shots/3-please-shut-the-gate.jpg)
 
 ## Play
 
@@ -12,9 +18,8 @@ Then open <http://localhost:5173>. You need Node 18 or later, and nothing has to
 Any other static file server works too, pointed at the `game` folder. Opening `index.html` straight from disk will not work,
 because browsers block modules loaded that way.
 
-![An old stone wall with spires at sundown, and a root-covered gate with a town showing over the top of it](docs/shots/8-please-shut-the-gate.jpg)
-
-**First thing to do:** walk up the path to the gate. It's shut. Knock on things.
+**First thing to do:** walk home. You won't get there. From then on, if you don't know what to do next, look at Nell's map: she
+writes it along the bottom. And knock on things.
 
 ## Controls
 
@@ -24,16 +29,21 @@ because browsers block modules loaded that way.
 | Run | Shift | RB, RT or click the left stick | Push the pad all the way |
 | Look | Mouse | Right stick | Drag |
 | **Knock** | F or left click | X | Knock |
-| Talk, read, lift, crawl | E | A | The button that appears |
+| Talk, read, lift, sit, climb in | E | A | The button that appears |
 | Nell's map | M | Y | Map |
+| Turn the map over, once there are two | E | A | The button on it |
 | Pause | Esc | Start | Pause |
 
-If a page won't let the game hold the mouse, drag to look and click to knock. Low steps are climbed by walking into them. When you hold something, move the mouse or stick to turn it over.
+If a page won't let the game hold the mouse, drag to look and click to knock. Low steps are climbed by walking into them. When
+you hold something, move the mouse or stick to turn it over. If somebody asks Nell something, there are up to four answers: keys
+1 to 4, or up and down and E.
 
 Settings has rebindable keys, caption size and speed, sound descriptions, bolder reply rings, reduced motion, look speed and
-inversion, and volume. Nothing in the garden depends on hearing or on timing.
+inversion, volume, and how sharp the picture is (turn that down first if it's slow). Nothing depends on hearing or on timing.
 
-The game saves by itself, in this browser. **Start again** is in the pause menu, and asks first.
+The game saves by itself, in this browser. **Start again** is in the pause menu, and asks first. So is **I'm stuck**.
+
+![A yard with washing lines, a soup stall, and a street of crooked houses going up behind it](docs/shots/5-the-crooked-borough.jpg)
 
 ## Look at Nell
 
@@ -47,29 +57,31 @@ each expression and a blink. Stills are in [docs/nell](docs/nell).
 
 ```
 npm run test:rules    the route rules and the walls. No browser, a few seconds
-npm test              everything, about a minute. Needs Playwright with Chromium
+npm test              every place, played with the stick from the way in to the way out. Needs Playwright with Chromium. About ten minutes
+npm run test:whole    the whole game on one save, first street to credits
 ```
 
 ## Put it on the web
 
-`node tools/pack.mjs` makes `dist/`, the same game with its models stored as text, for hosts that won't serve `.glb` files.
+The `game` folder is the whole thing: any static host will do. `node tools/pack.mjs` makes `dist/`, the same game with its models
+stored as text, for hosts that won't serve `.glb` files.
 
 ## Rebuild the art
 
 Everything you see is made by the Python scripts in `art/`, using Blender 5.3 as a module (`pip install bpy`, Python 3.13,
-plus `numpy scipy scikit-image pillow`). There are no downloaded models and no generated images.
+plus `numpy scipy scikit-image pillow`). There are no downloaded models and no generated images. Every sound and every tune is
+made in the browser as you play.
 
 ```
 python art/nell.py out          one puppet, a few seconds. `out` is where previews go
-python art/face.py              repaint Nell's face and eyes. Their shapes are in the same file, and nell.py builds them
-python art/gardeners.py plumb out
-python art/textures.py oldstone repaint one texture, or all of them with no name
-python art/world.py             the whole garden and its light, about eight minutes. QUICK=1 for a rough one
-python art/check_winding.py game/assets/*.glb
+python art/people.py morrow out anybody else
+python art/valley.py            a whole place and its light, five to fifteen minutes. QUICK=1 for a rough one
+python art/world.py             the garden, which is older and does it its own way
+node tools/squeeze.mjs          then pack what Blender wrote, so that a phone can fetch it
 ```
 
-`node tests/portrait.mjs 1600 1464 2 out.png` photographs the preview page.
+How it's put together, and how to add to it: [docs/PLAN.md](docs/PLAN.md). Sounds: [docs/AUDIO_SLOTS.md](docs/AUDIO_SLOTS.md).
+The story from beginning to end, with everything given away: [docs/SPOILERS-the-whole-story.md](docs/SPOILERS-the-whole-story.md).
 
-More in [docs/PLAN.md](docs/PLAN.md) and [docs/AUDIO_SLOTS.md](docs/AUDIO_SLOTS.md).
-
-Fonts are Milonga, Kotta One, Reenie Beanie and, on the painted signs, Goudy Bookletter 1911 (SIL Open Font License). The renderer is Three.js (MIT). Licences are beside each.
+Fonts are Milonga, Kotta One, Reenie Beanie and, on the painted signs, Goudy Bookletter 1911 (SIL Open Font License). The renderer
+is Three.js, and the models are unpacked by meshoptimizer (both MIT). Licences are beside each.

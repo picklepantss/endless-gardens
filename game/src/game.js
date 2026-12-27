@@ -59,6 +59,7 @@ export class Game {
   closeMap() { this.ui.map.hidden = true; this.snd.play('paper'); this.resume(); }
   unstick() { const a = this.area.safe(); this.still(); this.area.reset(); this.irisTo = this.iris = 0; this.stand(a); this.pals.seat(); this.checkpoint(true); }
   settingsChanged() { this.ui.apply(); this.snd.volumes(); if (this.post.lines !== this.S.lines) { this.post.lines = this.S.lines; this.resize(); } Save.writeSettings(this.S); }
+  get handsOn() { const a = this.area; return !!(this.sight || a.turning || a.sliding || a.spying); }          // a staged piece that wants something done with the stick
   hintNow() { const h = this.hints; if (this.co) return null; if (h.move && this.state.time > 1.5) return 'move'; if (h.knock && this.armed && this.state.time > 15 && this.knock.count < 1 && this.nearSomething) return 'knock'; if (h.map > 0) return 'map'; return null; }
   learn(clue) { if (this.state.clues.includes(clue)) return false; this.state.clues.push(clue); this.checkpoint(true); return true; }
 
@@ -128,6 +129,7 @@ export class Game {
     for (let i = 0; i < this.tasks.length; i++) { const q = this.tasks[i]; q.t -= dt; if (q.t <= 0) { this.tasks.splice(i--, 1); q.f(); } }
     if (this.choice && live) this.asking(I);
     // hands
+    if (I.take('tap')) this.talk.skip();
     if (live) { const wants = I.move.mag > .3; if (I.take('knock') && !this.co && !this.going) this.knock.start(); this.action = this.findAction(); if (this.sight && (I.take('act') || I.take('back2'))) this.sight.quit = 1; if (I.take('act')) { if (this.action && !this.talk.busy) this.action.go(); else if (this.action && this.action.g === undefined) this.action.go(); else if (!this.talk.skip() && this.action) this.action.go(); } this.knock.update(dt, wants); if (this.co) { const r = this.co.next(dt); if (r.done) { this.co = null; if (pl.mode === 'script' && !this.going) pl.mode = 'free'; } } } else this.action = null;
     n.mood = this.mood(dt); pl.update(dt, I.move, this.cam.yaw, live && !this.co && !this.knock.busy && !this.going); if (pl.mode === 'script') pl.speed = pl.scriptSpeed || 0;
     n.b.head.getWorldPosition(this.nellHead); this.nellHead.y += .1; this.nellShadow.copy(pl.p).addScaledVector(SUN, -1.35); this.nellShadow.y = pl.p.y; A.probe.apply(this.nProbe, pl.p.x, pl.p.z, 1 - Math.exp(-dt * 7), pl.p.y - this.w.ground(pl.p.x, pl.p.z) > .7 ? 1 : 0); if (this.crawling && (pl.mode === 'crawl' || this.poke)) this.nProbe.amb.value.lerp(DIM, .5);
