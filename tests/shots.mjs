@@ -13,7 +13,7 @@ const SHOTS = [
   { n: '7-the-valley-of-bells', area: 'valley', flags: { ...TOWN, bo_road: 1, va_in: 1 }, clues: ['registry'], pal: 'brindle', nell: [5.2, 5.4, 1.75], run: 2, view: [-1.2, 4.15, 8.0, 26, 2.6, -2.5, 50] },
   { n: '8-number-nine', area: 'tram', at: 'valley', flags: { ...TOWN, va_in: 1, tr_in: 1, morrow: 1, nine: 1, thimble: 1 }, clues: ['registry'], run: 4, js: 'G.area.title(1/60, G.c3)' },
   { n: '9-nobody-finished-it', area: 'palace', flags: { ...TOWN, va_in: 1, morrow: 1, nine: 1, thimble: 1, faces: 1, pa_in: 1 }, clues: ['registry'], pal: 'pell', nell: [1.6, 15.2, PI + .2], run: 2, view: [4.4, .75, 17.2, -1.2, 2.9, 8.6, 50] },
-  { n: '10-something-for-the-fire', area: 'sea', flags: { ...TOWN, morrow: 1, nine: 1, thimble: 1, faces: 1, pa_in: 1, se_in: 1 }, clues: ['registry', 'notice'], nell: [-6.6, 11.6, -PI + .9], run: 3, view: [-3.9, 2.2, 14.4, -11.6, 1.75, 7.2, 52] }
+  { n: '10-something-for-the-fire', area: 'sea', flags: { ...TOWN, morrow: 1, nine: 1, thimble: 1, faces: 1, pa_in: 1, se_in: 1 }, clues: ['registry', 'notice'], nell: [-5.75, 8.9, .15], run: 3, view: [-3.0, 1.7, 5.2, -6.9, 2.75, 16, 54] }
 ];
 for (const q of SHOTS) { const num = q.n.split('-')[0]; if (want.length && !want.includes(num) && !want.includes(q.n)) continue;
   const s = await stage({ w: W, h: H, dpr: process.env.SIZE ? 1 : 2, area: q.area, settings: { mute: true } });

@@ -1,0 +1,13 @@
+// Somebody a long way from the exchange. Every painting takes a second and a half longer than everything else, and still
+// nobody may see a place before it has all arrived: no black sky, no blank walls.   node tests/slow.mjs [place ...]
+import { stage } from './stage.mjs';
+// and with each of them a friend, as if she had just pressed Continue
+const PALS = { garden: 'pell', maze: 'pell', borough: 'brindle', archive: 'pell', valley: 'brindle', tram: 'morrow', palace: 'brindle', sea: 'morrow' }, LATE = +(process.env.LATE || 1500), ids = process.argv.slice(2).length ? process.argv.slice(2) : ['shop', 'garden', 'maze', 'borough', 'archive', 'valley', 'tram', 'palace', 'sea', 'home', 'street'], s = await stage({ w: 320, h: 180, area: 'shop', settings: { mute: true, lines: 480 } }); let bad = 0;
+await s.p.route('**/*.webp', async r => { await new Promise(q => setTimeout(q, LATE)); await r.continue().catch(() => { }); });
+await s.ev(`window.BARE = () => { const out = new Set(), see = o => { if (!o.visible) return; for (const m of [].concat(o.material || [])) for (const v of [m.map, ...Object.values(m.uniforms || {}).map(u => u?.value)]) if (v?.isTexture && !v.isRenderTargetTexture && !v.isDataTexture && !(v.image?.width > 0)) out.add((o.name || o.parent?.name || o.type) + ' (' + (m.name || Object.keys(m.uniforms || {}).find(k => m.uniforms[k]?.value === v) || 'map') + ')'); for (const c of o.children) see(c); }; const seek = (o, n) => { if (!o || typeof o !== 'object' || n > 3) return; if (o.isObject3D) return see(o); for (const v of Object.values(o)) if (v?.isObject3D) see(v); }; seek(G.sky, 0); see(G.scene); return [...out]; }; 0`);
+for (const id of ids) {
+  await s.ev(`window.UP = 0; window.OOPS = null; (async () => { G.state.flags = { ...G.state.flags, thimble: 1 }; G.state.pal = ${JSON.stringify(PALS[id] || null)}; if (G.area?.id === '${id}') { G.kept.length = 0; } G.mode = 'away'; await G.raise('${id}'); G.mode = 'play'; G.settleIn(); G.pals.seat(); window.BLANK = BARE(); G.render(); window.UP = 1; })().catch(e => { window.OOPS = e.message; }); 0`);
+  let n = 0; while (!(await s.ev('window.UP || window.OOPS')) && n++ < 600) await new Promise(r => setTimeout(r, 100)); const oops = await s.ev('window.OOPS'), blank = await s.ev('window.BLANK || []');
+  if (oops || n >= 600 || blank.length) { bad++; console.log(`FAIL ${id}: ${oops || (n >= 600 ? 'never arrived' : 'seen before it had arrived: ' + blank.slice(0, 6).join(', '))}`); } else console.log(`ok   ${id}: all there before anybody looked`);
+}
+if (s.errors.length) { bad++; console.log(s.errors.slice(0, 3).join('\n')); } await s.close(); process.exit(bad ? 1 : 0);

@@ -151,9 +151,10 @@ def timber(g, pos, L, z0, z1, col, seed=0, out=.13, posts=None, braces=True, w=.
         if braces and i < len(xs) - 1 and q.random() < .55:
             m, e = (x + xs[i + 1]) / 2, xs[i + 1]
             if not any(h[0] < e and h[1] > x for h in holes): (B(x + .05, z0 + .1, e - .05, z1 - .1, w * .8) if q.random() < .5 else B(x + .05, z1 - .1, e - .05, z0 + .1, w * .8))
-def crooked(name, a, b, depth, floors, seed=0, wallc=None, mat='plaster', timberc=None, jetty=.22, lean=None, roofc=None, rh=None, gable=True, windows=None, doorat=None, doorname=None, doorc=None, shop=None, lit=.75, chim=True, solid=True, back=False, first=2.5, storey=2.15, sides=True, grp='st_house', cell=.8, shutters=.5, roofed=True, stone=.0):
+def crooked(name, a, b, depth, floors, seed=0, wallc=None, mat='plaster', timberc=None, jetty=.22, lean=None, roofc=None, rh=None, gable=True, windows=None, doorat=None, doorname=None, doorc=None, shop=None, lit=.75, chim=True, solid=True, back=False, first=2.5, storey=2.15, sides=True, grp='st_house', cell=.8, shutters=.5, roofed=True, stone=.0, flank=None):
     """a house on a street. its front runs from a to b, seen from the right-hand side of a->b; it is `depth` deep and `floors` high, and it has settled.
-    windows: {floor: [(s, w, h[, index])]}; doorat: s of the door centre. Returns {floor: pos}"""
+    windows: {floor: [(s, w, h[, index])]}; doorat: s of the door centre.
+    flank: {side: {floor: [(s, w, h[, lit])]}} for a side that people will see: beams, and windows (side 0 is a's end, measured from the back; 1 is b's, from the front). Returns {floor: pos}"""
     q = np.random.default_rng(seed + 300); o, d, n, L = frame2(a, b); g = K.group(grp); wc = np.asarray(wallc if wallc is not None else [CREAM, hexc('#d9b380'), hexc('#d99a78'), hexc('#c9b48a'), hexc('#c98f6a'), hexc('#b7b08a')][q.integers(6)], float) * q.uniform(.92, 1.08); tc = np.asarray(timberc if timberc is not None else [hexc('#5a3f2c'), hexc('#6b4a34'), hexc('#4a3a2e')][q.integers(3)], float)
     ln = (q.normal(0, .020), q.normal(0, .018)) if lean is None else lean; out = {}; z = 0.; ox = 0.; sh = 0.
     for f in range(floors):
@@ -166,7 +167,13 @@ def crooked(name, a, b, depth, floors, seed=0, wallc=None, mat='plaster', timber
         mt = 'oldstone' if (f == 0 and q.random() < stone) else mat; pc = np.array([1., .95, .86]) if mt == 'oldstone' else wc * (1 if f else .94); pos = pierced(g, A0, B0, z, z + h, hs, .26, (mt, mt), (pc, pc), (.36 if mt == 'oldstone' else .5,) * 2, cell, solid=False, seed=int(q.integers(99)), lean=ln, only=1, top=False, wob=.03); out[f] = pos
         Dp = depth + ox
         for sd, (Aq, Bq) in enumerate(((o + d * (sh - ex * f) - n * depth, A0), (B0, o + d * (sh + L + ex * f) - n * depth))):
-            if sides: pierced(g, Aq, Bq, z, z + h, (), .26, (mt, mt), (pc * .97,) * 2, (.36 if mt == 'oldstone' else .5,) * 2, max(cell, 1.), solid=False, seed=int(q.integers(99)), only=1, top=False, wob=.03, lean=(ln[1] * (-1 if sd == 0 else 1), ln[0] * (1 if sd == 0 else -1)))
+            if not sides: continue
+            fw = (flank or {}).get(sd, {}).get(f); hq = [(w_[0] - w_[1] / 2, w_[0] + w_[1] / 2, z + h * .54 - w_[2] / 2, z + h * .54 + w_[2] / 2, 'window') for w_ in fw or ()]; sq = f * 7 + sd * 3 + seed
+            ps = pierced(g, Aq, Bq, z, z + h, hq, .26, (mt, mt), (pc * .97,) * 2, (.36 if mt == 'oldstone' else .5,) * 2, max(cell, 1.), solid=False, seed=int(q.integers(99)), only=1, top=False, wob=.03, lean=(ln[1] * (-1 if sd == 0 else 1), ln[0] * (1 if sd == 0 else -1)))
+            if fw is not None:
+                timber(g, ps, float(np.linalg.norm(Bq - Aq)), z, z + h, tc, sq, holes=hq); qf = np.random.default_rng(sq)
+                for w_, (s0, s1, h0, h1, _) in zip(fw, hq): on = len(w_) < 4 or w_[3]; pane(g, ps, s0, s1, h0, h1, tc * 1.15, (2, 2), np.array([1.35, .92, .50]) * qf.uniform(.8, 1.15) if on else None, out=.10, curtain=[ROSE, hexc('#b9a05c'), hexc('#d98a55'), TEAL, CREAM][qf.integers(5)] if on else None); casing(g, ps, s0, s1, h0, h1, tc, .09, (1,), .28, sill=True, hood=True)
+            if f and ex * f > .01: so = d * (-1 if sd == 0 else 1); K.add(g, facing(quad([[*(Aq - so * (ex + .16)), z], [*(Bq - so * (ex + .16)), z], [*(Bq + so * .13), z], [*(Aq + so * .13), z]], tc * .7), (0, 0, -1)), 'wood')      # its feet, or the sky shows between the floors
         if back: pierced(g, o + d * (sh + L + ex * f) - n * depth, o + d * (sh - ex * f) - n * depth, z, z + h, (), .26, (mt, mt), (pc * .95,) * 2, (.5, .5), 1.1, solid=False, seed=3, only=1, top=False)
         if f and j > .05: K.add(g, facing(quad([[*(A0 - n * (j + .1)), z + .0], [*(B0 - n * (j + .1)), z + .0], [*(B0 + n * .13), z + .0], [*(A0 + n * .13), z + .0]], tc * .7), (0, 0, -1)), 'wood'); [K.add(g, plank([*(A0 + d * x - n * (j + .05)), z - .06], [*(A0 + d * x + n * .17), z - .06], .12, .13, UP, tc), 'wood') for x in np.arange(.15, Lf, .62)]
         if mt != 'oldstone' and mat == 'plaster': timber(g, pos, Lf, z, z + h, tc, int(q.integers(99)), holes=hs)

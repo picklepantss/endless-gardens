@@ -1,7 +1,7 @@
 // The engine: walking, knocking, looking, talking, remembering, and getting from one place to the next.
 // What is in a place, that place knows (area.js, areas/). The rule of the kingdom lives in routes.js. The words live in data/words/.
 import * as THREE from 'three';
-import { look, SUN, PuppetShadow, Post, dress, textures } from './look.js';
+import { look, SUN, PuppetShadow, Post, dress, textures, texturesReady } from './look.js';
 import { Cam, damp, wrap } from './camera.js'; import { Nell } from './nell.js'; import { Player } from './player.js';
 import { Routes } from './routes.js'; import { Save, fresh, sound } from './save.js'; import { Talk } from './talk.js'; import { Sound } from './audio.js'; import { Fx } from './fx.js';
 import { Knocker } from './knock.js'; import { Inspect } from './inspect.js'; import { dressPuppet } from './assets.js'; import { shade } from './fuse.js'; import { Input } from './input.js'; import { UI } from './ui.js';
@@ -27,7 +27,7 @@ export class Game {
   // ------------------------------------------------------------ from one place to another
   // fetch a set (or find it still standing) and put it up. nothing here decides where she stands
   async raise(id) {
-    let a = this.kept.find(q => q.id === id); if (!a) { const M = await PLACES[id](), A = await this.assets.place(M.def); a = new M.default(this, A, M.def); a.build(); a.sewDoors(); } for (const n of this.pals.cast()) a.A.cast[n] ||= await this.assets.person(n); await a.more?.(this.assets);          // anything that has turned up since the set was built
+    let a = this.kept.find(q => q.id === id); if (!a) { const M = await PLACES[id](), A = await this.assets.place(M.def); a = new M.default(this, A, M.def); a.build(); a.sewDoors(); } for (const n of this.pals.cast()) a.A.cast[n] ||= await this.assets.person(n); await a.more?.(this.assets); await texturesReady();          // anything that has turned up since the set was built, and its paint. nobody opens their eyes under half a sky
     if (this.area) { this.area.leave(); this.scene.remove(this.area.root); } this.kept = [a, ...this.kept.filter(q => q !== a)]; while (this.kept.length > KEEP) this.kept.pop().free();
     this.area = a; Object.assign(textures, a.A.own); this.scene.add(a.root); this.pl.w = this.cam.w = a.w; this.words = { ...this.data.words, ...a.words }; dress(a.look, this.post); this.fx.place(a.L, a.look); this.snd.scene?.(a.def.sound || id); this.cam.lens = a.def.cam || {}; this.cam.want = a.def.cam?.dist || 3.7; this.resize(); return a;
   }

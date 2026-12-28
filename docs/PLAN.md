@@ -28,7 +28,7 @@ downloaded models and no generated images: only shapes, noise, light and brush f
 | `area.js` | What a place is, with sensible defaults |
 | `areas/*.js` | One file per place: who lives there, what can be done, what happens. `areas/index.js` is the list |
 | `routes.js` | The rule about knocking. Dormant → heard → joined. No drawing; tested on its own |
-| `knock.js`, `player.js`, `collide.js` | Aiming and the swing; walking, climbing, crawling; what's solid |
+| `knock.js`, `player.js`, `collide.js` | Aiming and the swing; walking, climbing, crawling; what's solid, and what only the camera has to go round (`veil`: shutters, washing, signs) |
 | `nell.js`, `actor.js`, `puppetry.js`, `seat.js` | Live posing: planted feet, swinging coat, eyes before heads, sitting down |
 | `friends.js`, `pocket.js` | Whoever is walking with her, and whoever lives in her coat |
 | `bottles.js`, `nine.js`, `glow.js`, `windows.js`, `wild.js` | Things that turn up in more than one place |
@@ -81,7 +81,8 @@ what a player does (go there, answer the second thing, put it back) and never re
 knocks at everything, several times over, with the sound on. It finds what a story forgets: a bench that nobody has sat on.
 `tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
 garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
-`tests/film.mjs` and `tests/peek.mjs` take pictures. `tests/doorway.mjs` takes the one that hangs inside the archive's front door.
+`tests/slow.mjs` lives a long way from the exchange: every painting arrives late, and still nobody may see a place before all of it is there.
+`tests/film.mjs` and `tests/peek.mjs` take pictures; `tests/shots.mjs` takes the ones in `docs/shots`. `tests/doorway.mjs` takes the one that hangs inside the archive's front door.
 
 They run in Chromium without a graphics card, with the test turning the handle, so they say nothing about how fast it is on
 a real phone.
