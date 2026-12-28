@@ -14,6 +14,7 @@
  "answer": "Two slow, three quick. You could keep it in a matchbox.",
  "replies": [[["ladle", "Come in, dear, it's open!"], ["nell", "I won't fit."], ["docket", "You did last night."]], [["tack", "Nobody's lost! We've CHECKED!"]], [["pike", "Steady on. You'll have the soup over."]], [["ladle", "There's always one bowl too many, dear. Come after school."]], [["haul", "I'm in the bath!"]]],
  "things": {
+  "gate": [[["nell", "“No through road.”"], ["nell", "That's what you think."]], [["nell", "The scarecrow's got both his mittens on."]]],
   "nameplate": [[["nell", "“Lantern Row.”"], ["nell", "The postman's going to want a word about this."]]],
   "closed": [[["nell", "“Closed. Everything has gone home.”"]], [["nell", "Nearly everything."]]],
   "posters": [[["nell", "“FOUND. Ginger cat. He says he was never lost.”"]], [["nell", "“FOUND. The other mitten. They've met.”"]], [["nell", "“FOUND. Page 112. Please don't tell me how it ends.”"]], [["nell", "Cat, mitten, place in a book. That's everybody."]]],

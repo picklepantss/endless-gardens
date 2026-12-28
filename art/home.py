@@ -13,7 +13,7 @@ G_, RE_, KO_, MI_, PAPER, INKY = 'goudy-bookletter-1911', 'reenie-beanie', 'kott
 # the hour. the sun is on the other side, lower and paler, and the sky has been rinsed
 say("P.name = 'street'", "P.name = 'home'"); say("P.tosun = sunfrom(-117, 19); P.sun = ((1, .77, .47), 5.0, .03); P.fill = ((-.5, .62, -.6), (1, .88, .74), 1.15, 1.5); P.env = 'w_street'; P.envk = 2.0; P.least = (.19, .165, .135)",
     "P.tosun = sunfrom(115, 16); P.sun = ((1, .86, .66), 4.5, .035); P.fill = ((.5, .62, -.6), (.98, .91, .88), 1.2, 1.5); P.env = 'w_home'; P.envk = 2.0; P.least = (.195, .178, .160)")
-say("lit=.55", "lit=.22"); say("lit=.6,", "lit=.22,"); say("light(x, 1.5, 2.75, 85, (1, .84, .58), .3)", "light(x, 1.5, 2.75, 55, (1, .82, .55), .3)")
+say("MIT = (1,)", "MIT = (-1, 1)"); say("lit=.55", "lit=.22"); say("lit=.6,", "lit=.22,"); say("light(x, 1.5, 2.75, 85, (1, .84, .58), .3)", "light(x, 1.5, 2.75, 55, (1, .82, .55), .3)")
 # the notices have been answered, the shop has shut, the paper has come
 say("signs.atlas('street', [", """signs.atlas('home', [('dairy', 420, 90, '#f0dfb8', '#a13a2c', ('TUPPER’S DAIRY', G, 44)), ('dairy2', 420, 60, '#a13a2c', '#f0dfb8', ('up before you are', RE, 44), dict(border=False)), ('clock', 260, 260, '#f0dfb8', '#3a2a38', [('XII', G, 34), ('IX         III', G, 34), ('VI', G, 34)], dict(border=False, gap=36)), ('stop14', 210, 92, '#2f5f5c', '#f0dfb8', ('No. 14', MI, 52)), """)
 say("[('LOST', G, 52), ('one grey cat', RE, 46), ('answers to nobody', RE, 36), ('(it isn’t his name.\\nhe just doesn’t)', RE, 28)]", "[('FOUND', G, 52), ('one ginger cat', RE, 46), ('he says he was', RE, 38), ('never lost', RE, 38)]")

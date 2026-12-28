@@ -77,9 +77,11 @@ says), `data/words/all.json` (what isn't said in any one place), `data/audio.jso
 `tests/walk.mjs` plays a place with the stick, the talk button and the knocker, using the script in `tests/walks`. `THUMB=1` plays
 the same script on a phone with real touches (`tests/thumb.mjs`), and `PAD=1` on a gamepad (`tests/pad.mjs`). So a script asks for
 what a player does (go there, answer the second thing, put it back) and never reaches into the game to do it.
+`tests/nosy.mjs` starts where each of those scripts starts, and then does everything there is a button for, talks to everybody and
+knocks at everything, several times over, with the sound on. It finds what a story forgets: a bench that nobody has sat on.
 `tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
 garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
-`tests/film.mjs` and `tests/peek.mjs` take pictures.
+`tests/film.mjs` and `tests/peek.mjs` take pictures. `tests/doorway.mjs` takes the one that hangs inside the archive's front door.
 
 They run in Chromium without a graphics card, with the test turning the handle, so they say nothing about how fast it is on
 a real phone.

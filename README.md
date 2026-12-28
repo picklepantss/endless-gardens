@@ -58,7 +58,8 @@ each expression and a blink. Stills are in [docs/nell](docs/nell).
 ```
 npm run test:rules    the route rules and the walls. No browser, a few seconds
 npm test              every place, from the way in to the way out, four times: at the keyboard, on a gamepad, and by thumb on a
-                      phone held upright and sideways. Needs Playwright with Chromium
+                      phone held upright and sideways. Then once more by somebody nosy, who tries everything there is a
+                      button for and knocks at the rest. Needs Playwright with Chromium
 npm run test:whole    the whole game on one save, first street to credits. THUMB=1 plays it on a phone,
                       PAD=1 on a gamepad
 ```

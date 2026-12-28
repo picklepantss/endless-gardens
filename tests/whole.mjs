@@ -9,7 +9,7 @@ const LINKS = {
   'down to the sea': async ({ ok, path, until, act, face }) => { await until('!G.co && !G.talk.busy', 20); await ok('round the desk the other way', path([[4.3, 2.6], [1.0, 4.4], [-2.4, 2.8], [-2.1, .3], [-1.5, 0]], { near: .3 })); await face(0, 0); await ok('it goes down', act('go down')); await ok('to the pier', until('G.area?.id === "sea"', 60)); }
 };
 const ROAD = ['street', 'shop', 'garden', 'garden2', 'maze', 'borough', 'archive', 'borough-road', 'valley', 'borough-call', 'to the valley again', 'valley2', 'tram', 'palace', 'palace-up', 'sea', 'up from the sea', 'borough-plan', 'down to the sea', 'sea2', 'borough-home', 'home'];
-const s = await stage({ ...(PHONE ? { w: PHONE[0], h: PHONE[1], phone: true } : { w: 240, h: 136 }), area: null, settings: { mute: true, lines: 240 } }); let n = 0, bad = 0; const t0 = Date.now();
+const s = await stage({ ...(PHONE ? { w: PHONE[0], h: PHONE[1], phone: true } : { w: 240, h: 136 }), area: null, settings: { mute: !process.env.SOUND, lines: 240 } }); let n = 0, bad = 0; const t0 = Date.now();
 const goIn = async () => { await s.ev(HELP + ';0'); if (PHONE) { await s.ev(MORE); await s.p.locator('#title .menu button').first().tap(); } else if (PAD) { await s.ev(KNOBS); await s.ev(`W.menu('go (back )?in')`); } else await s.ev(`document.querySelector('#title .menu button').click(); 0`); for (let i = 0; !(await s.ev(`G.mode === 'play' && !!G.area`)); i++) { if (s.errors.length || i > 600) throw new Error('could not go in: ' + (s.errors[0] || 'nothing happened')); await new Promise(r => setTimeout(r, 100)); } };
 try {
   if (from && keep) { await s.ev(`localStorage.setItem('lost-things.save.2', ${JSON.stringify(fs.readFileSync(keep, 'utf8'))}); 0`); await s.open(); } await goIn();

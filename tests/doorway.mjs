@@ -1,0 +1,8 @@
+// what there is to see of the archive from its own doorstep, for hanging behind the doors in the town. node tests/doorway.mjs [game/assets/tex/archive_in.webp]
+import fs from 'fs'; import { stage } from './stage.mjs';
+const out = process.argv[2] || 'game/assets/tex/archive_in.webp', s = await stage({ w: 1024, h: 1024, area: 'archive', settings: { mute: true, lines: 1080 } });
+await s.ev(`G.play(false).then(async () => { Object.assign(G.state.flags, { knocker: 1, gap: 1, linen: 1, bo_in: 1, bo_open: 1, bo_gap: 1, registry: 1 }); await G.raise('archive'); G.settleIn(); G.pals.seat(); G.iris = G.irisTo = 0; window.OK = 1; }); 0`); for (let i = 0; !(await s.ev('!!window.OK')) && i < 300; i++) await new Promise(r => setTimeout(r, 100));
+await s.ev(`(() => { G.talk.stop(); G.co = null; G.pl.mode = 'free'; G.ui.hud.style.opacity = 0; T.run(1); const V = G.c3.position.constructor; G.shot(new V(6.75, 2.2, 0), new V(3, 2.2, 0), 1, { keep: 1 }); T.run(.4); G.nell.root.visible = false; G.c3.fov = 90; G.c3.updateProjectionMatrix(); G.render(); })()`);
+const png = out + '.png'; await s.shot(png); const b64 = fs.readFileSync(png).toString('base64'); fs.unlinkSync(png);
+const url = await s.ev(`new Promise(r => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 768; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, 768, 768); r(c.toDataURL('image/webp', .82)); }; im.src = 'data:image/png;base64,${b64}'; })`);
+fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64')); console.log(out, (fs.statSync(out).size / 1024 | 0) + ' KB'); if (s.errors.length) console.log(s.errors.slice(0, 2)); await s.close();
