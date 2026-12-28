@@ -11,7 +11,7 @@ export class Biro {
   at(x, z) { return [this.X(x), this.Y(z)]; }
   line(pts, w = 3, c = INK, j = 2.4) { const x = this.x; x.strokeStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; for (let k = 0; k < 2; k++) { x.globalAlpha = k ? .35 : .9; x.beginPath(); pts.forEach(([a, b], i) => { const p = [a + this.wob(j * (k + 1)), b + this.wob(j * (k + 1))]; i ? x.lineTo(...p) : x.moveTo(...p); }); x.stroke(); } x.globalAlpha = 1; }
   ink(pts, w, c, j) { this.line(pts.map(p => this.at(...p)), w, c, j); }          // the same, in metres
-  text(s, a, b, z = 44, c = INK, r = -.03) { const x = this.x; x.save(); x.translate(a, b); x.rotate(r); x.font = `${z}px "Reenie Beanie", cursive`; x.fillStyle = c; x.fillText(s, 0, 0); x.restore(); }
+  text(s, a, b, z = 44, c = INK, r = -.03) { const x = this.x; s = s.replace(/'/g, '’'); x.save(); x.translate(a, b); x.rotate(r); x.font = `${z}px "Reenie Beanie", cursive`; x.fillStyle = c; x.fillText(s, 0, 0); x.restore(); }
   label(s, x, z, size, c, r) { this.text(s, this.X(x), this.Y(z), size, c, r); }
   oval(a, b, r = 15, c = '#8f5a1c') { const o = []; for (let i = 0; i <= 14; i++) o.push([a + Math.cos(i / 14 * 6.4) * r * .74, b + Math.sin(i / 14 * 6.4) * r]); this.line(o, 3, c, 1.4); this.line([[a, b - r * .5], [a + 2, b + r * .1]], 2.4, c, 1); this.line([[a - 3, b + r * .1], [a + 4, b + r * .3], [a, b + r * .55], [a - 4, b + r * .3], [a - 3, b + r * .1]], 2, c, 1); }
   // solid things, scribbled in. pick(c) says which colliders she knows about

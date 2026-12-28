@@ -25,8 +25,8 @@ writes it along the bottom. And knock on things.
 
 | | Keyboard and mouse | Gamepad | Touch |
 | --- | --- | --- | --- |
-| Walk | W A S D or arrows | Left stick | Left pad |
-| Run | Shift | RB, RT or click the left stick | Push the pad all the way |
+| Walk | W A S D or arrows | Left stick | Push the ring |
+| Run | Shift | RB, RT or click the left stick | Push it all the way |
 | Look | Mouse | Right stick | Drag |
 | **Knock** | F or left click | X | Knock |
 | Talk, read, lift, sit, climb in | E | A | The button that appears |
@@ -57,8 +57,9 @@ each expression and a blink. Stills are in [docs/nell](docs/nell).
 
 ```
 npm run test:rules    the route rules and the walls. No browser, a few seconds
-npm test              every place, played with the stick from the way in to the way out. Needs Playwright with Chromium. About ten minutes
-npm run test:whole    the whole game on one save, first street to credits
+npm test              every place, from the way in to the way out, three times: with a stick, and with a thumb on a phone held
+                      upright and sideways. Needs Playwright with Chromium
+npm run test:whole    the whole game on one save, first street to credits. THUMB=1 plays it on a phone
 ```
 
 ## Put it on the web

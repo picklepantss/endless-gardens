@@ -4,14 +4,16 @@ import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/meshopt_decoder.js';
 import * as SK from '../vendor/utils/SkeletonUtils.js';
 import { openTextures, fetchTexture, texturesReady, textures, setMaterial, groundMaterial, shadeMaterial, waterMaterial, puppetMaterial } from './look.js';
-const BASE = new URL('../assets/', import.meta.url).href, WORDS = new URL('../data/words/', import.meta.url).href, bare = n => n.replace(/\.\d+$/, '');
+MeshoptDecoder.ready?.catch(() => { }); const BASE = new URL('../assets/', import.meta.url).href, WORDS = new URL('../data/words/', import.meta.url).href, bare = n => n.replace(/\.\d+$/, '');
 export class Assets {
-  constructor(renderer) { openTextures(renderer, BASE); this.gl = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.people = {}; this.todo = 0; this.done = 0; this.onProgress = null; }
+  constructor(renderer) { openTextures(renderer, BASE); this.gl = new GLTFLoader(); this.ready = this.unpacker().then(d => this.gl.setMeshoptDecoder(d)); this.people = {}; this.todo = 0; this.done = 0; this.onProgress = null; }
+  // the models are unpacked by a little WebAssembly. where a page isn't allowed any, the long way round
+  async unpacker() { try { await MeshoptDecoder.ready; if (MeshoptDecoder.supported) return MeshoptDecoder; } catch { } return (await import('../vendor/meshopt_decoder_reference.js')).MeshoptDecoder; }
   async track(p) { this.todo++; try { return await p; } finally { this.done++; this.onProgress?.(this.done / this.todo); } }
   async get(u) { const q = await fetch(u); if (!q.ok) throw new Error(u); return q; }
   json(u) { return this.track(this.get(u).then(q => q.json())); }
   // tools/pack.mjs can turn the models into text, for hosts that won't hand out .glb files
-  glb(n) { const pack = !!document.documentElement.dataset.pack; return this.track(this.get(BASE + n + (pack ? '.glb.txt' : '.glb')).then(async q => { let b; if (pack) { const t = atob(await q.text()), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); b = a.buffer; } else b = await q.arrayBuffer(); return this.gl.parseAsync(b, BASE); })); }
+  glb(n) { const pack = !!document.documentElement.dataset.pack; return this.track(this.get(BASE + n + (pack ? '.glb.txt' : '.glb')).then(async q => { let b; if (pack) { const t = atob(await q.text()), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); b = a.buffer; } else b = await q.arrayBuffer(); await this.ready; return this.gl.parseAsync(b, BASE); })); }
   person(n) { return this.people[n] ||= this.glb('people/' + n).then(g => g.scene); }
   async core() { this.gain = await this.json(BASE + 'people/gain.json'); const [nell, knocker, keep] = await Promise.all([this.person('nell'), this.person('knocker'), this.person('keepsakes')]); return { nell, knocker, keep }; }
   // one place: its set, its plan, its words, and everybody who lives there

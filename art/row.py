@@ -236,7 +236,7 @@ def _stop(R, z, solid, tram=None):
     q_ = X(0, -hd - .75); at('row_stop', q_[0], q_[1], R.bearing, z=z)
 
 def rails(R, s0, s1, t=4.9, z=0., g='st_rails', gauge=.94, col=None):
-    """set in the street, and polished by the memory of the thing"""
+    """set in the street, and polished by the memory of the thing. z: above the street, which R.W already knows the height of"""
     c = SILVER * .9 if col is None else col
     for y in (-gauge / 2, gauge / 2):
         K.add(g, plank(R.W(s0, t + y, z + .012), R.W(s1, t + y, z + .012), .065, .05, UP, c, n=max(2, int(abs(s1 - s0) / 1.2))), 'metal'); K.add(g, plank(R.W(s0, t + y * .86, z + .002), R.W(s1, t + y * .86, z + .002), .05, .03, UP, SOOT, n=max(2, int(abs(s1 - s0) / 1.2))), 'metal')

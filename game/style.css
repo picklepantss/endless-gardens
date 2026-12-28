@@ -86,12 +86,19 @@ kbd{font:inherit;font-size:.82em;display:inline-block;min-width:1.65em;text-alig
 .round[hidden]{display:none}
 #stick,.round{transition:opacity .25s}
 .staged #stick,.staged .round{opacity:0;pointer-events:none;transition:opacity .5s .35s}          /* somebody else's turn: the ring and the buttons get out of the way */
-.small{position:absolute;top:14px;right:14px;display:flex;gap:18px;pointer-events:auto;font-size:18px;text-shadow:0 1px 6px #2a1408}
-.small button{padding:10px 4px}
+.small{position:absolute;top:12px;right:12px;display:flex;gap:8px;pointer-events:auto;font-size:18px;text-shadow:0 1px 6px #2a1408}
+.small button{padding:8px 13px 10px;background:rgba(44,23,11,.46);border-radius:1.1em 1.3em 1em 1.2em}
 #inspx{pointer-events:auto;font-size:20px;padding:10px 22px 12px;background:rgba(109,106,44,.88);border-radius:1.4em 1.2em 1.5em 1.1em}
 #inspx[hidden]{display:none}
-.touch #pencil{top:62px;max-width:min(13em,84vw)}
-.touch #hint{left:max(20px,3.4vw);bottom:auto;top:min(190px,44vh);max-width:17em}
+.touch #hud{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:62px max(20px,3.4vw) 0}
+.touch #pencil,.touch #hint{position:static}
+.touch #pencil{max-width:min(13em,84vw)}
+.touch #hint{max-width:17em;padding:.5em .9em .6em;background:rgba(44,23,11,.62);border-radius:1.1em 1.4em 1em 1.3em}
+.touch #ask kbd{display:none}
+.touch #ask button.on:not(:active){border-color:transparent;background:rgba(44,23,11,.84)}          /* a finger hasn't chosen anything until it has */
+.touch #ask button:active{border-color:var(--apricot);background:rgba(90,48,22,.92)}
+.touch #ui :focus-visible{outline:none}
+.touch #ask button{padding:.5em 1.2em .58em}
 .touch #talk{padding-left:164px;padding-right:128px}          /* between the ring and the buttons */
 .touch.staged #talk{padding-left:5vw;padding-right:5vw}
 @media (max-width:720px){#title{background:linear-gradient(0deg,rgba(40,20,8,.9),rgba(40,20,8,0) 74%)}.row{grid-template-columns:1fr 130px;gap:12px}.touch #talk{padding:0 5vw 204px}.touch.staged #talk{padding-bottom:max(40px,9vh)}}

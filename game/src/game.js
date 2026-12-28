@@ -51,7 +51,7 @@ export class Game {
   // the title is painted on whatever place she would wake up in
   async openTitle() { const s = Save.load(), id = s && PLACES[s.area] ? s.area : this.S.ends && PLACES.home ? 'home' : FIRST.id; this.newState(s); if (this.area?.id !== id) await this.raise(id); this.mode = 'title'; this.titleT = 0; this.settleIn(); const w = this.area.wake(sound(s?.p) ? s.p : null) || this.area.spot('start'); this.stand(w); this.pals.seat(); this.iris = this.irisTo = 0; this.ui.showTitle(); }
   toTitle() { this.checkpoint(); this.letGo(); this.openTitle(); }
-  lock() { this.r.domElement.requestPointerLock?.()?.catch?.(() => { }); }
+  lock() { if (this.input.mode !== 'touch') this.r.domElement.requestPointerLock?.()?.catch?.(() => { }); }
   letGo() { if (document.pointerLockElement) { this.released = true; document.exitPointerLock(); } }          // our own doing, so not a reason to pause
   pauseGame() { if (this.mode !== 'play') return; this.checkpoint(); this.mode = 'pause'; this.letGo(); this.ui.showPause(); }
   resume() { this.ui.pause.hidden = true; this.mode = 'play'; this.input.end(); this.r.domElement.focus({ preventScroll: true }); this.lock(); }

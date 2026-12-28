@@ -191,7 +191,7 @@ at('palace', -6.5, -31.0, 0); at('archive', TX + 1.75, TY, 90); at('start', -6.5
 P.extra.update(desk=[DX, TOP, -DY], lift=[TX, DECK, -TY], bird=[-7.94, 4.2, -11.3])
 
 # ==================================================================== Lantern Row, afloat
-R = row.row((2, 78), 180, z=RAFT, tram='m_tram'); X0, X1, Y0, Y1 = RECT['R']; row.rails(R, X0 - 2, 9.0, z=RAFT)
+R = row.row((2, 78), 180, z=RAFT, tram='m_tram'); X0, X1, Y0, Y1 = RECT['R']; row.rails(R, X0 - 2, 9.0)
 g = 'st_raft'; ST2 = np.array([1.0, .90, .78])
 LX0, LX1 = 2.9, 4.7; edge((X0, Y0), (LX0, Y0), RAFT, kerb=None); edge((LX1, Y0), (X1, Y0), RAFT, kerb=None); edge((X1, Y0), (X1, Y1), RAFT, kerb=None); edge((X0, Y1), (X1, Y1), RAFT, kerb=None); edge((X0, Y0), (X0, GAP_[2]), RAFT, kerb=None); edge((X0, GAP_[3]), (X0, Y1), RAFT, kerb=None); edge((X0, GAP_[2]), (X0, GAP_[3]), RAFT, id='gap_e', kerb=None)
 q = np.random.default_rng(23)                                             # the edge of a street, when there isn't any more of it
@@ -236,11 +236,11 @@ K.add(g, tube([(IX, IY, RAFT + AH + 1.62), (IX, IY, RAFT + AH + 2.0)], [.03, .02
 for i in range(6):                                                         # boarded up, by somebody tall, in a temper
     y = IY - AW + .27 + i * .54; zt = RAFT + AH + .62 * math.sqrt(max(.02, 1 - ((y - IY) / (AW + .1)) ** 2)) * (AW + .1) - .08; n = f'arch_b{i}'; hy = y + (.26 if i > 2 else -.26); K.group(n, (IX + .06, hy, RAFT)); P.hide.add(n); K.add(n, plank((IX + .06, y, RAFT + .03), (IX + .06 + q.normal(0, .01), y + q.normal(0, .02), zt), .52, .05, (1, 0, 0), [SALT, WOODC * .95, hexc('#8c8a7a')][i % 3], n=5), 'wood')
 for z in (1.1, 2.7): n = f'arch_x{int(z > 2)}'; K.group(n, (IX + .12, IY, RAFT + z)); P.hide.add(n); K.add(n, plank((IX + .12, IY - AW - .1, RAFT + z - .25), (IX + .12, IY + AW + .1, RAFT + z + .20), .24, .05, (1, 0, 0), WOODC * .8, n=5), 'wood')
-K.box(IX, IY, .10, AW, 0, 0, RAFT + 4, 'wood', id='boards'); row.rails(R, IX - 1.4 - 2, X1_ - 2, z=RAFT)
+K.box(IX, IY, .10, AW, 0, 0, RAFT + 4, 'wood', id='boards'); row.rails(R, IX - 1.4 - 2, X1_ - 2)
 # the piece that is missing. it has been underneath the whole time
 gx0, gx1, gy0, gy1 = GAP_; g = K.group('piece', ((gx0 + gx1) / 2, (gy0 + gy1) / 2, RAFT)); P.hide.add('piece'); K.add(g, facing(sheet_uv(lambda u, v: (gx0 + (gx1 - gx0) * u, gy0 + (gy1 - gy0) * v, RAFT + .0 + .015 * math.sin(u * 7) * math.sin(v * 9)), 9, 9, lambda u, v: np.array([.80, .70, .60]) * (.75 + .25 * math.sin(u * 5 + v * 7)), lambda u, v: ((gx0 + (gx1 - gx0) * u) * .5, (gy0 + (gy1 - gy0) * v) * .5)), UP), 'cobble', True)
 for (a, b) in (((gx0, gy0), (gx1, gy0)), ((gx1, gy1), (gx0, gy1))): o, d, n, L = frame2(a, b); K.add(g, facing(sheet(lambda u, v: (*(o + d * L * u + n * .03 * math.sin(u * 13)), -.5 + 1.1 * v), 9, 4, lambda u, v: [hexc('#7d6a5c'), hexc('#a08060'), ST2][int(v * 2.9)], (2, .6)), [*n, 0]), 'oldstone'); [K.add(g, cbx((*(o + d * s + n * .05), RAFT - .12), (.5, .3, .26), rotm(q.normal(0, .1), q.normal(0, .1), q.normal(0, .2)), ST2 * q.uniform(.7, 1.), .06, .6, .02, int(s * 7)), 'oldstone') for s in np.arange(.3, L, .55)]
-row.rails(R, gx0 - 2, gx1 - 2, z=RAFT, g='piece'); [K.add(g, tube([(x, y, RAFT + .01), (x + q.normal(0, .3), y + q.normal(0, .3), RAFT + .03), (x + q.normal(0, .5), y + q.normal(0, .5), RAFT + .015)], [.03, .02, .008], 5, hexc('#6a7a4a')), 'felt', True) for x, y in zip(q.uniform(gx0 + .4, gx1 - .4, 9), q.uniform(gy0 + .4, gy1 - .4, 9))]
+row.rails(R, gx0 - 2, gx1 - 2, g='piece'); [K.add(g, tube([(x, y, RAFT + .01), (x + q.normal(0, .3), y + q.normal(0, .3), RAFT + .03), (x + q.normal(0, .5), y + q.normal(0, .5), RAFT + .015)], [.03, .02, .008], 5, hexc('#6a7a4a')), 'felt', True) for x, y in zip(q.uniform(gx0 + .4, gx1 - .4, 9), q.uniform(gy0 + .4, gy1 - .4, 9))]
 c = ((gx0 + gx1) / 2, (gy0 + gy1) / 2); K.box(*c, 2.02, 2.2, 0, -1, RAFT, 'paving', id='piece'); edge((gx0, gy0), (gx1, gy0), RAFT, id='gone', kerb=None); edge((gx0, gy1), (gx1, gy1), RAFT, id='gone', kerb=None)
 at('arch', IX + 2.2, IY, -90)
 # what is on the other side, seen through it and nowhere else (the game cuts away whatever isn't inside the arch): a road, lamps, and a great many roofs
