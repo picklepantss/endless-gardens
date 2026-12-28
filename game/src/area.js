@@ -1,7 +1,7 @@
 // What a place is. Its set, its people, what can be knocked on, what can be done there. The engine (game.js) asks; the place answers.
 // Everything here has a sensible default, so a place only says what is particular to it.
 import * as THREE from 'three';
-import { World } from './collide.js'; import { buildSky, evening } from './look.js'; import { Probe, dressPuppet } from './assets.js'; import { Actor, idleJob } from './actor.js'; import { Windows } from './windows.js'; import { Wild } from './wild.js'; import { wrap } from './camera.js'; import { Spring } from './puppetry.js'; import { FRIENDS } from './friends.js';
+import { cull, resting } from './fuse.js'; import { World } from './collide.js'; import { buildSky, evening } from './look.js'; import { Probe, dressPuppet } from './assets.js'; import { Actor, idleJob } from './actor.js'; import { Windows } from './windows.js'; import { Wild } from './wild.js'; import { wrap } from './camera.js'; import { Spring } from './puppetry.js'; import { FRIENDS } from './friends.js';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), ease = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); }, pick = a => a[Math.random() * a.length | 0];
 export class Area {
   constructor(G, A, def) {
@@ -32,7 +32,7 @@ export class Area {
   reader(tex) { const im = tex.image, c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 512, 512); const d = x.getImageData(0, 0, 512, 512).data, B = this.L.bounds; return (wx, wz) => { const u = Math.min(511, Math.max(0, (wx - B[0]) / (B[1] - B[0]) * 511)) | 0, v = Math.min(511, Math.max(0, (B[3] + wz) / (B[3] - B[2]) * 511)) | 0; return d[(v * 512 + u) * 4] / 255; }; }
   paved(x, z) { return this.mask ? this.mask(x, z) > .5 : true; }
   floorAt(x, z) { return this.paved(x, z) ? 'paving' : 'lawn'; }
-  person(id, src, o = {}, tint) { const root = this.A.clone(src), pr = dressPuppet(root, this.G.gain, tint); this.root.add(root); const g = new (o.as || Actor)(root, id, this.w, o); g.probe = pr; this.crew[id] = g; if (!o.mute) this.actions.push({ id: 'hello_' + id, g, label: 'Say hello', at: () => g.p, r: o.reach || 1.75, on: () => !g.gone && !g.busy && (this.G.busyWith !== g || !this.G.talk.busy), go: () => this.G.hello(g) }); return g; }
+  person(id, src, o = {}, tint) { const root = this.A.clone(src), pr = dressPuppet(root, this.G.gain, tint); this.root.add(root); const g = new (o.as || Actor)(root, id, this.w, o); g.probe = pr; this.crew[id] = cull(g); if (!o.mute) this.actions.push({ id: 'hello_' + id, g, label: 'Say hello', at: () => g.p, r: o.reach || 1.75, on: () => !g.gone && !g.busy && (this.G.busyWith !== g || !this.G.talk.busy), go: () => this.G.hello(g) }); return g; }
   // one of the four. home(id) says where they are when they aren't walking with her; nowhere, unless a place says otherwise
   friend(id) { const F = FRIENDS[id], g = this.person(id, id, { x: 0, z: 0, f: 0, tall: F.tall, r: F.r, gait: F.gait, lid: .04 }); this.friends = [...(this.friends || []), id]; return g; }
   home(id) { return this.def.home?.[id]; }
@@ -57,6 +57,8 @@ export class Area {
   // ---- doors. a place says swing('home') and the rest is springs. bar() makes one solid for as long as it is shut
   swing(name, to = 1, o = {}) { const q = this.swings[name]; if (!q) return; if (o.max) q.max = o.max; if (o.now) { q.s.x = to; q.s.v = 0; } else if (q.to !== to && o.snd !== false) this.G.snd.play(o.snd || 'door.wood', { x: this.L.doors[name].p[0], z: this.L.doors[name].p[2] }); q.to = to; }
   bar(name, m = 'wood') { const d = this.L.doors[name], q = this.swings[name]; q.col = this.w.add({ t: 'b', x: d.p[0] + d.d[0] * d.w / 2, z: d.p[2] + d.d[2] * d.w / 2, hw: d.w / 2, hd: .05, a: Math.atan2(-d.d[2], d.d[0]), z0: d.p[1] - .1, z1: d.p[1] + 2.1, m, id: 'door_' + name }); return q.col; }
+  // every door and every shutter is another trip for whoever has to draw it. while they keep still they go as one
+  sewDoors() { const R = this.A.root, L = [...Object.values(this.swings).map(q => q.o), ...this.windows.list.flatMap(w => [w.L, w.R])], sets = [L, (this.quiet || []).map(n => this.N[n])].map(l => [...new Set(l)].filter(o => o && o.parent === R)).filter(l => l.length > 3).map(l => resting(l, R)); this.rest = sets.length ? dt => { for (const f of sets) f(dt); } : null; }
   doorTick(dt) { for (const k in this.swings) { const q = this.swings[k]; if (!q.o) continue; const x = q.s.step(q.to, dt); q.o.rotation.y = x * q.max; if (q.col) q.col.on = q.to < .5 || x < .45; } }
   // ---- the map, unless the place would rather draw its own
   draw(B) { B.walls(c => c.z1 - c.z0 > 1.7 && c.z0 < 1.5 && c.id !== 'end' && !c.crew); }
@@ -66,7 +68,7 @@ export class Area {
   rims(dt) { const N = this.N; for (const m in this.glow) { this.glow[m] = Math.max(0, this.glow[m] - dt * .45); N[m + '_rim']?.traverse(o => { if (o.isMesh) { if (!o.userData.own) { o.material = this.A.fresh(o.material.name); o.userData.own = 1; } o.material.uniforms.uFlash.value = this.glow[m] * 1.1 + (this.G.S.contrast ? .3 : .10); } }); }
     if (this.rimT) { const q = this.rimT; q.t += dt * 2.1; const e = Math.min(1, q.t), s = 1 + Math.sin(e * Math.PI) * .25; N[q.id + '_rim'].scale.setScalar(e < .3 ? e / .3 * s : s); if (q.t >= 1) { N[q.id + '_rim'].scale.setScalar(1); this.rimT = null; } } }
   settle() { const G = this.G; for (const k in this.crew) { const g = this.crew[k]; g.stare = null; g.freeze = 0; g.startle = 0; g.hushed = false; g.co_locked = false; g.busy = false; g.rest_(); g.taskLook = null; g.put(g.home.x, g.home.z, g.home.f, g.high); } for (const a of this.actions) if (a.g) a.label = G.state.flags.met?.[a.g.id] ? 'Talk' : 'Say hello'; for (const w of this.windows.list) { w.to = 0; w.lines = null; w.up = 0; w.sp.x = 0; } this.bg.length = 0; }
-  frame(dt) { const G = this.G; this.t += dt; for (let i = 0; i < this.bg.length; i++) if (this.bg[i].next(dt).done) this.bg.splice(i--, 1); for (const k in this.crew) { const g = this.crew[k]; g.update(dt, G); if (!g.gone) this.probe.apply(g.probe, g.p.x, g.p.z, .2); } this.windows.update(dt); this.wild.update(dt); this.doorTick(dt); this.tick(dt); this.rims(dt); }
+  frame(dt) { const G = this.G; this.t += dt; for (let i = 0; i < this.bg.length; i++) if (this.bg[i].next(dt).done) this.bg.splice(i--, 1); for (const k in this.crew) { const g = this.crew[k]; g.update(dt, G); if (!g.gone) this.probe.apply(g.probe, g.p.x, g.p.z, .2); } this.windows.update(dt); this.wild.update(dt); this.doorTick(dt); this.tick(dt); this.rims(dt); this.rest?.(dt); }
   free() { this.A && this.G.assets.free(this.A); this.sky?.free(); }
 }
 export { wrap };

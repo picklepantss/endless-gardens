@@ -27,7 +27,7 @@ export class Game {
   // ------------------------------------------------------------ from one place to another
   // fetch a set (or find it still standing) and put it up. nothing here decides where she stands
   async raise(id) {
-    let a = this.kept.find(q => q.id === id); if (!a) { const M = await PLACES[id](), A = await this.assets.place(M.def); a = new M.default(this, A, M.def); a.build(); } for (const n of this.pals.cast()) a.A.cast[n] ||= await this.assets.person(n); await a.more?.(this.assets);          // anything that has turned up since the set was built
+    let a = this.kept.find(q => q.id === id); if (!a) { const M = await PLACES[id](), A = await this.assets.place(M.def); a = new M.default(this, A, M.def); a.build(); a.sewDoors(); } for (const n of this.pals.cast()) a.A.cast[n] ||= await this.assets.person(n); await a.more?.(this.assets);          // anything that has turned up since the set was built
     if (this.area) { this.area.leave(); this.scene.remove(this.area.root); } this.kept = [a, ...this.kept.filter(q => q !== a)]; while (this.kept.length > KEEP) this.kept.pop().free();
     this.area = a; Object.assign(textures, a.A.own); this.scene.add(a.root); this.pl.w = this.cam.w = a.w; this.words = { ...this.data.words, ...a.words }; dress(a.look, this.post); this.fx.place(a.L, a.look); this.snd.scene?.(a.def.sound || id); this.cam.lens = a.def.cam || {}; this.cam.want = a.def.cam?.dist || 3.7; this.resize(); return a;
   }

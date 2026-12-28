@@ -35,7 +35,7 @@ vec3 applyFog(vec3 c, vec3 wp){ vec3 v = wp - cameraPosition; float d = length(v
 const SHADOW = /* glsl */`
 uniform sampler2D uShadowMap; uniform mat4 uShadowMat; uniform float uShadowOn; uniform vec3 uDay;          // uDay: a little more sky than there was when the light was painted
 float puppetShadow(vec3 wp, float bias){ vec4 q = uShadowMat * vec4(wp, 1.); vec3 p = q.xyz * .5 + .5; if (p.x < .01 || p.x > .99 || p.y < .01 || p.y > .99 || p.z > 1.) return 0.;
-  float s = 0.; for (int i = 0; i < 5; i++) { vec2 o = i == 0 ? vec2(0.) : i == 1 ? vec2(.9, .4) : i == 2 ? vec2(-.4, .9) : i == 3 ? vec2(-.9, -.4) : vec2(.4, -.9); s += step(texture2D(uShadowMap, p.xy + o / 900.).r, p.z - bias); }
+  float s = 0.; for (int i = 0; i < 5; i++) { vec2 o = i == 0 ? vec2(0.) : i == 1 ? vec2(.9, .4) : i == 2 ? vec2(-.4, .9) : i == 3 ? vec2(-.9, -.4) : vec2(.4, -.9); s += step(texture2D(uShadowMap, p.xy + o / 900.).r, p.z - bias * 2.46); }
   vec2 e = smoothstep(vec2(.5), vec2(.42), abs(p.xy - .5)); return s * .2 * e.x * e.y * uShadowOn; }
 // how much of a baked light value came straight from the sun (warm) rather than the sky (cool)
 vec3 shade(vec3 light, float s){ float sunny = clamp((light.r - light.b * 1.12) * 1.5, 0., 1.); return light * mix(vec3(1.), vec3(.40, .42, .50), s * sunny) + uDay; }`;
@@ -208,9 +208,9 @@ export function buildSky(K) {
   const sk = new THREE.Scene(); sk.add(g); sk.free = () => g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); return sk;
 }
 
-// ---------------------------------------------------------------- shadow of the puppets only
+// ---------------------------------------------------------------- shadow of the puppets only, and only of the ones who are about: nine metres either side of her, twelve before and behind
 export class PuppetShadow {
-  constructor() { this.rt = new THREE.WebGLRenderTarget(1024, 1024, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, type: THREE.FloatType, format: THREE.RedFormat }); this.cam = new THREE.OrthographicCamera(-9, 9, 9, -9, 1, 60); look.uShadowMap.value = this.rt.texture;
+  constructor() { this.rt = new THREE.WebGLRenderTarget(1024, 1024, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, type: THREE.FloatType, format: THREE.RedFormat }); this.cam = new THREE.OrthographicCamera(-9, 9, 9, -9, 18, 42); look.uShadowMap.value = this.rt.texture;
     this.mat = new THREE.ShaderMaterial({ vertexShader: `#include <common>
       #include <skinning_pars_vertex>
       varying float vZ; void main(){

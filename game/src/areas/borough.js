@@ -1,7 +1,7 @@
 // The Crooked Borough. A yard, a lane that goes all the way round nothing, and the people who go round it.
 // Three ways into the archive, all of them there from the start: have its sentry inspected, go over his head with the washing, or take the front off a house.
 import * as THREE from 'three';
-import { Area, V, UP, ease, wrap } from '../area.js'; import { damp } from '../camera.js'; import { idleJob } from '../actor.js'; import { texture } from '../look.js'; import { keep } from '../bottles.js'; import { halo } from '../glow.js'; import { FINALE } from './borough_finale.js';
+import { Area, V, UP, ease, wrap } from '../area.js'; import { damp } from '../camera.js'; import { idleJob } from '../actor.js'; import { texture } from '../look.js'; import { keep } from '../bottles.js'; import { halo } from '../glow.js'; import { fuse } from '../fuse.js'; import { FINALE } from './borough_finale.js';
 const PI = Math.PI, W_ = -PI / 2, E_ = PI / 2, C = Math.cos, Sn = Math.sin, tmp = V(), tm2 = V(), q4 = new THREE.Quaternion();
 export const def = { id: 'borough', people: ['heel', 'ho', 'heave', 'latch', 'tolley', 'lamplighter', 'knitter', 'child', 'courier', 'pell', 'brindle', 'res_a', 'res_b'], sound: 'borough', cam: { fov: 4 }, extent: [-19, 17, -52, 17],
   places: { yard: [1, -1, 5.2, -5.4, 3.4], archive: [-11.4, 0, 2.2, -7.2, .6], pell: [-9.2, 9.8, 2.1, -3.2, 1.4], stall: [4.2, -2.2, 1.9, .4, -.4], stop: [2.3, 2.1, 2, .6, 2.4], gap: [6.6, -24, 4.2, -9.6, -3], gap2: [-11, -23, 4.2, 5.5, -9], terrace: [10.6, -.6, 2.8, -.5, -1], flat: [-15.8, -8.6, 2.0, -2.8, -.6], valley: [13.2, 6, 2.2, -2.2, 2.6], palace: [-2, -47.4, 3, -3.4, -1.4], elbow: [1, 12.4, 3, 1.4, 1.6], row: [1, -22, 7, 2.4, -3] },
@@ -18,7 +18,7 @@ const LAMPS = 8, lampAt = i => V(-1.7, 3.1 + Math.max(0, (i - 1) * .30), -14.2 -
 export default class Borough extends Area {
   build() { const { N, w, G, L } = this, f = () => this.f, P = (id, src, o = {}, t) => this.person(id, src, { x: HOME[id][0], z: HOME[id][1], f: HOME[id][2], ...o }, t);
     P('heel', 'heel', { r: .26, lid: .10 }); P('ho', 'ho', { r: .2, gait: 1.25 }); P('heave', 'heave', { r: .42, gait: .75, lid: .22 }); P('latch', 'latch', { r: .26, y: .72, reach: 2.5 }); P('tolley', 'tolley', { r: .24, gait: 1.2 }); P('lamplighter', 'lamplighter', { r: .24, lid: .16 }); P('knitter', 'knitter', { r: .26, lid: .18 }); P('pip', 'child', { r: .16, tall: .66, gait: 1.3 }, '#bcd6c0'); P('child', 'child', { r: .16, tall: .66, y: 2.6, gait: 1.3 }); P('courier', 'courier', { r: .2, tall: 1.0, gait: 1.5, reach: 1.3 });
-    this.friend('pell'); this.friend('brindle'); this.commonTargets(); this.ajar = {};
+    this.friend('pell'); this.friend('brindle'); this.commonTargets(); this.ajar = {}; this.sew();
     for (const k of DOORS) { const d = L.doors[k], n = V(Sn(L.at[k].f), 0, C(L.at[k].f)), p = V(d.p[0] + d.d[0] * d.w / 2, d.p[1] + 1.22, d.p[2] + d.d[2] * d.w / 2).addScaledVector(n, .05); this.targets.push({ kind: 'door', id: k, m: 'wood', r: 1.55, pri: .3, p, n, on: () => !this.ajar[k] }); }
     this.targets.push({ kind: 'flatdoor', m: 'wood', r: 1.5, pri: .3, p: V(-13.08, 1.2, -11.07), n: V(1, 0, 0), on: () => this.swings.flat_door.to < .5 }, { kind: 'town', m: 'wood', r: 1.6, pri: .2, p: V(1, 1.3, 16.32), n: V(0, 0, -1) }, { kind: 'belldoor', m: 'wood', r: 1.4, pri: .1, p: V(-1.08, 1.2, 12.6), n: V(1, 0, 0), on: () => !G.routes.joined('bell') });
     for (const k of ['flat_door', 'bell_door', 'shop_door']) this.bar(k); this.piano0 = N.piano.position.clone(); this.arch = L.arch;
@@ -37,6 +37,8 @@ export default class Borough extends Area {
     this.mist = [[-1.9, .30], [-2.7, .55], [-3.6, .80], [-4.6, 1.6]].map(([y, a], i) => { const g = new THREE.PlaneGeometry(x1 - x0 + 1, y1 - y0 + 1); g.rotateX(-PI / 2); const m = new THREE.Mesh(g, mist.clone()); m.position.set((x0 + x1) / 2, y, -(y0 + y1) / 2); m.material.uniforms.a.value = a; m.material.uniforms.y.value = i; m.renderOrder = 2 - i * .1; m.frustumCulled = false; this.root.add(m); return m; });
     // ropes, washing, a line and a bucket for whoever is down there
     this.rope = [N.rope_unit, N.rope_unit.clone(true), N.rope_unit.clone(true)]; this.root.add(this.rope[1], this.rope[2]); this.wash = [0, 1, 2, 3, 4, 5, 6].map(i => N['wash_' + i]).filter(Boolean); this.ends = L.line.map(q => V(...q)); this.lineK = 0; this.crumbs = []; this.region = 'elbow'; this.said = 0; }
+  // what never moves is sewn together, the near half of the town and the far half. nearly all of it can be seen from nearly everywhere, so there is nothing to be saved by keeping it in a hundred and forty pieces
+  sew() { const { N, A } = this, half = [[], []], b = new THREE.Box3(), c = new THREE.Vector3(); for (const n in N) if (N[n].parent === A.root && /^(st_(?!gap)|in_|far$|far_lamp$|vale$|g_)/.test(n)) half[b.setFromObject(N[n]).getCenter(c).z < -12 ? 1 : 0].push(N[n]); this.sewn = half.map(L => fuse(L, A.root)); this.quiet = ['stall', 'arch_L', 'arch_R', 'arch_ring', 'arch_paper', 'flat_paper', 'crate', 'st_gap']; }
   // where along the washing line. k: 0 the terrace, 1 the top drawer
   onLine(k, o = V(), sag = .85) { return o.lerpVectors(this.ends[0], this.ends[1], k).setY(this.ends[0].y + (this.ends[1].y - this.ends[0].y) * k - sag * 4 * k * (1 - k)); }
   mayGoIn() { const f = this.f; return !!(f.bo_inspect || f.registry); }
