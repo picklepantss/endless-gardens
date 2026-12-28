@@ -10,7 +10,7 @@ def plat(x, y):
     return z
 P.gh = plat; P.cuts = ([e for r in RECT.values() for e in (r[0] - .05, r[0], r[1], r[1] + .05)], [e for r in RECT.values() for e in (r[2] - .05, r[2], r[3], r[3] + .05)])
 P.path = lambda Q: np.where(Q[..., 1] > 50, -1., 1.); P.soil = lambda Q: np.where(Q[..., 1] < 50, -1., 1.); P.groundc = (.40, .31, .22)
-P.tosun = sunfrom(8, 9); P.sun = ((1, .73, .48), 2.5, .10); P.fill = ((-.12, .72, -.68), (1, .84, .74), .85, 1.6); P.env = 'w_sea'; P.envk = 1.75; P.envc = (1, .85, .74); P.least = (.170, .135, .122); P.own = ['signs', 'jumble']; P.spare = (1.05, .90, .82)
+P.tosun = sunfrom(8, 9); P.sun = ((1, .73, .48), 2.5, .10); P.fill = ((-.12, .72, -.68), (1, .84, .74), .85, 1.6); P.env = 'w_sea'; P.envk = 1.75; P.envc = (1, .85, .74); P.least = (.170, .135, .122); P.own = ['signs', 'jumble']; P.spare = (1.05, .90, .82); P.pools = dict(lamp=2.0, spill=.4, beam=.8)
 G_, K_, M_, R_ = 'goudy-bookletter-1911', 'kotta-one', 'milonga', 'reenie-beanie'; TE, CR, IN, RO, PA = '#2f5f5c', '#f0dfb8', '#3a2a38', '#a8516c', '#ecd9b0'
 signs.atlas('sea', row.SIGNS + [
     ('reg', 380, 190, TE, CR, [('LOST PROPERTY', G_, 40), ('Registry', M_, 40), ('tides permitting', R_, 34)], {'wear': .6}), ('ferry', 250, 190, PA, IN, [('FERRY', G_, 46), ('please steer\nit yourself', R_, 42)], {}),

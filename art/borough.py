@@ -6,10 +6,13 @@ def sm(a, b, x): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return
 def lane(y): return 2.4 * sm(12.5, 41., y)
 def gh_(x, y): x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float)); return np.where((x > GX[0]) & (x < GX[1]) & (y > GY[0]) & (y < GY[1]), -7., lane(y))
 P.name = 'borough'; P.x, P.y = (-24, 20), (-20, 54); P.st = .5; P.see = 1.; P.gh = gh_; e_ = .02; P.cuts = ((GX[0] - e_, GX[0] + e_, GX[1] - e_, GX[1] + e_), (GY[0] - e_, GY[0] + e_, GY[1] - e_, GY[1] + e_))
-P.tosun = sunfrom(-38, 13); P.sun = ((1, .60, .34), 5.6, .035); P.fill = ((.45, .55, -.75), (.86, .66, .82), .50, 1.6); P.env = 'w_borough'; P.envk = 2.1; P.least = (.155, .118, .122); P.leaf = (.17, .13, .11); P.res = 2560; P.own = ['signs']; P.lampk = 30
+P.tosun = sunfrom(-38, 13); P.sun = ((1, .60, .34), 5.6, .035); P.fill = ((.45, .55, -.75), (.86, .66, .82), .50, 1.6); P.env = 'w_borough'; P.envk = 2.1; P.least = (.155, .118, .122); P.leaf = (.17, .13, .11); P.res = 2560; P.own = ['signs']; P.lampk = 30; P.pools = dict(tint=np.array([1.14, 1.04, .94]), lamp=2.9, spill=.55, beam=1.05)
 def rect(p, x0, x1, y0, y1): dx = np.maximum(np.maximum(x0 - p[..., 0], p[..., 0] - x1), 0); dy = np.maximum(np.maximum(y0 - p[..., 1], p[..., 1] - y1), 0); ins = np.minimum(np.minimum(p[..., 0] - x0, x1 - p[..., 0]), np.minimum(p[..., 1] - y0, y1 - p[..., 1])); return np.where(ins > 0, -ins, np.hypot(dx, dy))
-P.path = lambda p: np.minimum.reduce([rect(p, -.6, 2.6, -20, 11), rect(p, -14, -9, 9.2, 47), rect(p, 5, 10, 9.2, 47), rect(p, -14, 10, 41.8, 55), rect(p, -13.4, -10.2, -3.4, 3.4), rect(p, -13.4, 9.4, -8.2, -6.6), rect(p, 7.4, 20, -8, -4.2), np.abs(np.hypot(p[..., 0] + 4.6, p[..., 1] - .8) - 1.3) - .5])
-P.soil = lambda p: np.full(p.shape[:-1], 1.)
+BARE = ((-10.6, -5.2, 1.0, .6), (5.4, -3.2, .8, 1.3), (-9.6, 7.6, 1.5, .6), (6.4, 7.0, 1.2, .6), (-4.6, .8, 2.05, 1.9), (7.9, 1.6, .5, 1.3))    # where a couple of hundred years of standing about has worn through to the earth
+def worn(p):
+    x, y = p[..., 0], p[..., 1]; w = .16 * np.sin(2.1 * x + 1.3 * y) + .13 * np.sin(-1.7 * x + 2.9 * y + 1.) + .09 * np.sin(4.3 * x - 3.1 * y + 2.); return np.minimum.reduce([(np.hypot((x - a) / rx, (y - b) / ry) - 1) * min(rx, ry) + w for a, b, rx, ry in BARE])
+P.path = lambda p: np.minimum.reduce([rect(p, -.6, 2.6, -20, 11), rect(p, -14, -9, 9.2, 47), rect(p, 5, 10, 9.2, 47), rect(p, -14, 10, 41.8, 55), rect(p, 7.4, 20, -8, -4.2), np.maximum(rect(p, -13.6, 9.6, -8.4, 9.9), -worn(p)), np.abs(np.hypot(p[..., 0] + 4.6, p[..., 1] - .8) - 1.3) - .5])
+P.soil = lambda p: rect(p, -13.6, 9.6, -8.4, 9.9)
 IN_, PA_, G, KO, MI, RE = '#3a2a38', '#ecd9b0', 'goudy-bookletter-1911', 'kotta-one', 'milonga', 'reenie-beanie'; NB = dict(border=False)
 LAB = ['A', 'ALMOST', 'BITS', 'BUTTONS, ODD', 'DUPLICATES', 'DUPLICATES', 'ECHOES', 'HMM', 'KEYS (SMALL)', 'LETTERS, UNSENT', 'MAPS (WRONG)', 'OWLS', 'PROMISES', 'SOCKS, LEFT', 'TUESDAYS', 'UNDER B', 'WHOSE?', 'Z', 'MISCELLANEOUS']
 signs.atlas('borough', [('pell', 620, 120, '#3f5a58', '#f3d99a', ('P E L L ,   M A P S', G, 56)), ('mended', 300, 84, PA_, IN_, ('mended while you wait\nto be found', RE, 32), NB), ('archive', 820, 112, '#4a3024', '#f0cf88', ('MUNICIPAL ARCHIVE', G, 66)), ('event', 420, 66, '#4a3024', '#f0cf88', ('everything, eventually', MI, 32)), ('heel', 420, 120, '#a34f35', '#ffe6b0', [('CORNERS', G, 54), ('freshly cut', RE, 40)]), ('price', 210, 150, PA_, IN_, [('1d. each', RE, 46), ('(middles: ask\nsomebody else)', RE, 28)], NB),
@@ -21,7 +24,7 @@ rr = np.random.default_rng(12); SQ = K.group('st_sq'); WARM = np.array([1.35, .9
 class raised:
     """everything built inside this ends up dz higher"""
     def __init__(s, dz): s.d = np.array([0, 0, float(dz)])
-    def __enter__(s): s.g = {k: len(q['parts']) for k, q in K.g.items()}; s.n = (len(K.cards), len(K.col), len(P.lamps)); s.at, s.kn = set(P.at), set(P.knobs); s.an = {k: len(v) for k, v in K.anchors.items() if isinstance(v, list)}; s.mk = set(K.anchors.get('marks', {})); return s
+    def __enter__(s): s.g = {k: len(q['parts']) for k, q in K.g.items()}; s.n = (len(K.cards), len(K.col), len(P.lamps), len(P.panes)); s.at, s.kn = set(P.at), set(P.knobs); s.an = {k: len(v) for k, v in K.anchors.items() if isinstance(v, list)}; s.mk = set(K.anchors.get('marks', {})); return s
     def __exit__(s, *a):
         d = s.d; up = lambda p: [float(v) for v in np.array(p, float) + d]
         for k, q in K.g.items():
@@ -30,6 +33,7 @@ class raised:
         for i in range(s.n[0], len(K.cards)): c = K.cards[i]; K.cards[i] = (c[0], c[1] + d, *c[2:])
         for c in K.col[s.n[1]:]: c['z1'] += d[2]; c['z0'] += d[2] if c['z0'] > -.4 else 0
         for i in range(s.n[2], len(P.lamps)): p, *r = P.lamps[i]; P.lamps[i] = (tuple(up(p)), *r)
+        for i in range(s.n[3], len(P.panes)): *p, c = P.panes[i]; P.panes[i] = (*[up(v) for v in p], c)
         for k in set(P.at) - s.at: P.at[k]['p'] = up(P.at[k]['p'])
         for k in set(P.knobs) - s.kn: P.knobs[k]['p'] = up(P.knobs[k]['p'])
         for k, v in K.anchors.items():

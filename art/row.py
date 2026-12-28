@@ -28,8 +28,8 @@ DEEP, FIRST, GAP = 4.7, 2.55, .34
 
 class Yard:
     """build something round its own corner, with a kit of its own, before it is carried to where it belongs"""
-    def __enter__(s): s.keep = (place.K, P.at, P.knobs, P.hide, P.lamps); s.K = place.K = Kit(); P.at, P.knobs, P.hide, P.lamps = {}, {}, set(), []; return s
-    def __exit__(s, *a): s.at, s.knobs, s.hide, s.lamps = P.at, P.knobs, P.hide, P.lamps; place.K, P.at, P.knobs, P.hide, P.lamps = s.keep
+    def __enter__(s): s.keep = (place.K, P.at, P.knobs, P.hide, P.lamps, P.panes); s.K = place.K = Kit(); P.at, P.knobs, P.hide, P.lamps, P.panes = {}, {}, set(), [], []; return s
+    def __exit__(s, *a): s.at, s.knobs, s.hide, s.lamps, s.panes = P.at, P.knobs, P.hide, P.lamps, P.panes; place.K, P.at, P.knobs, P.hide, P.lamps, P.panes = s.keep
     def carry(s, fx, names, origin, parent=None):
         """names: group here -> group there. fx: points -> points"""
         for g, q in s.K.g.items():
@@ -39,7 +39,7 @@ class Yard:
         for kind, p, w, h, rot, up, tint, sway, grp in s.K.cards: K.cards.append((kind, fx(p), w, h, rot + s.turn, up, tint, sway, 'c_' + (names.get('main') or 'st_props')))
         for n, e in s.at.items(): q = np.array(e['p'], float); P.at[n] = dict(p=fx(q), f=None if e['f'] is None else round(e['f'] + s.turn, 3))
         for n, e in s.knobs.items(): a = fx(np.array(e['p'], float)); d = fx(np.array(e['p'], float) + np.array(e['d'], float)) - a; P.knobs[n] = dict(p=a.tolist(), d=unit(d).tolist(), w=e['w'])
-        P.hide |= s.hide; P.lamps += [(tuple(fx(np.array(p, float))), e, c, r) for p, e, c, r in s.lamps]
+        P.hide |= s.hide; P.lamps += [(tuple(fx(np.array(p, float))), e, c, r) for p, e, c, r in s.lamps]; P.panes += [(*[fx(np.array(v, float)) for v in p], c) for *p, c in s.panes]
         for k, l in s.K.anchors.items():
             if k in ('smoke', 'lamps', 'perches'): K.anchors.setdefault(k, []).extend([fx(np.array(p, float)).tolist() for p in l])
     turn = 0.

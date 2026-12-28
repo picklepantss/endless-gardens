@@ -67,11 +67,16 @@ says), `data/words/all.json` (what isn't said in any one place), `data/audio.jso
 2. `game/src/areas/<id>.js`: `export const def = {…}` and a class that extends `Area`. Add it to `areas/index.js`.
 3. `game/data/words/<id>.json`: what everybody says.
 4. `tests/walks/<id>.mjs`: somebody has to be able to walk through it.
-5. `node tools/squeeze.mjs game/assets/<id>/<id>.glb`.
+5. `node tools/squeeze.mjs game/assets/<id>/<id>.glb`. It takes away the triangles nobody would miss. The light is painted on the
+   corners of the triangles, so it looks at the light as well as the shape: a patch of evening sun on a flat wall stays.
+6. If there are lamps out of doors, set `P.pools`. `art/pools.py` then lays a warm pool under every lantern and the shape of every
+   lit window on the ground, over the finished light. `python pools.py <id>` does that step alone.
 
 ## Tests
 
-`tests/walk.mjs` plays a place with the stick, the talk button and the knocker, using the script in `tests/walks`.
+`tests/walk.mjs` plays a place with the stick, the talk button and the knocker, using the script in `tests/walks`. `THUMB=1` plays
+the same script on a phone with real touches (`tests/thumb.mjs`), and `PAD=1` on a gamepad (`tests/pad.mjs`). So a script asks for
+what a player does (go there, answer the second thing, put it back) and never reaches into the game to do it.
 `tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
 garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
 `tests/film.mjs` and `tests/peek.mjs` take pictures.

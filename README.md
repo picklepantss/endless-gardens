@@ -57,9 +57,10 @@ each expression and a blink. Stills are in [docs/nell](docs/nell).
 
 ```
 npm run test:rules    the route rules and the walls. No browser, a few seconds
-npm test              every place, from the way in to the way out, three times: with a stick, and with a thumb on a phone held
-                      upright and sideways. Needs Playwright with Chromium
-npm run test:whole    the whole game on one save, first street to credits. THUMB=1 plays it on a phone
+npm test              every place, from the way in to the way out, four times: at the keyboard, on a gamepad, and by thumb on a
+                      phone held upright and sideways. Needs Playwright with Chromium
+npm run test:whole    the whole game on one save, first street to credits. THUMB=1 plays it on a phone,
+                      PAD=1 on a gamepad
 ```
 
 ## Put it on the web
@@ -78,6 +79,7 @@ python art/nell.py out          one puppet, a few seconds. `out` is where previe
 python art/people.py morrow out anybody else
 python art/valley.py            a whole place and its light, five to fifteen minutes. QUICK=1 for a rough one
 python art/world.py             the garden, which is older and does it its own way
+cd art; python pools.py borough only the lamplight on the ground, laid again over a finished place. A minute
 node tools/squeeze.mjs          then pack what Blender wrote, so that a phone can fetch it
 ```
 
@@ -85,4 +87,4 @@ How it's put together, and how to add to it: [docs/PLAN.md](docs/PLAN.md). Sound
 The story from beginning to end, with everything given away: [docs/SPOILERS-the-whole-story.md](docs/SPOILERS-the-whole-story.md).
 
 Fonts are Milonga, Kotta One, Reenie Beanie and, on the painted signs, Goudy Bookletter 1911 (SIL Open Font License). The renderer
-is Three.js, and the models are unpacked by meshoptimizer (both MIT). Licences are beside each.
+is Three.js, and the models are thinned, packed and unpacked by meshoptimizer (both MIT). Licences are beside each.

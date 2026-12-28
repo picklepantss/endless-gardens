@@ -24,7 +24,7 @@
   { "if": "!box", "say": [[["sundry", "Up by the crates, along the gallery, past Hope. If you get to Umbrellas you've died."], ["nell", "What?"], ["sundry", "It's a figure of speech. There aren't any umbrellas up there."]], [["sundry", "Your name's on it. You did it yourself. Lovely big letters."]], [["nell", "What is all this?"], ["sundry", "What people put down for a moment."]]] },
   { "if": "!knocker", "say": [[["sundry", "It won't bite. It might, slightly, be pleased to see you."]]] },
   { "if": "!backopen", "say": [[["sundry", "Give it two good knocks and look as though you expect an answer."]], [["sundry", "I've been doing this for a very long time, and nobody has ever once come in for a street."]], [["nell", "What happens to everything, when you shut?"], ["sundry", "It goes out with the tide. I try not to say that where it can hear."]]] },
-  { "say": [[["sundry", "Off you go. Mind the crew. They're putting the shadows away."]]] } ] },
+  { "say": [[["sundry", "Off you go, Miss Vale. I'll have another word with the evening."]]] } ] },
  "knocked": { "sundry": [["sundry", "Come in? …No. I am in. How strange."]] },
  "kcounter": [[["sundry", "Yes, how may I help? Oh, it's still you. Splendid."]], [["sundry", "Yes, how may I help?"]]],
  "kclock": [[["sundry", "Don't. It'll strike, and then we'll all have to start again."]], [["sundry", "It was in the middle of a minute."]]],

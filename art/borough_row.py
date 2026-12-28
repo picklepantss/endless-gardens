@@ -21,7 +21,7 @@ K.cards[:] = [(*q[:-1], 'cards') if str(q[-1]).startswith('c_row_') and str(q[-1
 # ==================================================================== the street: cobbles, a worn way down the middle of them, and flags along the fronts
 def cob(x, y):
     c = np.array([.98, .82, .68]) * (.90 + .13 * n3(np.array([x * .9, y * .9, 3.]), 1., 5)); e = min(abs(x - AX) / 1.1, 1); return c * (.80 + .20 * e)
-nx, ny = 32, 66; xs, ys = np.linspace(GX[0], GX[1], nx + 1), np.linspace(9.92, 43.2, ny + 1); ramp = lambda x: 1 - sm(1.55, 1.95, abs(x - AX))
+ny = 66; xs, ys = np.unique(np.round(np.concatenate([np.linspace(GX[0], GX[1], 33), AX + np.array([-1.95, -1.55, 1.55, 1.95])]), 4)), np.linspace(9.92, 43.2, ny + 1); nx = len(xs) - 1; ramp = lambda x: 1 - sm(1.55, 1.95, abs(x - AX))
 V_, F_, U_, C_ = [], [], [], []
 for j, y in enumerate(ys):
     for i, x in enumerate(xs): z = float(dip(y) * ramp(x)); V_.append((x, y, z - .004)); U_.append((x * .42, y * .42)); C_.append(cob(x, y))
@@ -56,11 +56,15 @@ for s in (-1, 1):
     for k in range(4): K.add(g, slab((AX + s * (tw + .14), MOUTH - .12, zb + .22 + k * .42), (.38 + .08 * (k % 2), .36, .40), .04, (2, 2, 2), rotm(0, 0, rr.normal(0, .03)), hexc('#c9a98a') * rr.uniform(.80, 1.02), .03, .4, k + 30 * s), 'oldstone', True)
 # inside it: dark, and then not
 K.group('sea_end', light='none'); P.dark.add('sea_end'); D = lambda a, x, z, y: np.array([AX + x, y, z])
-sec = [(-tw, zb), (-tw, zb + th - tw * .72), (-tw * .72, zb + th - .30), (-tw * .3, zb + th - .02), (tw * .3, zb + th - .02), (tw * .72, zb + th - .30), (tw, zb + th - tw * .72), (tw, zb)]
-for j in range(6):
-    y0, y1 = MOUTH + j * 2.2, MOUTH + (j + 1) * 2.2; k0, k1 = [np.array([.34, .20, .16]) * (1.0 - .72 * math.sin(math.pi * min(1, (q + .6) / 7.5))) for q in (j, j + 1)]
-    for (xa, za), (xb, z_b) in zip(sec[:-1], sec[1:]): K.add('sea_end', facing(((np.array([[AX + xa, y0, za], [AX + xb, y0, z_b], [AX + xb, y1, z_b], [AX + xa, y1, za]])), [(0, 1, 2, 3)], [[(0, 0)] * 4], np.array([k0, k0, k1, k1])), [-(xa + xb), 0, zb + 1.4 - (za + z_b) / 2]), 'lamp')
-    K.add('sea_end', facing((np.array([[AX - tw, y0, zb - .02], [AX + tw, y0, zb - .02], [AX + tw, y1, zb - .02], [AX - tw, y1, zb - .02]]), [(0, 1, 2, 3)], [[(0, 0)] * 4], np.array([k0 * .8, k0 * .8, k1 * .8, k1 * .8])), UP), 'lamp')
+sec = [(-tw, zb - .14), (-tw, zb + 1.1), (-tw, zb + th - tw * .72), (-tw * .72, zb + th - .30), (-tw * .3, zb + th - .02), (tw * .3, zb + th - .02), (tw * .72, zb + th - .30), (tw, zb + th - tw * .72), (tw, zb + 1.1), (tw, zb - .14)]
+run = np.concatenate([[0], np.cumsum([math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(sec[:-1], sec[1:])])]); NJ = 13; glow_ = lambda q: np.array([.78, .50, .40]) * (1.0 - .70 * math.sin(math.pi * min(1, (q + .6) / 7.5))) * (1 + 1.5 * sm(4.3, 6.2, q))          # stone, with the sea's morning coming in at the far end of it
+def side(j, i): x, z = sec[i]; y = MOUTH + j * 13.2 / NJ; w = .10 * n3(np.array([y * .9, run[i] * .9, 4.]), 1., 6) if 0 < i < len(sec) - 1 and 0 < j else 0; return np.array([AX + x * (1 - w * .5), y, z - (w if 2 < i < 7 else 0) * .8])
+for j in range(NJ):
+    q0, q1 = j * 6 / NJ, (j + 1) * 6 / NJ
+    for i in range(len(sec) - 1):
+        k_ = lambda q, m: glow_(q) * (.84 + .16 * min(1, max(0, (sec[m][1] - zb) / 1.6))); pts = [side(j, i), side(j, i + 1), side(j + 1, i + 1), side(j + 1, i)]; mid_ = (np.array(sec[i]) + sec[i + 1]) / 2
+        K.add('sea_end', facing((np.array(pts), [(0, 1, 2, 3)], [[(run[m] * .36, n * 13.2 / NJ * .36) for m, n in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]], np.array([k_(q0, i), k_(q0, i + 1), k_(q1, i + 1), k_(q1, i)])), [-mid_[0], 0, zb + 1.4 - mid_[1]]), 'oldstone')
+    y0, y1 = MOUTH + j * 13.2 / NJ, MOUTH + (j + 1) * 13.2 / NJ; K.add('sea_end', facing((np.array([[AX - tw, y0, zb - .02], [AX + tw, y0, zb - .02], [AX + tw, y1, zb - .02], [AX - tw, y1, zb - .02]]), [(0, 1, 2, 3)], [[((AX + s * tw) * .42, y * .42) for s, y in ((-1, y0), (1, y0), (1, y1), (-1, y1))]], np.array([glow_(q0) * .8, glow_(q0) * .8, glow_(q1) * .9, glow_(q1) * .9])), UP), 'cobble')
 def far_sea(u, v):                                          # the pale hour, as wide as a door
     x = u * 2 - 1; hz = .40; sky = mix(np.array([1.22, .74, .50]), np.array([.62, .46, .62]), min(1, max(0, (v - hz) / .6))) if v > hz else mix(np.array([.90, .58, .50]), np.array([.24, .24, .36]), min(1, (hz - v) / hz)); return sky * 1.05 + np.array([1.2, .80, .40]) * (math.exp(-(x / .30) ** 2 * 3) * (math.exp(-((v - hz) / .10) ** 2) + (.55 if v < hz else 0) * (.6 + .4 * math.sin(v * 90))))
 ye = MOUTH + 13.2; K.add('sea_end', facing(sheet(lambda u, v: np.array([AX + (u * 2 - 1) * (tw + .1), ye, zb - .05 + v * (th + .1)]), 13, 25, far_sea), [0, -1, 0]), 'lamp')

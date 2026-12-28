@@ -1,6 +1,6 @@
 """The workshop every place is built in: ground, walls with holes in, crooked houses, rooms, stairs, shelves, and the lamp it is all lit by.
 A place script says `from place import *`, puts things into the Kit `K`, fills in `P`, and calls finish()."""
-import json, time, types, signs, oldstone
+import json, time, types, signs, oldstone, pools
 from oldstone import *
 from things import *
 QUICK = os.environ.get('QUICK'); T0 = time.time()
@@ -10,7 +10,7 @@ WOODC, TEAL, CREAM, ROSE, BUT, TERRA, MOSS = [hexc(h) for h in ('#a8805c', '#6f8
 GREY, IRON, BRASS, INK = hexc('#a08c70'), hexc('#54463a'), hexc('#e0a844'), hexc('#20130c'); STONE = np.array([1.0, .97, .94]); SILVER = hexc('#c2ae8c'); LEAD, UP = hexc('#7d7a70'), np.array([0, 0, 1.])
 rnd = np.random.default_rng(77); O = Old(K, rnd); wall, spire, hole = O.wall, O.spire, O.hole; O_ROOT = ROOTC
 # what a place has to say about itself
-P = types.SimpleNamespace(name='', x=(-10, 10), y=(-10, 10), st=.5, see=.5, cuts=((), ()), gh=lambda x, y: np.zeros(np.broadcast(np.asarray(x), np.asarray(y)).shape), path=None, soil=None, tosun=None, sun=((1, .75, .48), 4.7, .035), fill=((-.32, .74, -.60), (1, .81, .62), .62, 1.5), env='sky_world', envk=1.75, envc=(1, .8, .6), least=(.160, .130, .096), leaf=(.19, .155, .115), lamps=[], lampk=30, hide=set(), dark=set(), lit=None, own=[], res=2048, at={}, ponds=[], extra={}, spare=(1.5, 1.35, 1.25), knobs={}, props=set(), groundc=(.34, .27, .15), scale=4., bounce=3, rough=1.1)
+P = types.SimpleNamespace(name='', x=(-10, 10), y=(-10, 10), st=.5, see=.5, cuts=((), ()), gh=lambda x, y: np.zeros(np.broadcast(np.asarray(x), np.asarray(y)).shape), path=None, soil=None, tosun=None, sun=((1, .75, .48), 4.7, .035), fill=((-.32, .74, -.60), (1, .81, .62), .62, 1.5), env='sky_world', envk=1.75, envc=(1, .8, .6), least=(.160, .130, .096), leaf=(.19, .155, .115), lamps=[], panes=[], pools=None, lampk=30, hide=set(), dark=set(), lit=None, own=[], res=2048, at={}, ponds=[], extra={}, spare=(1.5, 1.35, 1.25), knobs={}, props=set(), groundc=(.34, .27, .15), scale=4., bounce=3, rough=1.1)
 def gh(x, y): return P.gh(x, y)
 def sunfrom(az, el): a, e = math.radians(az), math.radians(el); return np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
 def at(name, x, y, f=None, z=None):
@@ -82,6 +82,7 @@ def pierced(g, a, b, z0, z1, holes=(), thick=.24, mat=('plaster', 'plaster'), co
 def pane(g, pos, s0, s1, z0, z1, col=TEAL, bars=(2, 2), lit=None, w=.055, out=0., glow='g_lamp', dim=1., curtain=None, side=1, frame=True, deep=.05, fw=.07):
     """a window in a pierced wall. lit: None = dark glass, else its glow. curtain: colour"""
     m = lambda s, z, q=0: pos(s, z, out + side * q); up = (0, 0, 1); n = unit(pos(s0, z0, 1) - pos(s0, z0, 0)) * side; L = s1 - s0; H = z1 - z0; K.group(glow, light='none')
+    if lit is not None: P.panes.append((m(s0, z0), m(s1, z0), m(s0, z1), m(s0, z0) + n, tuple(np.asarray(lit, float) * dim)))
     if lit is not None: K.add(glow, facing(sheet(lambda u, v: m(s0 + L * u, z0 + H * v, -deep), 5, 5, lambda u, v: np.asarray(lit, float) * dim * (1.35 - .45 * abs(u - .5) - .5 * (1 - v))), n), 'lamp')
     else: K.add(g, facing(sheet(lambda u, v: m(s0 + L * u, z0 + H * v, -deep), 3, 3, lambda u, v: hexc('#4a3a30') * (1 + .8 * v)), n), 'glass')
     if curtain is not None:
@@ -379,7 +380,15 @@ def again(I):
 
 def finish():
     """light it, bake the light into vertex colour and a ground map, write the files"""
-    out = f'{ASSETS}/{P.name}'; os.makedirs(out, exist_ok=True); tmp = f'{PREV}/{P.name}'; os.makedirs(tmp, exist_ok=True); K.build(); GO, HGT = ground(); K.objs['ground'] = GO; m = vcol_material('groundm'); GO.data.materials.append(m); s = bpy.context.scene; ns = 16 if QUICK else P.extra.pop('samples', 72); SC = P.scale
+    out = f'{ASSETS}/{P.name}'; os.makedirs(out, exist_ok=True); tmp = f'{PREV}/{P.name}'; os.makedirs(tmp, exist_ok=True)
+    def keep():                                            # what pools.py needs to know, so that the lamplight can be laid again without baking
+        import pickle
+        pickle.dump(dict(name=P.name, x=P.x, y=P.y, scale=P.scale, h=HGT, opts=P.pools, lamps=P.lamps, panes=P.panes, solid=K.col, dark={n for n, g in K.g.items() if g['light'] in ('none', 'ao')}), open(f'{tmp}/pools.pkl', 'wb'))
+    def mask():                                            # where the ground is paved, where it is bare, and how it varies
+        MR = 1024; X, Y = np.meshgrid(np.linspace(*P.x, MR), np.linspace(P.y[1], P.y[0], MR)); PP = np.stack([X, Y], -1); jit = (spectral(MR, 1.7, 6, 200, 8) - .5) * P.rough
+        pv_ = np.clip(.5 - (P.path(PP) + jit * .55) / .34, 0, 1) if P.path else np.ones((MR, MR)); soil = np.clip(.5 - (P.soil(PP) + jit * .5) / .5, 0, 1) if P.soil else np.zeros((MR, MR)); save_img(f'{out}/ground_mask.webp', again(np.stack([pv_, soil, spectral(MR, 2.4, 1, 24, 14)], -1)), 92)
+    if os.environ.get('POOLS'): HGT = ground()[1]; keep(); mask(); return pools.run(tmp, out)
+    K.build(); GO, HGT = ground(); K.objs['ground'] = GO; m = vcol_material('groundm'); GO.data.materials.append(m); s = bpy.context.scene; ns = 16 if QUICK else P.extra.pop('samples', 72); SC = P.scale
     world_color(P.envc, P.envk)
     if P.env: nt = s.world.node_tree; env = nt.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(f'{TEX}/{P.env}.png'); bg = nt.nodes['Background']; nt.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = P.envk
     if P.tosun is not None and P.sun: sun(-np.asarray(P.tosun), *P.sun)
@@ -415,9 +424,8 @@ def finish():
     im = bpy.data.images.new('lm', RES, RES, float_buffer=True); nt = m.node_tree; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = im; nt.nodes.active = tx
     for o in s.objects: o.select_set(False)
     GO.select_set(True); bpy.context.view_layer.objects.active = GO; s.cycles.samples = 12 if QUICK else getattr(P, 'gs', 40); bpy.ops.object.bake(type='DIFFUSE', pass_filter={'INDIRECT', 'DIRECT'}, margin=4, target='IMAGE_TEXTURES')
-    a = np.empty(RES * RES * 4, np.float32); im.pixels.foreach_get(a); nt.nodes.remove(tx); LM = calm(settle(a.reshape(RES, RES, 4)[::-1, :, :3].astype(float), 5 if QUICK else 3), 3); LM = np.maximum(LM, np.array(P.least) * .8); LM = again(LM); save_img(f'{out}/ground_light.webp', srgb(LM / SC), 94); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
-    MR = 1024; X, Y = np.meshgrid(np.linspace(*P.x, MR), np.linspace(P.y[1], P.y[0], MR)); PP = np.stack([X, Y], -1); jit = (spectral(MR, 1.7, 6, 200, 8) - .5) * P.rough
-    pv_ = np.clip(.5 - (P.path(PP) + jit * .55) / .34, 0, 1) if P.path else np.ones((MR, MR)); soil = np.clip(.5 - (P.soil(PP) + jit * .5) / .5, 0, 1) if P.soil else np.zeros((MR, MR)); save_img(f'{out}/ground_mask.webp', again(np.stack([pv_, soil, spectral(MR, 2.4, 1, 24, 14)], -1)), 92)
+    a = np.empty(RES * RES * 4, np.float32); im.pixels.foreach_get(a); nt.nodes.remove(tx); LM = calm(settle(a.reshape(RES, RES, 4)[::-1, :, :3].astype(float), 5 if QUICK else 3), 3); LM = np.maximum(LM, np.array(P.least) * .8); np.save(f'{tmp}/ground_raw.npy', LM.astype(np.float16)); LM = again(LM); save_img(f'{out}/ground_light.webp', srgb(LM / SC), 94); log('ground light', RES, 'mean', LM.mean().round(3), 'max', LM.max().round(2))
+    mask()
     by = {}; rr = np.random.default_rng(2)
     for i, c in enumerate(order): by.setdefault((c[8], c[0]), []).append(i)
     lf = np.array(P.leaf)
@@ -443,7 +451,8 @@ def finish():
     L['peeps'] = [dict(p=g2t(q['p']), n=g2t(q['n']), w=round(q['w'], 3), h=round(q['h'], 3)) for q in an.get('peeps', [])]; L['ponds'] = [[q[0], -q[1], q[2], q[3]] for q in P.ponds]; L.update(P.extra); json.dump(L, open(out + '/layout.json', 'w'))
     for n in K.objs: K.objs[n].hide_render = False
     for n in P.props: bpy.data.objects.remove(K.objs.pop(n))
-    export_glb([o for o in K.objs.values() if o.parent is None], f'{out}/{P.name}.glb', export_normals=False)
+    export_glb([o for o in K.objs.values() if o.parent is None], f'{tmp}/raw.glb' if P.pools else f'{out}/{P.name}.glb', export_normals=False)
+    if P.pools: keep(); pools.run(tmp, out)
     for f in P.own:                                        # its own lettering, and anything else nobody else wants
         from PIL import Image
         src = f'{TEX}/{f}_{P.name}.png'; im = Image.open(src if os.path.exists(src) else f'{TEX}/{f}.png'); im.save(f'{out}/{f}.webp', quality=94, method=5, exact=im.mode == 'RGBA')
