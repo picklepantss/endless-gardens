@@ -1,11 +1,11 @@
 // The hedges are flats. Knock at a shutter and somebody may come to it.
 import * as THREE from 'three';
 import { Rig, Spring, damp } from './puppetry.js';
-import { dressPuppet } from './assets.js';
+import { dressPuppet } from './assets.js'; import { shade } from './fuse.js';
 const TINT = ['#ffffff', '#e9ffe2', '#ffe2d0', '#ffffff', '#ffe9f0', '#d8e6ff', '#fff0c8'];
 const AJAR = 2.02;      // shutters rest nearly shut, with a chink of light
 export class Windows {
-  constructor(A, scene, G) { this.G = G; this.list = (A.L.windows || []).map(w => { const root = A.clone(w.i % 2 ? 'res_b' : 'res_a'), probe = dressPuppet(root, G.gain, TINT[w.i % TINT.length]); const N = new THREE.Vector3(...w.n), rig = new Rig(root); probe.amb.value.setRGB(.62, .44, .38); probe.sun.value = .05; root.visible = false; scene.add(root); rig.lidBase = .05;
+  constructor(A, scene, G) { this.G = G; this.list = (A.L.windows || []).map(w => { const root = A.clone(w.i % 2 ? 'res_b' : 'res_a'), probe = dressPuppet(root, G.gain, TINT[w.i % TINT.length]); shade(root); const N = new THREE.Vector3(...w.n), rig = new Rig(root); probe.amb.value.setRGB(.62, .44, .38); probe.sun.value = .05; root.visible = false; scene.add(root); rig.lidBase = .05;
       return { ...w, N, rig, root, probe, L: A.nodes[`shut_${w.i}_L`], R: A.nodes[`shut_${w.i}_R`], open: 0, to: 0, sp: new Spring(38, 6.5), up: 0, t: 0, y0: w.p[1] + .03, id: 'res' + w.i }; }); this.speaking = null; }
   knock(w, lines) { const G = this.G; w.t = 9; if (w.to < 1) { w.to = 1; G.snd.play('shutter', { x: w.p[0], z: w.p[2] }); w.delay = .75; w.lines = lines; } else { w.delay = .25; w.lines = lines; w.rig.wide = 1.2; } }
   update(dt) { const G = this.G; for (const w of this.list) { const d = Math.hypot(G.pl.p.x - w.p[0], G.pl.p.z - w.p[2]); const ang = Math.max(-.05, w.sp.step(w.to, dt)), leaf = AJAR - ang * (AJAR + .12); if (w.L) w.L.rotation.y = -leaf; if (w.R) w.R.rotation.y = leaf; if (w.to && !w.lines) { w.t -= dt; if (w.t < 0 || (d > 6.5 && w.t < 7)) { w.to = 0; G.snd.play('shutter', { x: w.p[0], z: w.p[2] }); } }

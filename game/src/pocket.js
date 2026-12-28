@@ -2,7 +2,7 @@
 // He never does anything with the controls. He looks at things, ducks when she runs, and now and then somebody asks him what he has got.
 import * as THREE from 'three';
 import * as SK from '../vendor/utils/SkeletonUtils.js';
-import { Rig, Spring, damp } from './puppetry.js'; import { dressPuppet } from './assets.js';
+import { Rig, Spring, damp } from './puppetry.js'; import { dressPuppet } from './assets.js'; import { shade } from './fuse.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), S = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); }, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const A = V(), B = V(), C = V(), D = V(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m1 = new THREE.Matrix4(), m2 = new THREE.Matrix4();
 // where he can come out: which part of her he is sitting in, where he is when he is up and when he is down, the way he faces and leans, and what he puts his hands on
@@ -11,7 +11,7 @@ export const SEATS = {
   pocket: { bone: 'hips', p: [-.112, -.030, .018], q: [-.095, -.150, .010], f: -.75, x: .26, squat: 1, rim: [[-.136, .124, .072], [-.166, .124, .008]], pole: [.8, .2, -.6], maxY: 1.2 }
 };
 export class Lodger extends Rig {
-  constructor(G, src) { super(SK.clone(src)); this.G = G; this.probe = dressPuppet(this.root, G.gain, null, true); this.s = .86; this.root.scale.setScalar(this.s); this.seat = 'hood'; this.up = 0; this.to = 0; this.out = 0; this.hid = 2; this.br = 0; this.mouth = 0; this.sleep = 0; this.eye = V(); this.eyeT = 0; this.at = V(); this.sp = {}; for (const n of ['up', 'jaw', 'nose', 'ear', 'spr', 'sprz']) this.sp[n] = new Spring(n === 'up' ? 130 : n === 'jaw' ? 260 : 95, n === 'up' ? 15 : n === 'jaw' ? 20 : 4.5); for (const s of ['L', 'R']) this.b['thigh' + s].scale.setScalar(.02); this.sit(); }
+  constructor(G, src) { super(SK.clone(src)); this.G = G; this.probe = dressPuppet(this.root, G.gain, null, true); shade(this.root); this.s = .86; this.root.scale.setScalar(this.s); this.seat = 'hood'; this.up = 0; this.to = 0; this.out = 0; this.hid = 2; this.br = 0; this.mouth = 0; this.sleep = 0; this.eye = V(); this.eyeT = 0; this.at = V(); this.sp = {}; for (const n of ['up', 'jaw', 'nose', 'ear', 'spr', 'sprz']) this.sp[n] = new Spring(n === 'up' ? 130 : n === 'jaw' ? 260 : 95, n === 'up' ? 15 : n === 'jaw' ? 20 : 4.5); for (const s of ['L', 'R']) this.b['thigh' + s].scale.setScalar(.02); this.sit(); }
   sit() { G_bone(this.G, SEATS[this.seat].bone).add(this.root); }
   // is he the one we can see, or is he out there somewhere being himself?
   get in() { const G = this.G, c = G.area?.crew?.thimble; return !!G.state.flags.thimble && !G.state.flags.bo_bye && G.mode !== 'title' && !(c && !c.gone && c.root.visible) && !this.lent; }

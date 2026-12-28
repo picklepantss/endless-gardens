@@ -1,7 +1,7 @@
 // What a place is. Its set, its people, what can be knocked on, what can be done there. The engine (game.js) asks; the place answers.
 // Everything here has a sensible default, so a place only says what is particular to it.
 import * as THREE from 'three';
-import { cull, resting } from './fuse.js'; import { World } from './collide.js'; import { buildSky, evening } from './look.js'; import { Probe, dressPuppet } from './assets.js'; import { Actor, idleJob } from './actor.js'; import { Windows } from './windows.js'; import { Wild } from './wild.js'; import { wrap } from './camera.js'; import { Spring } from './puppetry.js'; import { FRIENDS } from './friends.js';
+import { cull, resting, shade } from './fuse.js'; import { World } from './collide.js'; import { buildSky, evening } from './look.js'; import { Probe, dressPuppet } from './assets.js'; import { Actor, idleJob } from './actor.js'; import { Windows } from './windows.js'; import { Wild } from './wild.js'; import { wrap } from './camera.js'; import { Spring } from './puppetry.js'; import { FRIENDS } from './friends.js';
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), ease = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); }, pick = a => a[Math.random() * a.length | 0];
 export class Area {
   constructor(G, A, def) {
@@ -32,7 +32,7 @@ export class Area {
   reader(tex) { const im = tex.image, c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 512, 512); const d = x.getImageData(0, 0, 512, 512).data, B = this.L.bounds; return (wx, wz) => { const u = Math.min(511, Math.max(0, (wx - B[0]) / (B[1] - B[0]) * 511)) | 0, v = Math.min(511, Math.max(0, (B[3] + wz) / (B[3] - B[2]) * 511)) | 0; return d[(v * 512 + u) * 4] / 255; }; }
   paved(x, z) { return this.mask ? this.mask(x, z) > .5 : true; }
   floorAt(x, z) { return this.paved(x, z) ? 'paving' : 'lawn'; }
-  person(id, src, o = {}, tint) { const root = this.A.clone(src), pr = dressPuppet(root, this.G.gain, tint); this.root.add(root); const g = new (o.as || Actor)(root, id, this.w, o); g.probe = pr; this.crew[id] = cull(g); if (!o.mute) this.actions.push({ id: 'hello_' + id, g, label: 'Say hello', at: () => g.p, r: o.reach || 1.75, on: () => !g.gone && !g.busy && (this.G.busyWith !== g || !this.G.talk.busy), go: () => this.G.hello(g) }); return g; }
+  person(id, src, o = {}, tint) { const root = this.A.clone(src), pr = dressPuppet(root, this.G.gain, tint); this.root.add(root); const g = new (o.as || Actor)(root, id, this.w, o); g.probe = pr; this.crew[id] = cull(g); g.shade = shade(root); if (!o.mute) this.actions.push({ id: 'hello_' + id, g, label: 'Say hello', at: () => g.p, r: o.reach || 1.75, on: () => !g.gone && !g.busy && (this.G.busyWith !== g || !this.G.talk.busy), go: () => this.G.hello(g) }); return g; }
   // one of the four. home(id) says where they are when they aren't walking with her; nowhere, unless a place says otherwise
   friend(id) { const F = FRIENDS[id], g = this.person(id, id, { x: 0, z: 0, f: 0, tall: F.tall, r: F.r, gait: F.gait, lid: .04 }); this.friends = [...(this.friends || []), id]; return g; }
   home(id) { return this.def.home?.[id]; }

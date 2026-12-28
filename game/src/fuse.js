@@ -3,6 +3,7 @@
 //   s.on(false)                                back to the many, while they have got to move separately
 //   fuse(list, into, null, .1)                 the same, for looking at from a long way off: nothing smaller than .1 is kept
 //   resting(list, into)                      the same for doors and shutters, which mostly do nothing
+//   shade(root)                                one plain shape to cast somebody's shadow. casts(list, on) puts it on and off
 //   cull(g)                                    somebody who isn't in the picture isn't drawn. a puppet waves its arms about, so it gets a good big circle
 import * as THREE from 'three';
 export function fuse(list, into, skip, coarse = 0, first = true) {
@@ -24,3 +25,21 @@ export function resting(list, into, wait = .5) {
 // everything within a hand's breadth of everything else might as well be the same place
 function lump(P, I, q) { const at = new Map(), rep = new Uint32Array(P.length / 3), out = [], c = x => Math.round(x / q) + 4096; for (let i = 0; i < rep.length; i++) { const k = (c(P[i * 3]) * 8192 + c(P[i * 3 + 1])) * 8192 + c(P[i * 3 + 2]); let r = at.get(k); if (r === undefined) at.set(k, r = i); rep[i] = r; } const seen = new Set(); for (let i = 0; i < I.length; i += 3) { const a = rep[I[i]], b = rep[I[i + 1]], d = rep[I[i + 2]]; if (a === b || b === d || a === d) continue; const k = (Math.min(a, b, d) * 4194304 + Math.max(a, b, d)) * 8 + (a + b + d) % 8; if (seen.has(k)) continue; seen.add(k); out.push(a, b, d); } return new Uint32Array(out); }
 export function cull(g) { const b = new THREE.Box3(), c = new THREE.Vector3(), s = new THREE.Vector3(); g.root.updateWorldMatrix(true, true); g.root.traverse(o => { if (o.isBone) b.expandByPoint(s.setFromMatrixPosition(o.matrixWorld)); }); if (b.isEmpty()) return g; b.getCenter(c); const r = b.getSize(s).length() * .5 + .75; g.root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = true; if (o.isSkinnedMesh) o.boundingSphere = new THREE.Sphere(o.worldToLocal(c.clone()), r / o.getWorldScale(s).x); }); return g; }
+// A shadow has no buttons. One plain shape that goes where somebody's bones go, instead of a second drawing of everything they have on. Gives back whatever casts it, for casts()
+const CUT = new WeakMap(), PLAIN = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+export function shade(root, q = .024) {
+  const by = new Map(), out = [], M = new THREE.Matrix4(), v = new THREE.Vector3(); root.updateWorldMatrix(true, true);
+  root.traverse(o => { if (!o.isMesh || !o.layers.isEnabled(1)) return; if (!o.isSkinnedMesh) { out.push(o); return; } const k = [o.skeleton.bones[0].uuid, o.skeleton.bones.length, ...o.bindMatrix.elements, ...o.matrixWorld.elements].join(); if (!by.has(k)) by.set(k, []); by.get(k).push(o); });
+  for (const L of by.values()) { const a = L[0], S = a.skeleton; let g = CUT.get(a.geometry);
+    if (!g) { const s = M.multiplyMatrices(S.bones[0].matrixWorld, S.boneInverses[0]).getMaxScaleOnAxis() / a.getWorldScale(v).x; let nv = 0, ni = 0; for (const o of L) { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
+      const P = new Float32Array(nv * 3), I = new Uint32Array(ni), J = new Uint16Array(nv * 4), W = new Float32Array(nv * 4); let v0 = 0, i0 = 0; for (const o of L) { const { position: p, skinIndex: j, skinWeight: w } = o.geometry.attributes, ix = o.geometry.index; for (let i = 0; i < p.count; i++) { for (let k = 0; k < 3; k++) P[(v0 + i) * 3 + k] = p.getComponent(i, k); for (let k = 0; k < 4; k++) { J[(v0 + i) * 4 + k] = j.getComponent(i, k); W[(v0 + i) * 4 + k] = w.getComponent(i, k); } } for (let i = 0; i < ix.count; i++) I[i0 + i] = v0 + ix.getX(i); v0 += p.count; i0 += ix.count; }
+      g = few({ position: [P, 3], skinIndex: [J, 4], skinWeight: [W, 4] }, lump(P, I, q / s)); CUT.set(a.geometry, g); }
+    const m = new THREE.SkinnedMesh(g, PLAIN); m.name = 'shade'; m.position.copy(a.position); m.quaternion.copy(a.quaternion); m.scale.copy(a.scale); a.parent.add(m); m.bindMode = a.bindMode; m.bind(S, a.bindMatrix); m.boundingSphere = a.boundingSphere; m.frustumCulled = a.frustumCulled; m.layers.set(1); for (const o of L) o.layers.disable(1); out.push(m); }
+  return out; }
+// the same for something made of wood, hung on `into`
+export function shadeSolid(root, into, q = .05) { const L = [], M = new THREE.Matrix4(), v = new THREE.Vector3(); root.updateWorldMatrix(true, true); const inv = new THREE.Matrix4().copy(into.matrixWorld).invert(); root.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && o.layers.isEnabled(1)) L.push(o); }); let nv = 0, ni = 0; for (const o of L) { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; }
+  const P = new Float32Array(nv * 3), I = new Uint32Array(ni); let v0 = 0, i0 = 0; for (const o of L) { const p = o.geometry.attributes.position, ix = o.geometry.index; M.multiplyMatrices(inv, o.matrixWorld); for (let i = 0; i < p.count; i++) v.fromBufferAttribute(p, i).applyMatrix4(M).toArray(P, (v0 + i) * 3); for (let i = 0; i < ix.count; i++) I[i0 + i] = v0 + ix.getX(i); v0 += p.count; i0 += ix.count; o.layers.disable(1); }
+  const m = new THREE.Mesh(few({ position: [P, 3] }, lump(P, I, q)), PLAIN); m.name = 'shade'; m.layers.set(1); into.add(m); return [m]; }
+export function casts(list, on) { for (const m of list) m.layers[on ? 'enable' : 'disable'](1); }
+// only the corners that are still in use
+function few(A, I) { const at = new Map(), g = new THREE.BufferGeometry(), J = new Uint16Array(I.length); for (let i = 0; i < I.length; i++) { let k = at.get(I[i]); if (k === undefined) at.set(I[i], k = at.size); J[i] = k; } for (const n in A) { const [a, s] = A[n], b = new a.constructor(at.size * s); for (const [o, k] of at) for (let c = 0; c < s; c++) b[k * s + c] = a[o * s + c]; g.setAttribute(n, new THREE.BufferAttribute(b, s)); } g.setIndex(new THREE.BufferAttribute(J, 1)); g.computeBoundingSphere(); return g; }

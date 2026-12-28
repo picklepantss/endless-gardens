@@ -1,5 +1,4 @@
 // The Valley of Bells. A bridge that grows under anybody in a hurry, a house with its front taken off, five sheep asleep on a railway, and a tram that would rather not.
-import { cull } from '../fuse.js';
 import * as THREE from 'three';
 import { Area, V, UP, ease, wrap } from '../area.js'; import { damp } from '../camera.js'; import { look } from '../look.js'; import { Spring } from '../puppetry.js'; import { Actor, idleJob } from '../actor.js'; import { Nine } from '../nine.js'; import { halo, beam } from '../glow.js';
 import { keep, letGo, both } from '../bottles.js'; import { seatable, sits, rises, stood, nellSits, nellRises, nellStood } from '../seat.js';

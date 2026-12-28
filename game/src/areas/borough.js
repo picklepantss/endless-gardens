@@ -18,7 +18,7 @@ const LAMPS = 8, lampAt = i => V(-1.7, 3.1 + Math.max(0, (i - 1) * .30), -14.2 -
 export default class Borough extends Area {
   build() { const { N, w, G, L } = this, f = () => this.f, P = (id, src, o = {}, t) => this.person(id, src, { x: HOME[id][0], z: HOME[id][1], f: HOME[id][2], ...o }, t);
     P('heel', 'heel', { r: .26, lid: .10 }); P('ho', 'ho', { r: .2, gait: 1.25 }); P('heave', 'heave', { r: .42, gait: .75, lid: .22 }); P('latch', 'latch', { r: .26, y: .72, reach: 2.5 }); P('tolley', 'tolley', { r: .24, gait: 1.2 }); P('lamplighter', 'lamplighter', { r: .24, lid: .16 }); P('knitter', 'knitter', { r: .26, lid: .18 }); P('pip', 'child', { r: .16, tall: .66, gait: 1.3 }, '#bcd6c0'); P('child', 'child', { r: .16, tall: .66, y: 2.6, gait: 1.3 }); P('courier', 'courier', { r: .2, tall: 1.0, gait: 1.5, reach: 1.3 });
-    this.friend('pell'); this.friend('brindle'); this.commonTargets(); this.ajar = {}; this.sew();
+    this.friend('pell'); this.friend('brindle'); this.commonTargets(); this.ajar = {}; this.hush(N.arch_paper, .075); this.sew();
     for (const k of DOORS) { const d = L.doors[k], n = V(Sn(L.at[k].f), 0, C(L.at[k].f)), p = V(d.p[0] + d.d[0] * d.w / 2, d.p[1] + 1.22, d.p[2] + d.d[2] * d.w / 2).addScaledVector(n, .05); this.targets.push({ kind: 'door', id: k, m: 'wood', r: 1.55, pri: .3, p, n, on: () => !this.ajar[k] }); }
     this.targets.push({ kind: 'flatdoor', m: 'wood', r: 1.5, pri: .3, p: V(-13.08, 1.2, -11.07), n: V(1, 0, 0), on: () => this.swings.flat_door.to < .5 }, { kind: 'town', m: 'wood', r: 1.6, pri: .2, p: V(1, 1.3, 16.32), n: V(0, 0, -1) }, { kind: 'belldoor', m: 'wood', r: 1.4, pri: .1, p: V(-1.08, 1.2, 12.6), n: V(1, 0, 0), on: () => !G.routes.joined('bell') });
     for (const k of ['flat_door', 'bell_door', 'shop_door']) this.bar(k); this.piano0 = N.piano.position.clone(); this.arch = L.arch;
@@ -38,6 +38,8 @@ export default class Borough extends Area {
     // ropes, washing, a line and a bucket for whoever is down there
     this.rope = [N.rope_unit, N.rope_unit.clone(true), N.rope_unit.clone(true)]; this.root.add(this.rope[1], this.rope[2]); this.wash = [0, 1, 2, 3, 4, 5, 6].map(i => N['wash_' + i]).filter(Boolean); this.ends = L.line.map(q => V(...q)); this.lineK = 0; this.crumbs = []; this.region = 'elbow'; this.said = 0; }
   // what never moves is sewn together, the near half of the town and the far half. nearly all of it can be seen from nearly everywhere, so there is nothing to be saved by keeping it in a hundred and forty pieces
+  // the lamp in the café went on shining on the wall after they had moved the café
+  hush(node, most) { node.traverse(o => { const c = o.geometry?.attributes.color; if (c) for (let i = 0; i < c.count; i++) { const l = c.getX(i) * .3 + c.getY(i) * .59 + c.getZ(i) * .11; if (l > most) c.setXYZ(i, ...[c.getX(i), c.getY(i), c.getZ(i)].map(v => v * most / l)); } }); }
   sew() { const { N, A } = this, half = [[], []], b = new THREE.Box3(), c = new THREE.Vector3(); for (const n in N) if (N[n].parent === A.root && /^(st_(?!gap)|in_|far$|far_lamp$|vale$|g_)/.test(n)) half[b.setFromObject(N[n]).getCenter(c).z < -12 ? 1 : 0].push(N[n]); this.sewn = half.map(L => fuse(L, A.root)); this.quiet = ['stall', 'arch_L', 'arch_R', 'arch_ring', 'arch_paper', 'flat_paper', 'crate', 'st_gap']; }
   // where along the washing line. k: 0 the terrace, 1 the top drawer
   onLine(k, o = V(), sag = .85) { return o.lerpVectors(this.ends[0], this.ends[1], k).setY(this.ends[0].y + (this.ends[1].y - this.ends[0].y) * k - sag * 4 * k * (1 - k)); }
