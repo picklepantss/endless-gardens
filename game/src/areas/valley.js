@@ -43,6 +43,7 @@ class Sheep extends Actor {
 
 export default class Valley extends Area {
   build() { const { N, w, G, L } = this; for (const c of w.list) if ((c.id || c.m) === 'edge' && c.x > 62.5 && c.z1 < 1.4) c.climb = 1;          /* (whoever hops down off the bank can get up it again) */
+    for (const [x, z, hw, hd, low] of [[61.5, 15.6, .1, 2.8], [60.7, -20.4, .1, 5.8], [75.6, 12.6, 14.2, .1], [75.4, -17.6, 14.9, .1], [89.8, 4.8, .1, 8], [89.8, -11.4, .1, 6.4], [19.6, -8.96, 2.8, .1, 2]]) w.add({ t: 'b', x, z, hw, hd, a: 0, z0: low ?? -6, z1: 16, m: 'wood', id: 'end', air: () => true });          // the hills by the tram stop are for wandering about in. round the back of the valley there is nothing to see; and the bench is not a way over the fence
     const f = () => this.f, P = (id, src, o, t) => this.person(id, src, o, t), WOOL = ['#fff2dc', '#f3ddc8', '#ffffff', '#ead0c4', '#fff0d8']; w.veil(23.3, -13.3, 27, -15.7, 3.4, 4.8);
     MEADOW.forEach(([x, z, a], i) => P('s' + i, 'sheep', { x, z, f: a, as: Sheep, name: 'sheep', r: .30, scale: [1, .94, 1.06, .9][i], note: NOTE[i], reach: 1.6 }, WOOL[i]));
     LIE.forEach(([s, c, q], i) => { const p = cut(s, c); P('f' + i, 'sheep', { x: p[0], z: p[1], f: Math.atan2(-q * -CUT.d[1], -q * -CUT.d[0]) + [.2, -.16, -.12, .22, .1][i], as: Sheep, name: 'sheep', r: .32, scale: [1.02, .96, 1, .93, 1.05][i], note: NOTE[4 + i], reach: 1.9 }, WOOL[(i + 2) % 5]); this.crew['f' + i].loll = [.24, -.2, .18, -.26, .2][i]; });

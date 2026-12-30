@@ -33,7 +33,7 @@ const DINERS = [['res_a', 3, 1.05, '#ffd2bc', -8.85, -70.62], ['child', 5, 1.22,
 export default class Sea extends Area {
   build() { const { N, w, L } = this, F = () => this.f; for (const c of w.list.filter(c => c.id === 'end' && c.z1 < 2)) w.add({ ...c, z0: c.z1, z1: 3.4, id: 'rail', climb: 0, air: () => true });          /* (nobody goes over the rail off the top of a trunk) */
     this.region = 'pier'; this.boat = { x: 5.5, z: -20.42, a: PI, vx: 0, vz: 0, w: 0, y: 0, roll: 0, tip: 0, hit: 0 }; this.dims = {}; this.afloat = {}; this.lean = 0; this.leanTo = 0; this.open = 0; this.q = V(); this.rowed = [];
-    for (const id of ['boards', 'gap_e', 'gap_w', 'piece']) this['c_' + id] = w.byId(id); this.gone = w.list.filter(c => c.id === 'gone');
+    for (const id of ['boards', 'gap_e', 'gap_w', 'piece']) this['c_' + id] = w.byId(id); Object.assign(this.c_piece, { x: this.c_piece.x - .5, hw: this.c_piece.hw + .5 });          /* (as far as the stage behind it: the ground dips in between) */ this.gone = w.list.filter(c => c.id === 'gone');
     // nobody walks off the bottom step
     for (const [x, z, hw, hd] of [[5.5, -18.78, .95, .08], [4.52, -18, .06, .80], [6.48, -18, .06, .80], [3.8, -66.72, .95, .08], [2.86, -67.3, .06, .55], [4.74, -67.3, .06, .55]]) w.add({ t: 'b', x, z, hw, hd, a: 0, z0: -1, z1: 1.25, m: 'wood', id: 'end' }); this.deck = w.add({ t: 'b', x: 0, z: 0, hw: .92, hd: 1.6, a: 0, z0: -.4, z1: .19, m: 'wood', id: 'ferry', on: false });
     this.lights(); this.water(); this.stage();

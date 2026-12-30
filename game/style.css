@@ -104,8 +104,11 @@ kbd{font:inherit;font-size:.82em;display:inline-block;min-width:1.65em;text-alig
 #nub{width:54px;height:54px;border-radius:50%;background:rgba(248,230,196,.62)}
 .round{position:absolute;right:26px;bottom:34px;width:88px;height:88px;border-radius:50%;background:rgba(196,104,72,.72);pointer-events:auto;text-align:center;font-size:18px}
 .round.b{right:26px;bottom:134px;width:auto;height:auto;min-width:88px;min-height:52px;max-width:min(56vw,250px);padding:9px 18px 11px;border-radius:1.6em 1.4em 1.7em 1.3em;line-height:1.12;background:rgba(109,106,44,.88)}
+.round.h{right:130px;bottom:38px;width:64px;height:64px;font-size:16px;background:rgba(74,42,24,.62)}
 .round[hidden]{display:none}
-#stick,.round{transition:opacity .25s}
+[data-verb=knock][hidden]~.h{right:30px}
+#stick{transition:opacity .25s,transform .18s,border-color .2s}.round{transition:opacity .25s}
+#stick.held{transition:opacity .25s,border-color .2s;background:rgba(248,230,196,.18)}#stick.full{border-color:rgba(248,200,140,.95)}
 .staged #stick,.staged .round{opacity:0;pointer-events:none;transition:opacity .5s .35s}          /* somebody else's turn: the ring and the buttons get out of the way */
 .small{position:absolute;top:12px;right:12px;display:flex;gap:8px;pointer-events:auto;font-size:18px;text-shadow:0 1px 6px #2a1408}
 .small button{padding:8px 13px 10px;background:rgba(44,23,11,.46);border-radius:1.1em 1.3em 1em 1.2em}
@@ -123,7 +126,7 @@ kbd{font:inherit;font-size:.82em;display:inline-block;min-width:1.65em;text-alig
 .touch #ask button:active{border-color:var(--apricot);background:rgba(90,48,22,.92)}
 .touch #ui :focus-visible{outline:none}
 .touch #ask button{padding:.5em 1.2em .58em}
-.touch #talk{padding-left:164px;padding-right:128px}          /* between the ring and the buttons */
+.touch #talk{padding-left:164px;padding-right:204px}.touch #talk:has(#ask:not([hidden])){padding-right:128px}.touch:has(#ask:not([hidden])) .h{visibility:hidden}          /* between the ring and the buttons */
 .touch.staged #talk{padding-left:5vw;padding-right:5vw}
 @media (max-width:720px){#title{background:linear-gradient(0deg,rgba(40,20,8,.9),rgba(40,20,8,0) 74%)}.row{grid-template-columns:1fr 130px;gap:12px}.touch #talk{padding:0 5vw 204px}.touch.staged #talk{padding-bottom:max(40px,9vh)}}
 @media (max-width:560px){#hear{flex-direction:column;gap:.3em}}          /* a heard thing on a narrow screen: the beats above, the words below */

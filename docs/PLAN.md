@@ -32,6 +32,7 @@ downloaded models and no generated images: only shapes, noise, light and brush f
 | `camera.js`, `walls.js` | Where to look from. It minds the plan of the place, and then the walls as they were really built, because houses here lean out over the street. With a wall at one of her shoulders it looks over the other |
 | `nell.js`, `actor.js`, `puppetry.js`, `seat.js` | Live posing: planted feet, swinging coat, eyes before heads, sitting down |
 | `friends.js`, `pocket.js` | Whoever is walking with her, and whoever lives in her coat |
+| `loose.js` | What has been left lying about and goes when she walks into it: a ball, a tin, windfalls, somebody's wool |
 | `bottles.js`, `nine.js`, `glow.js`, `windows.js`, `wild.js` | Things that turn up in more than one place |
 | `talk.js` | Lines and sound captions. Never holds the player still |
 | `map.js`, `linen.js` | Her map, in biro. His map, in thread |
@@ -85,6 +86,7 @@ knocks at everything, several times over, with the sound on. It finds what a sto
 `tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
 garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
 `tests/slow.mjs` lives a long way from the exchange: every painting arrives late, and still nobody may see a place before all of it is there.
+`tests/move.mjs` is about her feet: they stay where they are put, walls are slid along, turning round is turning round, a hop goes over nothing she couldn't have walked to, and it is the same on a slow machine, a fast one and a phone.
 `tests/tidy.mjs` goes twice round the whole kingdom and finds nothing left lying about: no place but the one she is in and the one before it.
 `tests/film.mjs` and `tests/peek.mjs` take pictures; `tests/shots.mjs` takes the ones in `docs/shots`. `tests/doorway.mjs` takes the one that hangs inside the archive's front door.
 

@@ -30,9 +30,10 @@ itself, too, if you've been going round in circles. And knock on things.
 
 | | Keyboard and mouse | Gamepad | Touch |
 | --- | --- | --- | --- |
-| Walk | W A S D or arrows | Left stick | Push the ring |
-| Run | Shift | RB, RT or click the left stick | Push it all the way |
+| Walk | W A S D or arrows | Left stick | Left thumb down, low on the left, and push |
+| Run | Shift (or always, in Settings) | Push the stick all the way, or RB | Push further |
 | Look | Mouse | Right stick | Drag |
+| Hop | Space | A, when there's nothing to do | Hop |
 | **Knock** | F or left click | X | Knock |
 | Talk, read, lift, sit, climb in | E | A | The button that appears |
 | **Which way?** | H | LB | Which way? |

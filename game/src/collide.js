@@ -1,6 +1,8 @@
 // A place as the game understands it: upright boxes and cylinders, a height field, and any water. A box marked cam is only there for the camera.
 export class World {
   constructor(L) { this.L = L; this.list = L.colliders.map((c, i) => ({ ...c, i, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), on: true })); this.H = L.height; this.ponds = L.ponds || (L.pond ? [L.pond] : []); }
+  // a bank too steep to walk up, for somebody going that way (a unit's length). anything lower than her knee is only a bump
+  steep(x, z, dx, dz) { return this.ground(x + dx * .3, z + dz * .3) - this.ground(x - dx * .15, z - dz * .15) > .62; }
   byId(id) { return this.list.find(c => c.id === id); }
   add(c) { const o = { on: true, ca: Math.cos(c.a || 0), sa: Math.sin(c.a || 0), ...c, i: this.list.length }; this.list.push(o); return o; }
   ground(x, z) { const H = this.H, fx = Math.min(Math.max((x - H.x0) / H.st, 0), H.nx - 1.001), fy = Math.min(Math.max((-z - H.y0) / H.st, 0), H.ny - 1.001), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = j * H.nx + i, h = H.h;
