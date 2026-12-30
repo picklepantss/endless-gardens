@@ -60,11 +60,11 @@ float h31(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz +
 vec3 glint(vec3 wp, vec3 cam, float t, float k){ vec3 v = cam - wp; float d = length(v); if (d > 15.) return vec3(0.); float s = d < 2.6 ? 120. : d < 6. ? 62. : 28.; vec3 q = wp * s, i = floor(q); float r = h31(i); if (r > .030) return vec3(0.);
   vec3 f = fract(q) - .5; float dot_ = smoothstep(.46, .08, length(f)); float a = h31(i + 7.) * 6.283, tw = sin(a * 9. + dot(v / d, vec3(cos(a) * 34., 21., sin(a) * 34.)) + t * (.5 + r * 30.)); return vec3(1., .70, .32) * dot_ * pow(max(tw, 0.), 9.) * k * smoothstep(15., 7., d) * 1.0; }`;
 // ---------------------------------------------------------------- the set (light already painted on)
-export function setMaterial(name, gain, scale, coat) {
+export function setMaterial(name, gain, scale, coat, panes) {
   const lamp = name === 'lamp', card = name.startsWith('c_'), m = new THREE.ShaderMaterial({
     name, side: card ? THREE.DoubleSide : THREE.FrontSide, vertexColors: true,
-    uniforms: { ...look, map: { value: lamp ? null : texture(name) }, uGain: { value: lamp ? 1 : gain * scale }, uCoat: { value: new THREE.Vector3(...(coat?.[name] || COAT[name] || [1, 1, 1])) }, uFlash: { value: 0 }, uDim: { value: 1 } },
-    defines: { ...(card ? { CARD: 1 } : {}), ...(lamp ? { LAMP: 1 } : {}), ...(GLINT[name] ? { GLINT: GLINT[name].toFixed(2) } : {}) },
+    uniforms: { ...look, map: { value: lamp ? panes ? texture(panes) : null : texture(name) }, uGain: { value: lamp ? 1 : gain * scale }, uCoat: { value: new THREE.Vector3(...(coat?.[name] || COAT[name] || [1, 1, 1])) }, uFlash: { value: 0 }, uDim: { value: 1 } },
+    defines: { ...(card ? { CARD: 1 } : {}), ...(lamp ? { LAMP: 1 } : {}), ...(lamp && panes ? { PANES: 1 } : {}), ...(GLINT[name] ? { GLINT: GLINT[name].toFixed(2) } : {}) },
     vertexShader: /* glsl */`
       varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform float uTime, uWind; uniform vec3 uNell;
       #ifdef CARD
@@ -80,7 +80,12 @@ export function setMaterial(name, gain, scale, coat) {
       varying vec2 vUv; centroid varying vec3 vC; varying vec3 vW; uniform sampler2D map; uniform vec3 uCoat; uniform float uGain, uFlash, uTime, uDim, uNear, uPart; uniform vec3 uNell; ${FOG} ${SHADOW} ${GLITTER}
       void main(){
       #ifdef LAMP
-        vec3 c = vC * 4.0 * vec3(1.12, .64, .27) * uDim; c *= .94 + .06 * sin(uTime * 2.1 + vW.x * 3. + vW.y); gl_FragColor = vec4(applyFog(c * 1.25, vW), 1.); return;
+        vec3 c = vC * 4.0 * vec3(1.12, .64, .27) * uDim; c *= .94 + .06 * sin(uTime * 2.1 + vW.x * 3. + vW.y);
+        #ifdef PANES
+          // an arch with nothing behind it but light: somebody has begun on the evening there, and not got any further
+          float b = dot(c, vec3(.333)), pale = smoothstep(.70, .77, c.b / max(c.r, .001)) * smoothstep(3.2, 2.5, b); if (pale > 0.) { float e = b / 2.; vec2 q = vec2(.54 + (vW.x - vW.z) * .013 + uTime * .0006, .81 - vW.y * .088); vec3 s = texture2D(map, q, 1.5).rgb; c = mix(c, mix(s * 3.4, vec3(1.55, 1.22, 1.45) * e, .42) * (.55 + .55 * e), pale); }
+        #endif
+        gl_FragColor = vec4(applyFog(c * 1.25, vW), 1.); return;
       #else
         vec4 t = texture2D(map, vUv);
         #ifdef CARD

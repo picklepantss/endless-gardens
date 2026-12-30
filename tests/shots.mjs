@@ -8,10 +8,10 @@ const SHOTS = [
   { n: '2-mind-the-clock', area: 'shop', at: 'start', run: 3, view: [1.5, 1.45, -.4, -.3, 1.25, -3.4, 50] },
   { n: '3-please-shut-the-gate', area: 'garden', flags: { knocker: 1 }, nell: [-2.1, 3.3, PI - .35], run: 2, view: [-3.6, 1.25, 6.2, -1.6, 1.95, 0, 56] },
   { n: '4-whose-idea-was-this', area: 'maze', flags: { ...GONE, ma_door: 1, ma_yard: 1 }, pal: 'pell', nell: [-8.0, -15.4, PI + .5], run: 2, view: [-6.5, 1.35, -12.9, -10.5, 2.5, -21, 58] },
-  { n: '5-the-crooked-borough', area: 'borough', flags: TOWN, pal: 'pell', nell: [.35, 4.2, PI + .25], pell: [-.75, 2.6, PI - .3], run: 3, view: [-1.9, 1.65, 7.4, 1.6, 3.6, -10, 50] },
+  { n: '5-the-crooked-borough', area: 'borough', flags: TOWN, pal: 'pell', nell: [.2, 2.7, PI + .25], pell: [-.95, 1.9, PI - .3], run: 3, view: [-1.9, 1.65, 7.4, 1.6, 3.6, -10, 50] },
   { n: '6-look-under-a', area: 'archive', flags: { ...TOWN, bo_gap: 1, bo_loft: 1, ar_in: 1 }, nell: [2.6, -2.9, PI * 1.05], run: 2, view: [4.7, 1.0, .4, -3.2, 5.2, -5.4, 66] },
   { n: '7-the-valley-of-bells', area: 'valley', flags: { ...TOWN, bo_road: 1, va_in: 1 }, clues: ['registry'], pal: 'brindle', nell: [5.2, 5.4, 1.75], run: 2, view: [-1.2, 4.15, 8.0, 26, 2.6, -2.5, 50] },
-  { n: '8-number-nine', area: 'tram', at: 'valley', flags: { ...TOWN, va_in: 1, tr_in: 1, morrow: 1, nine: 1, thimble: 1 }, clues: ['registry'], run: 4, js: 'G.area.title(1/60, G.c3)' },
+  { n: '8-number-nine', area: 'tram', at: 'valley', flags: { ...TOWN, va_in: 1, tr_in: 1, morrow: 1, nine: 1, thimble: 1 }, clues: ['registry'], run: 4, js: 'for (let i = 0; i < 110; i++) { G.area.crew.morrow.taskLook = new THREE.Vector3(-.3, 2.1, -.6); G.tick(1 / 60); } G.talk.stop(); G.ui.pencil(null); G.area.title(1/60, G.c3)' },
   { n: '9-nobody-finished-it', area: 'palace', flags: { ...TOWN, va_in: 1, morrow: 1, nine: 1, thimble: 1, faces: 1, pa_in: 1 }, clues: ['registry'], pal: 'pell', nell: [1.6, 15.2, PI + .2], run: 2, view: [4.4, .75, 17.2, -1.2, 2.9, 8.6, 50] },
   { n: '10-something-for-the-fire', area: 'sea', flags: { ...TOWN, morrow: 1, nine: 1, thimble: 1, faces: 1, pa_in: 1, se_in: 1 }, clues: ['registry', 'notice'], nell: [-5.75, 8.9, .15], run: 3, view: [-3.0, 1.7, 5.2, -6.9, 2.75, 16, 54] }
 ];

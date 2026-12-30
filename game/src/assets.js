@@ -20,13 +20,14 @@ export class Assets {
   async place(def) {
     const dir = def.id + '/', cast = {}, own = {}, bits = [this.json(BASE + dir + 'layout.json'), this.glb(dir + def.id), this.json(WORDS + def.id + '.json').catch(() => ({})), ...(def.people || []).map(n => this.person(n).then(s => { cast[n] = s; }))];
     const [L, set, words] = await Promise.all(bits); for (const n of L.own || def.own || []) own[n] = fetchTexture(n, dir); await texturesReady(); Object.assign(textures, own);
-    const nodes = {}, mats = {}, lk = def.look || {}, make = n => setMaterial(n, L.gain[n] || 1, L.scale, lk.coat), get = n => mats[n] ||= make(n);
+    const nodes = {}, mats = {}, lk = def.look || {}, make = n => setMaterial(n, L.gain[n] || 1, L.scale, lk.coat, lk.panes), get = n => mats[n] ||= make(n);
     set.scene.traverse(o => { if (o.name && !nodes[o.name]) nodes[o.name] = o; if (!o.isMesh) return; const n = bare(o.material.name);
       if (o.name.startsWith('ground')) o.material = groundMaterial(L, lk.ground); else if (n === 'water') o.material = waterMaterial(lk.sky?.map); else if (n === 'shade') { o.material = shadeMaterial(textures.shade_lawn, .74, false); o.renderOrder = 2; } else if (n === 'shade_cloth') { o.material = shadeMaterial(textures.shades, .90, true); o.material.uniforms.uPh.value = Math.random() * 6; o.renderOrder = 3; } else o.material = get(n); });
     await texturesReady(); return { L, words, root: set.scene, nodes, own, cast, fresh: make, clone: n => SK.clone(cast[n]) };
   }
-  // let go of a set nobody is in
-  free(A) { A.root.traverse(o => { o.geometry?.dispose(); if (o.material && !Array.isArray(o.material)) o.material.dispose(); }); for (const n in A.own) A.own[n].dispose(); }
+  // let go of a place nobody is in: the set, the people, and all that was hung up in it. (whatever the next place has too, a face or a tin of paint, is on the shelf
+  // here, and goes back onto the card by itself the first time it is wanted. an evening is long and a phone is small)
+  free(A, root = A.root) { const T = new Set(), F = new Set(); root.traverse(o => { if (o.geometry) F.add(o.geometry); if (o.skeleton) F.add(o.skeleton); for (const m of [o.material].flat()) if (m) { F.add(m); if (m.map) T.add(m.map); for (const k in m.uniforms || {}) if (m.uniforms[k].value?.isTexture) T.add(m.uniforms[k].value); } }); for (const n in A.own) T.add(A.own[n]); for (const q of [...F, ...T]) q.dispose(); }
 }
 export function dressPuppet(root, gain, tint, solid) { const probe = { solid, amb: { value: new THREE.Color(.4, .35, .4) }, sun: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) } }; if (tint) probe.tint.value.set(tint); root.traverse(o => { if (!o.isMesh) return; const n = bare(o.material.name); if (n === 'lamp') { o.material = setMaterial('lamp', 1, 1); return; } o.material = puppetMaterial(n, gain[n] || 1, probe); o.frustumCulled = false; o.layers.enable(1); }); root.userData.probe = probe; return probe; }
 // read the baked ground light under somebody's feet, so they belong to the place they stand in

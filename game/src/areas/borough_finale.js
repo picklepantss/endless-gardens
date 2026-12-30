@@ -20,7 +20,7 @@ export const FINALE = {
   // called whenever somebody is on the way here
   async more(assets) { const f = this.f, k = f.back ? 'dawn' : f.plan ? 'pale' : 'dusk'; if (k !== (this.hour || 'dusk')) { this.sky?.free(); this.look = hour(this.def.look, k); this.sky = buildSky(this.look.sky); } this.hour = k; if (f.plan) texture('oldmap'); if (f.back && !this.row) await this.fetchRow(assets); await texturesReady(); },
   // Lantern Row, with everybody in it
-  async fetchRow(assets) { const { w, G, L } = this, R = await assets.place({ id: 'borough_row', look: this.def.look, people: ['nine', 'pike', 'morrow', 'thimble'] }); if (this.row) return; Object.assign(this.A.cast, R.cast); const N = this.R = R.nodes; this.row = R.root; this.root.add(R.root);
+  async fetchRow(assets) { const { w, G, L } = this, R = await assets.place({ id: 'borough_row', look: this.def.look, people: ['nine', 'pike', 'morrow', 'thimble'] }); if (this.row) return; Object.assign(this.A.cast, R.cast); const N = this.R = R.nodes; this.row = R.root; this.root.add(R.root); w.walls?.add(R.root);
     this.rowCols = R.L.colliders.map(c => { const q = { ...c, id: 'lr_' + (c.id || ''), row: 1 }; L.colliders.push(q); return w.add(q); }); Object.assign(L.at, R.L.at); L.doors.gran_door = R.L.doors.gran_door; this.swings.gran_door = { o: N.gran_door, to: 0, max: -1.3, s: new Spring(16, 5.2) }; this.bar('gran_door'); this.seats = R.L.seats;
     // where there was nothing, there is a road
     const hole = w.ground.bind(w); w.ground = (x, z) => { const h = hole(x, z); return this.f.back && h < -.4 && inRow(x, z) ? Math.max(h, Math.abs(x - 1) < 1.9 ? dip(z) : 0) : h; };

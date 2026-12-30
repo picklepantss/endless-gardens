@@ -115,6 +115,54 @@ def hedge_box(a, b, z0, z1, thick, cell=.55, rnd=.35, amp=.13, seed=0, uv=.36, s
     V = np.concatenate(V); F = np.concatenate(F); U = np.concatenate(UV)
     t = np.clip((V[:, 2] - z0) / max(H, .1), 0, 1)[:, None]; C = mix(np.array([.82, .73, .56]), np.array([1.12, 1.05, .90]), t ** .8) * (1 + .16 * n3(V, .5, seed + 9))[:, None]
     return V, F, U, C
+def opening(part, o, axes, lo, hi):
+    """a box-shaped opening cut clean through a part. The box lies at the point o along three axes, from lo to hi. What is inside goes; what sticks out is cut along the edge"""
+    v, f, u, c = part; v = np.asarray(v, float); f = np.asarray(f); u = np.asarray(u, float); c = np.asarray(c, float); c = c if c.ndim == 2 else np.tile(c, (len(v), 1))
+    if f.shape[1] == 3: v, f, u, c = tri4(v, f, u, c)
+    A = np.asarray(axes, float); o = np.asarray(o, float); at_ = lambda p: (np.asarray(p) - o) @ A.T; D = at_(v)[f]; far = np.zeros(len(f), bool)
+    for k in range(3): far |= (D[:, :, k] <= lo[k]).all(1) | (D[:, :, k] >= hi[k]).all(1)
+    V, C, F, U = list(v), list(c), [], []; known = {}
+    def put(q):                                            # one polygon of (point, uv, colour, number), as a fan
+        ids = []
+        for p, w, col, i in q:
+            if i is None: key = tuple(np.round(p, 5)); i = known.get(key)
+            if i is None: i = known[key] = len(V); V.append(p); C.append(col)
+            ids.append(i)
+        for j in range(1, len(q) - 1): F.append((ids[0], ids[j], ids[j + 1], ids[j + 1])); U.append((q[0][1], q[j][1], q[j + 1][1], q[j + 1][1]))
+    def split(q, k, h, s):                                 # -> what lies beyond the plane, what is left
+        d = [s * (at_(p[0])[k] - h) for p in q]; a, b = [], []
+        for i, p in enumerate(q):
+            r, e, g = q[(i + 1) % len(q)], d[i], d[(i + 1) % len(q)]; (a if e >= 0 else b).append(p)
+            if (e >= 0) != (g >= 0): t = e / (e - g); m = (p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t, p[2] + (r[2] - p[2]) * t, None); a.append(m); b.append(m)
+        return a, b
+    for i in np.flatnonzero(~far):
+        for tri in ((0, 1, 2), (0, 2, 3)):
+            if tri[1] == 2 and f[i][2] == f[i][3]: continue
+            q = [(v[f[i][j]], u[i][j], c[f[i][j]], int(f[i][j])) for j in tri]
+            for k in range(3):
+                for h, s in ((lo[k], -1), (hi[k], 1)):
+                    if len(q) < 3: break
+                    a, q = split(q, k, h, s)
+                    if len(a) > 2: put(a)
+    return np.array(V), np.concatenate([f[far], np.array(F, int).reshape(-1, 4)]), np.concatenate([u[far], np.array(U, float).reshape(-1, 4, 2)]), np.array(C)
+def spiral(kit, g, c, R, z0, z1, lamp, col, uv, n, a0, share=.4, rise=.21, base=0., newel=.13, door=0., roof=False, mat='oldstone', steps=None, amb=(.19, .135, .14), glow=(2.3, 1.35, .66), reach=.85, sky=(0, 0, 0), wall=1., tread=1.12, riser=.82):
+    """a round room seen from inside, with a stair winding up through it, lit by one lamp round the bend. Painted by hand, since no evening gets in. door: half the angle left open, looking east. n steps from angle a0, the first of them one rise above base. sky: what comes in from above, if it has no roof"""
+    kit.group(g, light='none'); c = np.array([c[0], c[1], 0.]); lamp = np.asarray(lamp, float); amb, glow, sky = np.array(amb), np.array(glow), np.array(sky); at_ = lambda r, a, z: c + [r * math.cos(a), r * math.sin(a), z]; out = lambda a: np.array([math.cos(a), math.sin(a), 0]); UP_ = np.array([0, 0, 1.])
+    def lit(p, m, k): d = lamp - p; r = np.linalg.norm(d); return np.asarray(col) * k * (amb + glow * (.30 + .70 * max(0., float(d @ m) / r)) / (1 + (r / reach) ** 2.4) + sky * math.exp(-(z1 - p[2]) / .55) * (.45 + .55 * max(0., m[2])))
+    def face(q, m, k=1., w=None, ns=None, mat=mat):
+        m = np.asarray(m, float); e = np.cross(UP_, m) if abs(m[2]) < .9 else np.array([1., 0, 0]); f = np.cross(m, e); w = w or [(p @ e, p @ f) for p in q]; ns = ns or [m] * len(q); k = np.broadcast_to(k, len(q))
+        kit.add(g, facing((np.array(q), np.array([range(len(q))]), np.array([w]) * uv, np.array([lit(p, x, y) for p, x, y in zip(q, ns, k)])), m), mat)
+    A = np.linspace(door, TAU - door, 18); H = np.linspace(z0, z1, max(3, int((z1 - z0) / .55)) + 1)
+    if roof and door: face([at_(0, 0, z1), at_(R, -door, z1), at_(R, door, z1)], -UP_, .6)
+    for a, b in zip(A[:-1], A[1:]):
+        if roof: face([at_(0, a, z1), at_(R, a, z1), at_(R, b, z1)], -UP_, .6)
+        for h, k in zip(H[:-1], H[1:]): q = ((a, h), (b, h), (b, k), (a, k)); face([at_(R, *s) for s in q], -out((a + b) / 2), wall, w=[(s * R, z) for s, z in q], ns=[-out(s) for s, _ in q])
+    top = z1 if roof else base + rise * n - .02
+    for i in range(10): a, b = TAU / 10 * i, TAU / 10 * (i + 1); face([at_(newel, a, z0), at_(newel, b, z0), at_(newel, b, top), at_(newel, a, top)], out((a + b) / 2), 1.05)
+    for i in range(n):
+        a, b, z, k = a0 + share * i, a0 + share * (i + 1) + .05, base + rise * (i + 1), (.94, 1.0, 1.06, .97, 1.03)[i * 3 % 5]; m = (a + b) / 2; r0 = newel * .77
+        for s, e, x, y in ((a, m, 1.12, 1.), (m, b, 1., .42)): q = [at_(r0, s, z), at_(R + .02, s, z), at_(R + .02, e, z), at_(r0, e, z)]; face(q, UP_, tread * k * np.array([x, x * .85, y * .85, y]), w=[(p[0] + .37 * i, p[1] + .61 * i) for p in q], mat=steps or mat)          # each step a stone of its own, worn pale at the front and dark at the back
+        lo = max(z - 2 * rise, z0); face([at_(r0, a, lo), at_(R + .02, a, lo), at_(R + .02, a, z), at_(r0, a, z)], (math.sin(a), -math.cos(a), 0), riser * k, mat=steps or mat)
 def facing(part, n):
     """an open panel, turned so that its painted side looks along n"""
     v, f, u, c = part; P = np.asarray(v, float)[np.asarray(f)]; m = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]).sum(0); return part if m @ np.asarray(n, float) > 0 else flip(part)

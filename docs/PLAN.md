@@ -29,6 +29,7 @@ downloaded models and no generated images: only shapes, noise, light and brush f
 | `areas/*.js` | One file per place: who lives there, what can be done, what happens. `areas/index.js` is the list |
 | `routes.js` | The rule about knocking. Dormant → heard → joined. No drawing; tested on its own |
 | `knock.js`, `player.js`, `collide.js` | Aiming and the swing; walking, climbing, crawling; what's solid, and what only the camera has to go round (`veil`: shutters, washing, signs) |
+| `camera.js`, `walls.js` | Where to look from. It minds the plan of the place, and then the walls as they were really built, because houses here lean out over the street. With a wall at one of her shoulders it looks over the other |
 | `nell.js`, `actor.js`, `puppetry.js`, `seat.js` | Live posing: planted feet, swinging coat, eyes before heads, sitting down |
 | `friends.js`, `pocket.js` | Whoever is walking with her, and whoever lives in her coat |
 | `bottles.js`, `nine.js`, `glow.js`, `windows.js`, `wild.js` | Things that turn up in more than one place |
@@ -68,7 +69,9 @@ says), `data/words/all.json` (what isn't said in any one place), `data/audio.jso
 3. `game/data/words/<id>.json`: what everybody says.
 4. `tests/walks/<id>.mjs`: somebody has to be able to walk through it.
 5. `node tools/squeeze.mjs game/assets/<id>/<id>.glb`. It takes away the triangles nobody would miss. The light is painted on the
-   corners of the triangles, so it looks at the light as well as the shape: a patch of evening sun on a flat wall stays.
+   corners of the triangles, so it looks at the light as well as the shape: a patch of evening sun on a flat wall stays. Then it sews
+   up the seams (`sew.mjs`), or the sky would glint through wherever a long edge runs past somebody else's corner. And it looks into the
+   brick houses to see which are empty, and writes that down in `layout.json`, so that the game can give those a dark inside.
 6. If there are lamps out of doors, set `P.pools`. `art/pools.py` then lays a warm pool under every lantern and the shape of every
    lit window on the ground, over the finished light. `python pools.py <id>` does that step alone.
 
@@ -82,6 +85,7 @@ knocks at everything, several times over, with the sound on. It finds what a sto
 `tests/whole.mjs` plays all of them, one after another, on one save. `tests/acceptance.mjs` is older and looks hard at the
 garden: what every surface says, the route both ways round, saves, speed, faces. `tests/sound.mjs` listens.
 `tests/slow.mjs` lives a long way from the exchange: every painting arrives late, and still nobody may see a place before all of it is there.
+`tests/tidy.mjs` goes twice round the whole kingdom and finds nothing left lying about: no place but the one she is in and the one before it.
 `tests/film.mjs` and `tests/peek.mjs` take pictures; `tests/shots.mjs` takes the ones in `docs/shots`. `tests/doorway.mjs` takes the one that hangs inside the archive's front door.
 
 They run in Chromium without a graphics card, with the test turning the handle, so they say nothing about how fast it is on

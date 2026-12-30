@@ -32,9 +32,10 @@ def gh(x, y):
     d = path_d(P); lawn = np.clip(d / 1.6, 0, 1); h = lawn * (.10 + .10 * n3(q, .35, 2)) + .015 * n3(q, 1.3, 5)
     pd = pond_d(P); h = h * np.clip((pd - .3) / 1.5, 0, 1); return np.where(pd < .1, -.75 * np.clip((.1 - pd) / .7, 0, 1), h)
 X0, X1, Y0, Y1 = -23, 25, -37, 23
+WELL = np.array([-1.75, 19.0])                                          # on the terrace: the top of a stair
 def ground():
     st = .5; nx, ny = int((X1 - X0) / st) + 1, int((Y1 - Y0) / st) + 1; X, Y = np.meshgrid(np.linspace(X0, X1, nx), np.linspace(Y0, Y1, ny)); Z = gh(X, Y)
-    V = np.stack([X, Y, Z], -1).reshape(-1, 3); idx = np.arange(nx * ny).reshape(ny, nx); F = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
+    V = np.stack([X, Y, Z], -1).reshape(-1, 3); idx = np.arange(nx * ny).reshape(ny, nx); F = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4); F = F[np.hypot(*(V[F].mean(1)[:, :2] - WELL).T) > 1.]
     o = fast_mesh('ground', V, F, np.tile([.34, .27, .15], (len(V), 1)), True); me = o.data; uv = np.stack([(V[:, 0] - X0) / (X1 - X0), (V[:, 1] - Y0) / (Y1 - Y0)], -1)
     me.uv_layers.new(name='UVMap').data.foreach_set('uv', uv[F.ravel()].ravel().astype(np.float32)); return o, dict(x0=X0, y0=Y0, st=st, nx=nx, ny=ny, h=[round(float(z), 3) for z in Z.ravel()])
 
@@ -488,7 +489,7 @@ K.anchors['label'] = L0.tolist()
 # --- the terrace: low climb, long look
 TZ = 1.05
 for i in range(18): x = -12.2 + i * 1.0; [K.add('st_stone', slab((x + (.5 if j % 2 else 0), 16.1, .17 + j * .35), (rnd.uniform(.9, 1.04), .42, .36), .06, (4, 2, 3), rotm(0, 0, rnd.normal(0, .02)), STONE * rnd.uniform(.85, 1.03), .018, .6, i * 5 + j), 'stone', True) for j in range(3)]
-K.add('st_terr', sheet_uv(lambda u, v: (-12.8 + 18.6 * u, 15.98 + 5.0 * v, TZ + .02 + .012 * math.sin(u * 40) * math.sin(v * 13)), 40, 12, np.array([1., .96, .95]), lambda u, v: (18.6 * u * .36, 5.0 * v * .36)), 'paving', True); K.box(-3.5, 18.6, 9.4, 2.6, 0, -1, TZ, 'stone', id='terrace', climb=1)
+K.add('st_terr', opening(sheet_uv(lambda u, v: (-12.8 + 18.6 * u, 15.98 + 5.0 * v, TZ + .02 + .012 * math.sin(u * 40) * math.sin(v * 13)), 40, 12, np.array([1., .96, .95]), lambda u, v: (18.6 * u * .36, 5.0 * v * .36)), (*WELL, TZ), np.eye(3), (-.61, -.61, -1), (.61, .61, 1)), 'paving', True); K.box(-3.5, 18.6, 9.4, 2.6, 0, -1, TZ, 'stone', id='terrace', climb=1)
 for i in range(4): z = TZ * (i + 1) / 5; K.add('st_stone', slab((-3.4, 15.75 - (3 - i) * .36, z / 2), (2.3, .40, z), .04, (7, 2, 3), None, STONE * rnd.uniform(.95, 1.05), .012, .6, 90 + i), 'stone', True); K.box(-3.4, 15.75 - (3 - i) * .36, 1.15, .2, 0, -1, z, 'stone', id='step')
 GX0, GX1 = -11.95, -10.75                                                # the way down: a small gate at the west end
 for i in range(15):                                                  # parapet: bulbous balusters
@@ -513,6 +514,22 @@ def bell_mark():
     global sp_done; c = np.array([-3.4, 20.55 - .245, TZ + .0]); 
     K.add('st_stone', slab((-3.4, 20.52, TZ + .44), (.72, .50, .80), .05, (4, 3, 4), None, STONE * 1.02, .01, .6, 101), 'stone', True)
 bell_mark(); mark('m_terrace', (-3.4, 20.255, TZ + .47), (1, 0, 0), (0, 0, 1), hexc('#b7a690'), 1, 'bell')
+def stairhead(R=.60, n=15, share=.45, rise=.21):
+    """the top of the stair that begins in the town's bell tower (borough.py): steps going down and round towards a light, a ring of old stones, and a lid with a bell on it, which the game slides aside"""
+    z = TZ + .02; c = np.array([*WELL, z]); q = np.random.default_rng(31); P3 = lambda r, a, h: c + [r * math.cos(a), r * math.sin(a), h]
+    spiral(K, 'st_well', c, R, z - 3.6, z + .03, c + [.30, -.24, -1.45], STONE, .6, n, 2.6 - share * (n - .5), share, rise, base=z - rise * (n + 1), newel=.06, amb=(.16, .10, .08), glow=(3.8, 1.9, .7), reach=1.0, sky=(1.15, .74, .46), wall=.72, tread=1.5, riser=.55, steps='stone')
+    e = np.cumsum(q.uniform(.8, 1.2, 11)); e = np.concatenate([[0], e / e[-1] * TAU])
+    for a, b in zip(e[:-1], e[1:]):                        # the ring, each stone its own height
+        a, b = a + .007, b - .007; h = .05 + q.normal(0, .008); r0, r1 = .575 + q.uniform(0, .012), .925 + q.uniform(-.03, .03); T_ = np.linspace(a, b, 4); k = q.uniform(.9, 1.08); top = STONE * 1.04 * k; side = STONE * .78 * k
+        for s, t in zip(T_[:-1], T_[1:]):
+            m = (s + t) / 2; o = np.array([math.cos(m), math.sin(m), 0]); w = lambda *p: np.array([[(r * .6 * math.cos(x) + a, r * .6 * math.sin(x) + b) for r, x in p]])
+            K.add('st_kerb', facing((np.array([P3(r0, s, h), P3(r1, s, h), P3(r1, t, h), P3(r0, t, h)]), np.array([[0, 1, 2, 3]]), w((r0, s), (r1, s), (r1, t), (r0, t)), np.tile(top, (4, 1))), (0, 0, 1)), 'stone')
+            for r, d in ((r0, -1), (r1, 1)): K.add('st_kerb', facing((np.array([P3(r, s, -.10), P3(r, t, -.10), P3(r, t, h), P3(r, s, h)]), np.array([[0, 1, 2, 3]]), np.array([[(s * r * .6, 0), (t * r * .6, 0), (t * r * .6, .09), (s * r * .6, .09)]]), np.tile(side, (4, 1))), o * d), 'stone')
+        for x, d in ((a, -1), (b, 1)): K.add('st_kerb', facing((np.array([P3(r0, x, -.04), P3(r1, x, -.04), P3(r1, x, h), P3(r0, x, h)]), np.array([[0, 1, 2, 3]]), np.array([[(0, 0), (.17, 0), (.17, .05), (0, .05)]]), np.tile(side * .8, (4, 1))), np.array([-math.sin(x), math.cos(x), 0]) * d), 'stone')
+    g = K.group('bell_lid', c); L_ = hexc('#c9b89c') * 1.12; v, f, u, k = lathe(c + [0, 0, -.035], [(.50, 0), (.555, .012), (.568, .03), (.566, .078), (.545, .094), (.50, .098), (.49, .090), (.47, .090), (.46, .099), (.30, .103), (.15, .105), (1e-4, .106)], np.array([L_ * k for k in (.6, .6, .7, .95, 1.1, 1.06, .62, .62, 1.06, 1.04, 1.03, 1.03)]), 30, (3, .1), capA=True, capB=False); top = v[f][..., 2].min(1) > z + .05; u[top] = (v[f][top][..., :2] - c[:2]) * .6; K.add(g, (v, f, u, k), 'stone', True)
+    B = [(-.045, -.045), (-.040, -.030), (-.030, -.005), (-.026, .025), (-.014, .046), (.014, .046), (.026, .025), (.030, -.005), (.040, -.030), (.045, -.045), (.0, -.050), (-.02, -.048), (-.045, -.045)]
+    for s in (B, [(.013 * math.cos(t), .062 + .013 * math.sin(t)) for t in np.linspace(0, TAU, 9)], [(-.013, -.052), (-.010, -.066), (0, -.071), (.010, -.066), (.013, -.052)]): K.add(g, tube([c + [x * 4.6, y * 4.6 - .01, .066] for x, y in s], [.012] * len(s), 6, L_ * .42), 'stone', True)
+stairhead()
 
 # =================================================================== the rest of the kingdom: a maze as far as the evening goes, and a town at the other end of it
 far = np.random.default_rng(12); K.group('far'); K.group('far_lamp', light='none', shadow=False); HILL = np.array([31., 152.])

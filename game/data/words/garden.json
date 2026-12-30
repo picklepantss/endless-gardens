@@ -582,12 +582,18 @@
    "…That was miles away."
   ]
  ],
+ "lid": [
+  [["nell", "It's hollow. It's hollow for ages."]],
+  [["nell", "That's the same bell as the one on the balustrade."]],
+  [["nell", "You don't put a lid on nothing."]]
+ ],
  "sounds": {
   "crockery": "Past the wall, crockery.",
   "vane": "Over the wall, the shed's weathervane goes round and round.",
   "benchopens": "Over the wall, stone doors swing open.",
   "shedopens": "Somewhere behind the gate, a door gives up.",
-  "farlight": "Down in the town, one window lights."
+  "farlight": "Down in the town, one window lights.",
+  "lidopens": "The lid moves over, like somebody making room on a bench."
  },
  "places": {
   "lane": "back of the shop",

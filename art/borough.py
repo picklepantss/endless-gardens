@@ -254,11 +254,22 @@ at('pell', TX_ + 1.0, TY_ + 1.25, 200, .1); lantern(-7.0, PY + .45, 2.35, (-7.0,
 # ================================================================ Elbow Lane, up from the maze
 house('eb', (3.2, -8.2), (3.2, -16.0), 5.0, 2, CLAY, 23, y=0, grp='st_south', doorat=None, windows={0: [(1.6, .9, 1.0, 1), (5.6, .8, .95)]}, roofc=hexc('#9a5f52')); house('ec', (9.2, -8.0), (3.2, -8.0), 5.0, 3, OCH, 29, y=0, grp='st_south', doorat=None, windows={0: [(1.35, .9, 1.0), (4.9, .9, 1.0, 2)]}, flank={1: {1: [], 2: [(1.7, .8, .95)]}}); knockdoor('d_soup', 6.35, -7.86, 0, 0, hexc('#a8483a'), num='no0', g='st_south')
 house('ed', (-1.5, -8.0), (-6.45, -8.0), 5.0, 3, SAGE, 37, y=0, grp='st_south', windows={0: [(3.65, .9, 1.0, 3)]}, flank={0: {1: [(3.55, .86, 1.0)], 2: [(2.7, .74, .9, 0), (4.25, .74, .9)]}}); knockdoor('d_sisters', -2.75, -7.86, 0, 0, hexc('#c9983c'), num='no1', g='st_south')
-BT = (-2.75, -12.6); bt = 'st_belltower'; K.group(bt); v, f, u, c = lathe((*BT, -.1), [(1.72, 0), (1.62, .5), (1.50, 2.6), (1.44, 5.6), (1.62, 5.7), (1.62, 6.0), (1.36, 6.05), (1.34, 7.6), (1.56, 7.7), (1.56, 7.9)], SANDY * .98, 20, (USC * 9.4, USC * 8.), rfun=lambda a, t: 1 + .03 * np.cos(a * 3 + t * 9) + .02 * np.cos(a * 7)); K.add(bt, (v, f, u, c), 'oldstone', True); K.cyl(*BT, 1.62, -1, 7, 'stone', id='belltower')
+BT = (-2.75, -12.6); bt = 'st_belltower'; K.group(bt); v, f, u, c = lathe((*BT, -.1), [(1.72, 0), (1.62, .5), (1.50, 2.6), (1.44, 5.6), (1.62, 5.7), (1.62, 6.0), (1.36, 6.05), (1.34, 7.6), (1.56, 7.7), (1.56, 7.9)], SANDY * .98, 20, (USC * 9.4, USC * 8.), rfun=lambda a, t: 1 + .03 * np.cos(a * 3 + t * 9) + .02 * np.cos(a * 7)); K.add(bt, opening((v, f, u, c), (*BT, 0), ((1, 0, 0), (0, 1, 0), UP), (0, -.5, -1), (3, .5, 2.08)), 'oldstone', True); K.cyl(*BT, 1.62, -1, 7, 'stone', id='belltower')
 v, f, u, c = lathe((*BT, 7.7), [(2.0, 0), (1.5, .7), (.9, 1.9), (.45, 3.2), (.06, 4.6)], hexc('#8a5a4c') * 1.3, 12, (6, 3)); v[:, 0] += .5 * np.clip((v[:, 2] - 7.7) / 4.6, 0, 1) ** 2; K.add(bt, (v, f, u, c), 'shingle', True); K.add(bt, ball((BT[0] + .52, BT[1], 12.35), .11, BRASS * 1.2, 9, 7), 'metal', True)
 for a in (0, math.pi / 2, math.pi, -math.pi / 2): p = np.array([BT[0] + math.cos(a) * 1.40, BT[1] + math.sin(a) * 1.40, 6.75]); K.group('g_dark', light='none'); K.add('g_dark', facing(quad([p + [-math.sin(a) * s, math.cos(a) * s, z] for s, z in ((-.32, -.55), (.32, -.55), (.32, .55), (-.32, .55))], INK * 1.4), (math.cos(a), math.sin(a), 0)), 'lamp')
 bd = wallpos(BT[0] + 1.52, BT[1], 90)                               # its little door. knock on the oval beside it
-K.add('g_dark', facing(quad([bd(-.44, 0, .02), bd(.44, 0, .02), bd(.44, 1.95, .02), bd(-.44, 1.95, .02)], INK * .9), (1, 0, 0)), 'lamp')
+def bellroom(g='st_bellroom'):
+    """what the little door opens on: a small round room, and stairs going up out of sight, towards a light. The other end of them is the lid in the garden's terrace"""
+    spiral(K, g, (*BT, 0), 1.42, -.05, 3.3, (*(np.array(BT) + [-.62, .95]), 2.95), SANDY, USC, 12, .52, .4, door=.36, roof=True)
+CLEAR = [((-1.40, -.72, -1), (1.36, -.30, 3.28)), ((1.0, -.75, -1), (1.50, .52, 3.28))]      # the house next door runs through the tower. from inside, nobody must notice
+def cleared(part):
+    v = part[0] - np.array([*BT, 0.])
+    for lo, hi in CLEAR:
+        if (v.max(0) > lo).all() and (v.min(0) < hi).all(): part = (*opening(part[:4], (*BT, 0), ((1, 0, 0), (0, 1, 0), UP), lo, hi), *part[4:])
+    return part
+for k_, q_ in K.g.items():
+    if k_ not in ('st_belltower', 'bell_door'): q_['parts'] = [p for p in map(cleared, q_['parts']) if len(p[1])]
+bellroom()
 for s in (-1, 1): [K.add(bt, slab(bd(s * .60, .22 + i * .44, .02), (.34, .32, .42), .04, (2, 2, 2), rotm(0, 0, rr.normal(0, .04)), SANDY * rr.uniform(1.0, 1.2), .02, USC, i + 40), 'oldstone', True) for i in range(5)]
 K.add(bt, slab(bd(0, 2.18, .02), (.40, 1.62, .34), .05, (2, 4, 2), None, SANDY * 1.15, .02, USC, 48), 'oldstone', True); gg = K.group('bell_door', bd(-.45, .02, .10)); K.add(gg, slab(bd(0, .98, .10), (.14, .88, 1.90), .04, (2, 4, 6), None, SANDY * .95, .02, USC, 49), 'oldstone', True); P.knobs['bell_door'] = dict(p=bd(-.45, .02, .10).tolist(), d=[0, 1, 0], w=.88); at('m_bell', BT[0] + 2.7, BT[1], 90)
 K.add(bt, slab(bd(1.0, .98, -.06), (.30, .52, 1.96), .05, (2, 3, 6), rotm(0, 0, .30), SANDY * 1.08, .015, USC, 51), 'oldstone', True); mark('m_bell', bd(1.03, 1.18, .145) + np.array([-.03, 0, 0]), (-.30, .954, 0) if False else (-math.sin(.30), math.cos(.30), 0), UP, hexc('#b7a690'), 1, 'bell'); lantern(BT[0] + 2.05, BT[1] - 1.05, 2.5, (BT[0] + 1.38, BT[1] - .85, 2.8), 1., 34)
