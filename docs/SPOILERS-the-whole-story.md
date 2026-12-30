@@ -42,7 +42,7 @@ What we do differently: nobody here is wicked. It is warmer, it is lived in, and
 ## The knocker rule
 Paired worn ovals. Dormant, heard, joined. First contact at either end wakes its mate; a contact at the *opposite* end joins them. Asking again gives the same clue.
 Nothing is ever used up, timed, or needs ears. Routes:
-1. `teaspoon` shed ↔ bench (garden) 2. `bell` terrace ↔ borough (the way back) 3. `piano` street wall ↔ upstairs flat (borough)
+1. `teaspoon` shed ↔ bench (garden) 2. `bell` terrace ↔ borough (a stair inside the tower, up to a lid in the terrace; both ways) 3. `piano` street wall ↔ upstairs flat (borough)
 4. `drawer` desk ↔ high cabinet (archive) 5. `thimble` cracked bell ↔ Morrow's chimney (valley, a shortcut) 6. `lantern` the arch ↔ under the tram stop (borough ↔ sea).
 `lantern` is the first knock in the game: it comes out of the box in the shop. **Two slow, three quick.**
 
@@ -87,8 +87,8 @@ Small private flags of a place start with its first letters (`bo_kettle`, `va_hi
 | to | at | from |
 |---|---|---|
 | maze | `garden` (the bottom of the terrace steps) · `town` (back out of the town door) | garden · borough |
-| garden | `maze` · `m_terrace` (out of the `bell` route) | maze · borough |
-| borough | `maze` (town door) · `m_bell` (out of the `bell` route) · `archive` (its front door) · `flat` · `valley` (the road gate) · `palace` (the avenue) · `arch` (walking through the arch, the finale) | |
+| garden | `maze` · `m_terrace` (up the stair, out of the lid) | maze · borough |
+| borough | `maze` (town door) · `m_bell` (beside the tower) · `garden` (down the stair, out of the tower door) · `archive` (its front door) · `flat` · `valley` (the road gate) · `palace` (the avenue) · `arch` (walking through the arch, the finale) | |
 | archive | `borough` · `pier` (up in the filing lift) | borough · sea |
 | valley | `borough` | borough |
 | tram | `valley` | valley |

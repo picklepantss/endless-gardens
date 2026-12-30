@@ -5,7 +5,7 @@
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import assert from 'assert/strict'; import { fileURLToPath } from 'url'; import { serve } from './serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright'), here = path.dirname(fileURLToPath(import.meta.url)), GAME = path.join(here, '..', 'game'), [mode, dir, ...only] = process.argv.slice(2), T0 = Date.now(); let n = 0, bad = 0;
 const check = async (name, f) => { n++; try { const r = await f(); console.log('ok   ' + name + (r ? '  — ' + r : '')); } catch (e) { bad++; console.log('FAIL ' + name + '\n       ' + String(e.message).split('\n').slice(0, 12).join('\n       ')); } };
-const port = 5950 + process.pid % 40, srv = await serve(port), b = await chromium.launch({ args: ['--headless'] }), p = await b.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message));
+const srv = await serve(), port = srv.address().port, b = await chromium.launch({ args: ['--headless'] }), p = await b.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message));
 await p.route('**/quiet-room', r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>quiet room</title>' })); await p.goto(`http://localhost:${port}/quiet-room`);
 
 // ---------------------------------------------------------------- what happens in the page
