@@ -9,6 +9,8 @@
     "test": "node tests/all.mjs",
     "test:rules": "node --test tests/routes.test.mjs tests/set.test.mjs",
     "test:nosy": "node tests/nosy.mjs",
-    "test:whole": "node tests/whole.mjs"
+    "test:whole": "node tests/whole.mjs",
+    "test:way": "node tests/follow.mjs",
+    "test:door": "node tests/door.mjs"
   }
 }

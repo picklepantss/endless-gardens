@@ -1,13 +1,13 @@
 // The street she lives on. 1989, the last Friday of summer. An ordinary place with one odd thing in it, which nobody has noticed because it is only a sign.
 import { Area, V, ease } from '../area.js'; import { damp } from '../camera.js'; import { Spring } from '../puppetry.js';
-export const def = { id: 'street', people: [], sound: 'street', cam: { fov: 2 },
+export const def = { id: 'street', first: 1, people: [], sound: 'street', cam: { fov: 2 },
   places: { snaps: [19.6, 1, 2.5], toys: [12.6, 1, 2.2], wash: [5.6, 1, 2.6], home: [-3, 1.4, 2.2], lane: [.85, -4, 2.4], sign: [13.2, 3, 1.6] }, extent: [-14, 25, -12, 13],
   look: { sun: [-.8425, .3256, .4293], sunC: [1.55, 1.08, .66], rimC: [1.4, .92, .55], lampC: [.30, .26, .21], fog: { near: [[1.0, .74, .47], [1.16, .86, .54]], far: [[.62, .47, .38], [.74, .56, .43]], from: 20, k: .0050, thin: .05, most: .90 }, grade: { exp: .84, dark: .70, lift: [.016, .011, .007], warm: [1.07, 1.0, .91], edge: [.84, .77, .70], glow: .9 },
     sky: { map: 'sky_street', tint: [1, 1, 1], glow: { az: -104, el: 11, size: 620, c: [1, .74, .42], a: .42 }, disc: { map: 'sun', az: -104, el: 11.5, size: 96, c: [1.2, 1.0, .74] }, clouds: [[480, 30, -92, 8, .0010, .1, .75], [380, 20, -118, 15, .0014, .5, .7], [420, 24, 60, 12, .0009, .3, .5]] }, motes: [1.7, 1.25, .72], petals: 14,
     ground: { grass: 'felt', stone: 'slabs', sandC: [.155, .135, .118], sandy: 1, stoneC: [.80, .74, .66], size: .5556, glint: .25 } } };
 const LAMPS = [2, 1, 0];
 export default class Street extends Area {
-  build() { const { N, w, G, L } = this, f = () => this.f; this.commonTargets(); for (const k in this.swings) this.bar(k); this.joined = w.list.filter(c => c.id === 'joined'); this.kite = N.kite.rotation.clone(); this.sign0 = N.lostsign.position.clone(); this.arm0 = { L: N.sleeve_L.position.clone(), R: N.sleeve_R.position.clone() }; this.signSp = new Spring(70, 4); this.fold = Math.random() * 6; this.sheet0 = N.fold_sheet.position.clone();
+  build() { const { N, w, G, L } = this, f = () => this.f; this.commonTargets(); for (const x of [-4.95, -1.25]) w.add({ t: 'b', x, z: .32, hw: .74, hd: .14, z0: 0, z1: .95, m: 'wood', id: 'windowbox' }); for (const k in this.swings) this.bar(k); this.joined = w.list.filter(c => c.id === 'joined'); this.kite = N.kite.rotation.clone(); this.sign0 = N.lostsign.position.clone(); this.arm0 = { L: N.sleeve_L.position.clone(), R: N.sleeve_R.position.clone() }; this.signSp = new Spring(70, 4); this.fold = Math.random() * 6; this.sheet0 = N.fold_sheet.position.clone();
     const post = w.byId('lamppost'), S = this.words;
     this.thing('snaps', [19.6, 1.2, .1], { r: 1.6 }); this.thing('posters', [13.2, 1.45, 2.55], { r: 1.7, label: 'Read' }); this.thing('toys', [12.1, 1.25, .1], { r: 1.5 }); this.thing('kite', L.kite, { r: 2.1, tall: 9, pri: -.8 }); this.thing('hop', [-11.3, .2, 1.6], { r: 1.3 }); this.thing('milk', N.milk.position, { r: 1.25, label: 'Read' }); this.thing('nameplate', N.nameplate.position, { r: 2.1, tall: 3, label: 'Read', pri: -.4 }); this.thing('gate', [27.4, 1.0, .25], { r: 1.6, label: 'Read' });
     this.thing('dot', [6.6, 1.5, .1], { r: 1.7, label: () => f().met_dot ? 'Talk' : 'Say hello', then: () => { f().met_dot = 1; } });
@@ -15,8 +15,9 @@ export default class Street extends Area {
       { id: 'in', label: 'Go in', p: V(.53, 1.1, -10.98), r: 1.5, on: () => f().sign, go: () => { G.co = this.goIn(); } });
     this.targets.push({ kind: 'home', m: 'wood', r: 1.4, p: V(-3.05, 1.45, .08), n: V(0, 0, 1), pri: .2 }); }
   reset() { const { N, f } = this, open = !!f.lane; N.joined.visible = !open; for (const c of this.joined) c.on = !open; N.nameplate.visible = true; N.nameplate2.visible = false; for (const i of LAMPS) N['streetlamp_' + i].visible = open; this.signK = f.sign ? 1 : 0; this.signTo = this.signK; for (const k in this.swings) this.swing(k, 0, { now: 1, snd: false }); this.hush = 0; }
-  begin() { const G = this.G; this.arrive('start'); G.snd.play('door.wood', { x: 19.6, z: 0 }); G.after(.5, () => G.snd.play('shopbell', { x: 19.6, z: 0 })); G.after(1.7, () => G.talk.say(this.words.intro)); G.after(5.2, () => G.ui.pencil(this.words.objective, 14)); }
+  begin() { const G = this.G; this.arrive('start'); G.snd.play('door.wood', { x: 19.6, z: 0 }); G.after(.5, () => G.snd.play('shopbell', { x: 19.6, z: 0 })); G.after(1.7, () => G.talk.say(this.words.intro, { done: () => { if (!this.f.lane) G.ui.pencil(this.words.objective, 14); } })); }
   title(dt, c) { const G = this.G, t = G.S.reduced ? 0 : G.titleT * .05; if (G.pl.p.x < 12) G.pl.place(15.4, 1.5, -Math.PI / 2 + .1); c.position.set(17.7 + Math.sin(t) * .3, 1.35 + Math.sin(t * .7) * .08, 3.1); c.lookAt(6, 2.35, -.9); return true; }
+  goal() { const f = this.f; return f.sign ? this.use('in') : f.lane ? this.walk(.85, -4.6) : this.use('key', { up: 1.1 }); }
   aim() { const f = this.f; return f.sign ? this.words.aim[2] : f.lane ? this.words.aim[1] : this.words.objective; }
 
   // ------------------------------------------------------------ it's always at the bottom
@@ -34,5 +35,6 @@ export default class Street extends Area {
     const q = (t * .30 + this.fold) % 1, up = ease(0, .22, q) - ease(.55, .8, q), away = ease(.78, .86, q) - ease(.93, 1, q); N.fold_L.rotation.z = -.15 - up * .55 + away * .5; N.fold_R.rotation.z = .15 + up * .55 - away * .5; N.fold_sheet.position.y = this.sheet0.y + up * .13; N.fold_sheet.scale.set(1 - ease(.40, .6, q) * .45 * (1 - ease(.93, 1, q)), 1 - away, 1); N.fold_body.rotation.z = Math.sin(t * .9) * .014;
     // the sign, and the arms it is going in with
     this.signK = damp(this.signK, this.signTo, this.signTo ? 1.25 : 9, dt); const k = this.signK, w = this.signSp.step(0, dt) * .12, s0 = this.sign0; N.lostsign.position.set(s0.x + .04 * k, s0.y + Math.sin(Math.min(1, k * 1.25) * Math.PI) * .16 + k * .26, s0.z - ease(.35, 1, k) * .85); N.lostsign.rotation.set(-ease(.2, .7, k) * .5, 0, w + Math.sin(k * 9) * .10 * (1 - k)); N.lostsign.visible = k < .985; for (const n of ['L', 'R']) { const a = N['sleeve_' + n]; a.visible = k > .001 || !!f.lane; a.visible = a.visible && k < .985; a.position.copy(this.arm0[n]).add(V(0, N.lostsign.position.y - s0.y, N.lostsign.position.z - s0.z)); a.rotation.z = w * (n === 'L' ? 1 : -1); }
+    if (!f.lane && !G.co && !G.going && p.x < -7.2 && !this.past && !G.talk.busy) { this.past = 1; G.talk.say(this.words.past); G.way.ask(); }
     if (f.lane && !f.sign && !G.co && !G.going && p.x > .1 && p.x < 1.6 && p.z < -3.4) G.co = this.sleeves(); }
 }

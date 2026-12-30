@@ -2,9 +2,13 @@
  "intro": [["nell", "How far does it go?"], ["pell", "Four inches."], ["nell", "It looks further."], ["pell", "I ran out of linen."]],
  "aims": {
   "walk": "there’s a way off this. I keep nearly seeing it",
-  "yard": "up there. if only somebody had some stairs",
-  "top": "along the walls, and down into the hedges",
-  "hedge": "the town’s just through here (it says)",
+  "yard": "there’s a gap, high up in the wall. those two have got some stairs. what if I stood in their way?",
+  "top": "along the top of the wall, and down into the hedges",
+  "hedge": "through the hedges. the town’s just through here (it says)",
+  "shy": "those doorways are shy. stand next to one, and look the other way",
+  "wait": "they’ve put it down! round to the bottom step, and up",
+  "ride": "stay on. it’s going round",
+  "gap": "there! off, through the gap in the wall",
   "done": "the Crooked Borough, through the door"
  },
  "laps": [

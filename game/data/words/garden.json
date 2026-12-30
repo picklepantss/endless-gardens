@@ -1,5 +1,5 @@
 {
- "objective": "the garden, then whatever's on the far side of that gate",
+ "objective": "the big gate, at the end of the path. whatever’s on the far side of it",
  "intro": [
   [
    "door",
@@ -609,11 +609,19 @@
   "label": "a promise",
   "tgate": "way down"
  },
+ "twigs": [["nell", "I'd never fit through that. It's all twigs."]],
  "aims": [
-  "the garden, then whatever's on the far side of that gate",
-  "up the steps. you can see the whole town from there",
-  "somebody with a beak. he knows my name",
-  "the little gate, the maze, the town. Pell's coming. he's cross with me"
+  "the big gate, at the end of the path. whatever’s on the far side of it",
+  "up the steps at the back. you can see the whole town from there",
+  "somebody with a beak. he knows my name. (show him the photograph)",
+  "out by the little gate, then the maze, then the town. Pell's coming. he's cross with me",
+  "the gate only opens from the inside. there must be some other way round. past the shed?",
+  "there’s a worn patch on the front of the potting shed. somebody used to knock there",
+  "something knocked back! like a teaspoon. where would there be teaspoons?",
+  "the tea tray, on the stone bench. lift it off",
+  "there’s a worn patch under the tray as well. knock on it",
+  "something knocked back, from over by the potting shed. knock there too",
+  "the bench has come open. I can crawl in"
  ],
  "things": {
   "tgate": [

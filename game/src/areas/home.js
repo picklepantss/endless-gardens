@@ -41,6 +41,7 @@ export default class Home extends Area {
     // everything has gone home, and so has she. nobody asked for the marble back
     if (G.S.ends && !G.hasSave()) { if (!this.kept) { const m = this.kept = new THREE.Group(), q = G.keep.getObjectByName('k_marble').clone(true); q.position.set(0, 0, 0); q.rotation.set(.4, .3, 0); q.visible = true; q.traverse(o => { if (o.isMesh) { o.layers.enable(0); o.material = MARBLE(); } }); const b = new THREE.Box3().setFromObject(q), z = b.getSize(V()).x / 2 || .012; q.position.sub(b.getCenter(V())); m.add(q); m.scale.setScalar(.021 / z); const g = new THREE.Mesh(new THREE.PlaneGeometry(.30, .30), SPILL()); g.rotation.x = -Math.PI / 2; g.position.set(-.16, .1325, .86); this.root.add(g); this.spill = g; m.position.set(-.16, .150, .86); this.root.add(m); this.lampy(0); } G.pl.place(-3.1, -1.6, 0, .4); this.kept.visible = this.spill.visible = true; this.kept.rotation.y = Math.sin(t * .8) * .7; const tall = c.aspect < .8; c.position.set(-.98 + Math.sin(t) * .05, .335 + Math.sin(t * .7) * .012, 1.34); c.lookAt(tall ? .90 : .95, tall ? -.12 : .43, tall ? .20 : .06); return true; }
     c.position.set(-4.4 + Math.sin(t) * .3, 1.35 + Math.sin(t * .7) * .08, 3.6); c.lookAt(7, 2.2, -.3); return true; }
+  goal() { const f = this.f; return !f.ho_in ? null : f.ho_key ? this.tap({ id: 'home', p: [-3.05, 1.45, .08], n: [0, 0, 1], y: 0 }) : super.use('key', { up: 1.1 }); }
   aim() { return this.words.aim[this.f.ho_key ? 1 : 0]; }
   safe() { return this.spot('start'); }
 

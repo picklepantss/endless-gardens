@@ -1,8 +1,8 @@
 // Keyboard, mouse, gamepad and touch all end up as the same handful of verbs.
-export const DEFAULTS = { fwd: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', run: 'ShiftLeft', act: 'KeyE', knock: 'KeyF', map: 'KeyM', pause: 'Escape' };
-export const VERBS = { fwd: 'Walk forward', back: 'Walk back', left: 'Walk left', right: 'Walk right', run: 'Run', act: 'Do the obvious thing', knock: 'Knock', map: "Nell's map", pause: 'Pause' };
+export const DEFAULTS = { fwd: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', run: 'ShiftLeft', act: 'KeyE', knock: 'KeyF', way: 'KeyH', map: 'KeyM', pause: 'Escape' };
+export const VERBS = { fwd: 'Walk forward', back: 'Walk back', left: 'Walk left', right: 'Walk right', run: 'Run', act: 'Do the obvious thing', knock: 'Knock', way: 'Which way?', map: "Nell's map", pause: 'Pause' };
 const ALT = { ArrowUp: 'fwd', ArrowDown: 'back', ArrowLeft: 'left', ArrowRight: 'right', ShiftRight: 'run', Enter: 'act', Space: 'act', Tab: 'map' };
-const PAD = { act: 0, back2: 1, knock: 2, map: 3, run: 5, pause: 9, up: 12, down: 13 };
+const PAD = { act: 0, back2: 1, knock: 2, map: 3, way: 4, run: 5, pause: 9, up: 12, down: 13 };
 export const keyName = c => ({ ShiftLeft: 'Shift', ShiftRight: 'Shift', Escape: 'Esc', Space: 'Space', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' }[c] || c.replace(/^Key|^Digit/, ''));
 export class Input {
   constructor(el, S) { this.S = S; this.el = el; this.held = {}; this.hit = {}; this.look = { x: 0, y: 0 }; this.move = { x: 0, y: 0 }; this.wheel = 0; this.mode = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches ? 'touch' : 'key'; this.padWas = []; this.capture = null; this.touchMove = null; this.enabled = true; this.lastLook = -9; this.drag = null;
@@ -27,5 +27,5 @@ export class Input {
     this.move = { x, y, mag: analog, run }; if (Math.abs(this.look.x) + Math.abs(this.look.y) > .5) this.lastLook = now; }
   take(v) { const r = !!this.hit[v]; this.hit[v] = false; return r; }
   end() { this.look.x = this.look.y = 0; this.wheel = 0; this.hit = {}; }
-  glyph(v) { if (this.mode === 'pad') return { act: 'A', knock: 'X', map: 'Y', pause: 'Start', run: 'RB', back2: 'B' }[v] || '·'; if (this.mode === 'touch') return { act: 'Do', knock: 'Knock' }[v] || ''; return keyName(this.S.keys[v] || ''); }
+  glyph(v) { if (this.mode === 'pad') return { act: 'A', knock: 'X', map: 'Y', way: 'LB', pause: 'Start', run: 'RB', back2: 'B' }[v] || '·'; if (this.mode === 'touch') return { act: 'Do', knock: 'Knock' }[v] || ''; return keyName(this.S.keys[v] || ''); }
 }

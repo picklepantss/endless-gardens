@@ -7,9 +7,10 @@ export const STRIKE = .30, SECOND = .50, FREE = .62, END = 1.35;
 export class Knocker {
   constructor(G) { this.G = G; this.t = -1; this.cur = null; this.k = G.nell.k; this.q0 = new THREE.Quaternion(); this.q1 = new THREE.Quaternion(); this.p0 = V(); this.count = 0; }
   get busy() { return this.t >= 0; }
+  // (the one her note means, once she's standing at it, she needn't be facing exactly)
   // special things first, if she's facing them; then whatever wall there is; then the ground, which is always there
-  aim() { const G = this.G, p = G.pl.p, f = G.pl.forward(); let best = null, bs = -1;
-    for (const t of G.targets) { if (t.on && !t.on()) continue; const q = t.at ? t.at() : t.p, dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz); if (d > (t.r || 1.3) || Math.abs(q.y - p.y - .9) > 1.35) continue; const dot = d < .3 ? 1 : (dx * f.x + dz * f.z) / d; if (dot < (t.wide ? -.2 : .28)) continue; const s = dot * 1.2 - d * .55 + (t.pri || 0); if (s > bs) { bs = s; best = { ...t, p: q.clone(), n: (t.nAt ? t.nAt(p) : t.n).clone() }; } }
+  aim() { const G = this.G, p = G.pl.p, f = G.pl.forward(), W = G.way, w = W?.reach ? W.g.p : null; let best = null, bs = -1;
+    for (const t of G.targets) { if (t.on && !t.on()) continue; const q = t.at ? t.at() : t.p, dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz); if (d > (t.r || 1.3) || Math.abs(q.y - p.y - .9) > 1.35) continue; const dot = d < .3 ? 1 : (dx * f.x + dz * f.z) / d, meant = w && Math.hypot(w.x - q.x, w.z - q.z) < .25 && Math.abs(w.y - q.y) < .4; if (dot < (meant ? W.due ? -1 : -.35 : t.wide ? -.2 : .28)) continue; const s = dot * 1.2 - d * .55 + (t.pri || 0) + (meant ? W.due ? 3 : 1 : 0); if (s > bs) { bs = s; best = { ...t, p: q.clone(), n: (t.nAt ? t.nAt(p) : t.n).clone() }; } }
     if (best) return best;
     let hit = null; for (const y of [.98, .52, .25]) { const h = G.w.ray({ x: p.x, y: p.y + y, z: p.z }, f, 1.05, 0, c => c.on === false); if (h && !h.inside && (!hit || h.t < hit.t - .15)) hit = h; }
     if (hit) { const c = hit.c; if (c.z1 < p.y + .8 && c.z1 > p.y + .2) { return { kind: 'surface', m: c.m, id: c.id, c, p: V(hit.x + f.x * .12, c.z1 + .005, hit.z + f.z * .12), n: V(0, 1, 0) }; } return { kind: 'surface', m: c.m, id: c.id, c, p: V(hit.x, hit.y, hit.z), n: V(hit.nx, 0, hit.nz) }; }

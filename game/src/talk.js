@@ -6,6 +6,8 @@ export class Talk {
   roll(key, list) { const i = this.n[key] ?? 0; this.n[key] = i + 1; return list[i % list.length]; }
   say(lines, o = {}) { if (o.soft && this.busy) return false; if (!o.queue) { this.q.length = 0; this.cur = null; } for (const [who, text] of lines) this.q.push({ who, text, at: o.at, key: o.key }); if (o.done) this.q.push({ fn: o.done }); return true; }
   get busy() { return !!this.cur || this.q.length > 0; }
+  // is it anything to do with them, whatever's being said?
+  with(g) { return [this.cur, ...this.q].some(l => l && (l.fn || !l.at || l.at === g || l.who === g.id)); }
   skip() { if (!this.cur) return false; if (this.t < .25) return true; this.cur = null; this.t = 0; return true; }
   stop() { const fns = this.q.filter(l => l.fn); this.q.length = 0; this.cur = null; fns.forEach(l => l.fn()); }
   dur(s) { return (1.5 + s.length * .056) * (this.S.slow ? 1.6 : 1); }

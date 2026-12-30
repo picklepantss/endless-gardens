@@ -42,18 +42,21 @@
   ]
  ],
  "aims": {
-  "in": "Number Nine’s somewhere past all this. “trams (resting)”, it said",
+  "in": "Number Nine’s somewhere past all this. down the path, to the bridge",
+  "rails": "the railway, and it’s full of sheep. ask one of them what they’re doing", "wood": "on through the wood. there’s a railway past it",
+  "slow": "it gets longer when I run. so: walk",
+  "fetch": "Morrow ought to hear this. he’s at the house with no front",
   "bridge": "over the bridge. it isn’t far (it says)",
-  "flock": "they won’t go in to supper. they’re one short",
-  "house": "there’s a house with no front to it, back along the top of the bank",
-  "quiet": "be quiet. there’s one coming",
-  "shelf": "one of those bottles has got my name on",
-  "lamb": "somebody very small is ringing, up a tree in the wood",
-  "letgo": "it wants letting go where it’ll be missed. they’re on the rails",
-  "shed": "past where the sheep were. a shed with a 9 on",
-  "shy": "it won’t come out for just anybody",
-  "call": "somebody in the town still calls the stop, to a wall. take Morrow, and a bottle",
-  "give": "the call, for Number Nine. gently",
+  "flock": "they won’t go in to supper. they’re one short. ask them who",
+  "house": "one sheep short, so they won’t budge. ask at the house with no front, back through the wood and up the bank",
+  "yard": "somebody’s at home. round the front, and say hello. quietly", "quiet": "be quiet. keep still. there’s one coming",
+  "shelf": "one of those bottles has got my name on. have a look",
+  "lamb": "somebody very small is ringing, up a tree in the wood. Morrow could catch that",
+  "letgo": "it wants letting go where it’ll be missed. on to the rails, where the others are",
+  "shed": "along the rails, past where the sheep were. a shed with a 9 on",
+  "shy": "it won’t come out for just anybody. call to it",
+  "call": "somebody in the town still calls the stop, to a wall. back over the bridge, with Morrow and a bottle",
+  "give": "the call, for Number Nine, in the shed. gently",
   "wait": "they’re coming. I can hear Pell not speaking to me from here",
   "aboard": "get on!",
   "gone": "it’s gone on ahead"
@@ -162,9 +165,7 @@
    [
     "sheep",
     "Mm. It's warm."
-   ]
-  ],
-  [
+   ],
    [
     "nell",
     "Don't you want to go in?"

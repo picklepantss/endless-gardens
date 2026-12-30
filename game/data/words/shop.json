@@ -1,5 +1,6 @@
 {
- "aim": ["a man, a clock, and a knot", "a box with my name on it. top shelf, at the far end", "whatever's in the box", "the back door. it only opens to a proper knock"],
+ "aim": ["the man with the clock. he wants somebody’s finger on that knot", "a box with my name on it. up the crates on the left, and along to the far end", "whatever's in the box. it's on the counter", "the back door, behind the counter. it only opens to a proper knock",
+  "it’s open! out by the back"],
  "hello": [["sundry", "There you are. Would you mind putting your finger on this knot?"]],
  "boxlook": [[["nell", "“Nell Vale, age eight.”"], ["nell", "…That's me. That was me."], ["sundry", "Finger first, if you'd be so kind! It's coming undone."]], [["nell", "“Nell Vale, age eight.”"]]],
  "tie": [["sundry", "Quite still, please. It's a nervous clock."], ["sundry", "Under. Round. Sorry. Through…"], ["sundry", "…and there. You may have your finger back."]],
@@ -7,7 +8,7 @@
  "shelf": [["sundry", "It's on the box. Top shelf, far end. I'd fetch it myself, but I've packed my knees."]],
  "took": [["nell", "It doesn't weigh anything."]],
  "seven": [["sundry", "Seven years that's been up there. It's been very good."]],
- "pick": { "marble": "The marble", "mitten": "The green mitten", "knocker": "The brass thing", "photo": "The photograph" }, "again": "The photograph again",
+ "pick": { "marble": "The marble", "mitten": "The green mitten", "knocker": "The brass thing", "photo": "The photograph" }, "again": "Turn the photograph over",
  "text": { "marble": "A marble with a chip in it. I swapped something enormous for this.", "mitten": "A green mitten, for somebody half my size. The thumb's been mended twice, by two different people.", "knocker": "A door knocker, with no door. It's warm, the way things are when somebody's only just let go." },
  "photo": ["That's me. I was about eight. …Who's everybody else?", "“Please don’t let me forget this place again.” That's my writing. I used to do my g's like that."],
  "after": { "marble": [["sundry", "Glass. Slightly homesick."]], "mitten": [["sundry", "Just the one, I'm afraid. The other's still looking."]], "knocker": [["sundry", "Ah. Now, that isn't lost property, strictly. That's yours."]], "photo": [["nell", "It says “again”."], ["sundry", "Yes. I did notice that."], ["nell", "Who are they?"], ["sundry", "I was rather hoping you'd know. I only do things. People are another office."]] },

@@ -1,6 +1,6 @@
 {
 "objective": "it knows the way. sit anywhere",
-"aims": { "ride": "it knows the way. sit anywhere", "photo": "get the photograph out. I think I know who everybody is", "on": "the palace next, if they’ve finished it", "off": "this is us" },
+"aims": { "ride": "it knows the way. sit by a window, or talk to people. it’ll get there", "photo": "get the photograph out. I think I know who everybody is", "on": "the palace next, if they’ve finished it", "off": "this is us. off by the door" },
 "intro": [["nell", "It's longer inside."], ["brindle", "It breathed out, dear."]],
 "intro2": [["morrow", "I should sit down. It likes to know where everybody is."]],
 "hear": {

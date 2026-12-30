@@ -1,5 +1,5 @@
 {
- "objective": "the palace isn’t all here. the table is",
+ "objective": "the palace isn’t all here. ask the one who’s writing it down",
  "intro": {
   "pell": [["pell", "“The Palace of Unfinished.”"], ["nell", "Unfinished what?"], ["pell", "It doesn't say."]],
   "brindle": [["nell", "“The Palace of Unfinished.” Unfinished what?"], ["brindle", "I shall reserve judgement until there's some more of it."]],
@@ -7,19 +7,20 @@
   "none": [["nell", "“The Palace of Unfinished.” …Unfinished what?"]]
  },
  "aims": {
-  "hall": "the palace isn’t all here. the table is",
-  "turn": "the table turns. the town outside doesn’t",
-  "party": "one chair, and nobody in it",
+  "hall": "the palace isn’t all here. ask the one who’s writing it down",
+  "turn": "the big table turns. the town outside doesn’t. line the little town up with the real one",
+  "party": "a party, with one empty chair. sit down",
   "wait": "sing up",
-  "stairs": "some stairs, looking for a gap. a gap, looking for some stairs",
-  "up": "up. it goes up now",
-  "view": "a window on wheels. everything out there is in bits",
-  "doors": "all these doors. somebody must be in",
-  "marks": "the one with my name up the side",
-  "tea": "the tea’s still hot",
-  "house": "a paper house, on the table",
+  "stairs": "they’ve got stairs, and nowhere to put them. there’s a gap up at the far end of the party, past the table. go and stand in it",
+  "up": "up the stairs. it goes up now",
+  "view": "a window on wheels. everything out there is in bits. slide it till it fits",
+  "doors": "all these doors. somebody must be in. one of them’s got pencil marks up the side",
+  "marks": "the one with my name up the side. knock",
+  "in": "it’s open. it’s all still there. in I go",
+  "tea": "the tea’s still hot. pour it",
+  "house": "a paper house, on the table. I made that",
   "side": "the side door. the one I used to use",
-  "sea": "it isn’t the bins out there"
+  "sea": "it isn’t the bins out there. go out and see"
  },
  "places": { "land": "tram stop (he’s waiting)", "stairtop": "stairs, up to the phone", "hall": "EVERYWHERE, on a table", "ball": "the party", "gap": "THE stairs", "logg": "window (on wheels)", "doors": "doors!", "kitchen": "GRAN’S" },
  "remarks": {
@@ -226,7 +227,7 @@
   "side": [[["nell", "It goes to the passage with the bins. That's where it goes for everybody else."]], [["nell", "It's bolted. …I'd rather not go yet."]]]
  },
  "turn": {
-  "note": "left and right turn the table. back lets go",
+  "note": "left and right turn the table. line the little town up with the one in the window. back lets go",
   "first": { "pell": [["pell", "It turns. Miss Vale, that is a scale model. …Do it again."]], "brindle": [["brindle", "The whole kingdom just went past me. I didn't salute in time."]], "morrow": [["morrow", "Mm. Somebody in there's just said “whoops”."]] },
   "fit": [["guest", "Ah. There it is. We'd wondered where that had been put."], ["nell", "Was it there all the time?"], ["guest", "Only from where you were standing."]]
  },
@@ -267,7 +268,7 @@
  },
  "view": {
   "first": [["nell", "Today it's the round window."]],
-  "note": "it slides along. back lets go",
+  "note": "left and right slide it along. stop where the bits outside join up. back lets go",
   "fit": [["nell", "There. …It was only in the wrong order."]],
   "bridge": [["nell", "Through the round window, then."]]
  },

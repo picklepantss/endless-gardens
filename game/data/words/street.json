@@ -1,7 +1,8 @@
 {
- "intro": [["nell", "Thanks, Mr. Pask. Bye."]],
- "objective": "Photographs. Milk. Home before the streetlights come on.",
- "aim": ["", "there isn't a lane there", "somebody’s shop, at the end of a lane that isn’t there"],
+ "intro": [["nell", "Thanks, Mr. Pask. Bye."], ["nell", "Right. Home, before the streetlights come on."]],
+ "past": [["nell", "I’ve walked straight past my own house. It’s the yellow one."]],
+ "objective": "home: number 14, the yellow house, along on the right",
+ "aim": ["", "a lane. there isn't a lane there. (I'm only going to look)", "somebody’s shop, at the end of a lane that isn’t there. in I go"],
  "things": {
   "gate": [[["nell", "“No through road.”"], ["nell", "It goes through to the allotments. Everybody knows that."]], [["nell", "The scarecrow's only got the one mitten on."]]],
   "snaps": [[["nell", "“Back Monday.” He locks up like there's somebody chasing him."]], [["nell", "Twenty-four, glossy. Mum always gets glossy."]]],

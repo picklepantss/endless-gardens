@@ -10,7 +10,7 @@ export const def = { id: 'archive', people: ['child'], sound: 'archive', cam: { 
 const on = (a, r, y = 0) => V(C(a * RAD) * r, y, -Sn(a * RAD) * r), out = a => Math.atan2(C(a * RAD), -Sn(a * RAD)), round = p => (Math.atan2(-p.z, p.x) / RAD + 360) % 360, CARD = ['#ecd9b0', '#e2c79a', '#f3e6cc', '#d9b08a'];
 
 export default class Archive extends Area {
-  build() { const { N, w, G, L } = this, f = () => this.f, W = this.words, S = L.step, B = this.spot('child'); this.L_ = S;
+  build() { const { N, w, G, L } = this, f = () => this.f, W = this.words, S = L.step, B = this.spot('child'); this.L_ = S; this.shut();
     this.ab = L.steps.map(([a, z], k) => ({ k, a, z, o: N['ab_' + k], col: w.byId('ab_' + k), gd: w.byId('gd_' + k), home: N['ab_' + k].position.clone(), dir: on(a, 1), s: 0, v: 0, to: 0, w: 0 }));
     this.fd = Object.entries(L.fid).map(([n, q]) => ({ o: N[n], ...q, home: N[n].position.clone(), dir: on(q.a, 1), s: 0, v: 0, to: 0, t: 1 + Math.random() * 9 })).sort((a, b) => a.z - b.z);
     const slab = (r, a, y, hw = .66) => { const p = on(a, r); return w.add({ t: 'b', x: p.x, z: p.z, hw, hd: .05, a: a * RAD, z0: y - .4, z1: y + 1.3, m: 'wood', id: 'gap', nocam: 1 }); }; this.gap = [slab(6.36, this.ab[Q - 1].a + S.da / 2 + .5, this.ab[Q - 1].z), slab(6.36, this.ab[Q + 1].a - S.da / 2 - .5, this.ab[Q + 1].z)];
@@ -31,6 +31,8 @@ export default class Archive extends Area {
   // the lettering on the spare drawer can be any of the twenty-six
   label() { const M = []; this.N.look_l.traverse(o => { if (o.isMesh && o.material.name === 'signs') M.push(o); }); const m = M[0]; if (!m) return () => 0; const uv = m.geometry.attributes.uv = m.geometry.attributes.uv.clone(), n = uv.count, U = [], a = [9, 9, -9, -9]; for (let i = 0; i < n; i++) { const u = uv.getX(i), v = uv.getY(i); U.push([u, v]); a[0] = Math.min(a[0], u); a[1] = Math.min(a[1], v); a[2] = Math.max(a[2], u); a[3] = Math.max(a[3], v); }
     return k => { const [u0, v0, u1, v1] = this.L.uv['c' + k]; for (let i = 0; i < n; i++) uv.setXY(i, u0 + (U[i][0] - a[0]) / (a[2] - a[0]) * (u1 - u0), 1 - v1 + (U[i][1] - a[1]) / (a[3] - a[1]) * (v1 - v0)); uv.needsUpdate = true; }; }
+  // nobody goes in underneath the low ones: there's nothing there, and no room to see it
+  shut() { for (const c of this.w.list) if (c.id === 'ab_5' || c.id === 'ab_6') c.z0 = .3; }
   // which letter she is standing at
   kOf(p) { const a = (round(p) + 30) % 360 - 30, k = (a - this.L_.a0) / this.L_.da, h = Math.min(this.L.top, Math.max(0, this.L_.rise * (k + 1))); return Math.hypot(p.x, p.z) > 4.8 && k > -2.6 && k < 27.6 && Math.abs(p.y - h) < .85 ? k : null; }
   near() { const k = this.kOf(this.G.pl.p); if (k === null) return -1; const i = Math.round(k); return i >= 0 && i < 26 && this.G.pl.p.y > .2 && this.G.pl.p.y < this.L.top + .1 ? i : -1; }
@@ -39,7 +41,12 @@ export default class Archive extends Area {
   jobs() { if (this.f.bo_piano) this.child.run(this.practise(this.child)); }
   wake(p) { const q = p && V(p.x, p.y, p.z); if (q && p.y > .2 && p.y < 7.5) { if (this.kOf(q) === null) return { ...p, y: 0, x: 4.6, z: 0 }; this.steps(0, true, [q]); } return p; }
   safe() { return this.spot(this.region_() === 'top' ? 'loft' : 'start'); }
-  aim() { const f = this.f, W = this.words.aims, R = this.G.routes; if (f.back) return null; if (f.plan) return R.state('lantern') !== 'dormant' ? W.other : W.plan; if (f.registry) return W.done; if (R.joined('drawer')) return W.open; if (R.state('drawer') !== 'dormant') return W.heard; return f.ar_top ? W.top : f.ar_talk ? W.up : W.in; }
+  // round and up, by letters, as far as the k-th. the drawers only come out for whoever is climbing them, so there is nothing there yet to find a way over
+  spiral(k = 25) { const S = this.L_, P = [on(4, 5.6)]; for (let i = -1; i <= k; i++) P.push(on(S.a0 + S.da * i, 6.25, Math.min(this.L.top, S.rise * (i + 1)))); if (k === 25) P.push(on(290, 6, this.L.top), on(303, 5.7, this.L.top)); return P; }
+  goal() { const { f, L, G } = this, R = G.routes, p = G.pl.p, s = R.s.drawer, top = p.y > 7.3, low = p.y < .25, up = g => top ? g : { ...g, path: this.spiral() }, down = g => low ? g : { ...g, path: this.spiral().reverse() }, out = () => R.joined('drawer') && top ? this.use('down') : down(this.use('out')); if (f.back) return null;
+    if (f.plan) return R.state('lantern') !== 'dormant' && f.lift && R.s.lantern.from !== 'm_tram' ? down(this.use('lift')) : out(); if (f.registry) return out(); if (s.state === 'joined') return top ? this.use('read', { tall: 2 }) : down(this.use('up')); if (s.state === 'heard' && s.from === 'm_cabinet') return down(this.tap('m_desk', { wait: 25 }));
+    if (!f.ar_talk && low && s.state === 'dormant') return this.use('ask'); if (!f.ar_q && !top) { const q = this.ab[Q], P = on(q.a - 3.4, 6.84, q.z + .95); return { do: 'knock', id: 'q', p: P, at: on(q.a - this.L_.da * 1.05, 6.25, q.z - this.L_.rise), near: .6, tall: 1.5, path: this.spiral(Q - 1) }; } return up(f.ar_top || s.state === 'heard' ? this.tap('m_cabinet', { wait: 25 }) : this.use('cab')); }
+  aim() { const f = this.f, W = this.words.aims, R = this.G.routes; if (f.back) return null; if (f.plan) return R.state('lantern') !== 'dormant' ? W.other : W.plan; if (f.registry) return W.done; const p = this.G.pl.p, top = p.y > 7.3; if (R.joined('drawer')) return top ? W.read : W.open; if (R.state('drawer') !== 'dormant') return R.s.drawer.from === 'm_desk' ? W.heard2 : W.heard; return f.ar_top && top ? W.top : top ? W.cab : p.y > 4.0 && !f.ar_q ? W.q : p.y > .3 ? W.climb : f.ar_talk ? W.up : W.in; }
   arrive(at, from) { const { G, f, words: W } = this; super.arrive(at, from); this.steps(0, true); if (at === 'pier') G.co = this.up(); else if (!f.ar_in) this.lookUp(at); }
   again() { const { G, f } = this, y = G.pl.p.y; if (f.plan && !f.lift) G.co = this.up(); else if (!f.ar_in) this.lookUp(y > 6 ? 'loft' : y > 2 ? 'flat' : 'borough'); }
   lookUp(at) { const { G, words: W } = this; if (at === 'loft') G.co = this.firstLook([on(338, 4.9, 9.5), on(200, 1.2, 3.2)], [on(318, 4.7, 9.1), on(60, 3.0, .2)], W.introLoft); else if (at === 'flat') G.after(.8, () => { this.f.ar_in = 1; G.talk.say(W.introFlat, { at: this.child }); }); else G.co = this.firstLook([V(5.35, 1.15, 1.05), V(-3.0, 1.5, -1.3)], [V(4.9, .85, .75), V(-2.6, 10.8, -2.6)], W.intro); G.ui.pencil(this.aim(), 9); }

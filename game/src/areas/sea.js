@@ -31,7 +31,8 @@ const DRIFT = ['book', 'book2', 'hat', 'boat', 'ball', 'crate', 'chair', 'frame'
 const DINERS = [['res_a', 3, 1.05, '#ffd2bc', -8.85, -70.62], ['child', 5, 1.22, '#b9d8f0', -5.7, -75.8], ['res_b', 9, 1.08, '#d8e6c8', -8.1, -70.58], ['res_a', 15, 1, '#cfd4f6', -7.3, -70.62], ['child', 17, 1.12, '#f6d9a8', -8.7, -75.5], ['res_b', 1, 1.05, '#f4c6c6', -6.55, -70.6], ['child', 7, 1.3, '#e3c8ee', -10.9, -74.9], ['child', 12, 1.18, '#c4e4dc', -7.1, -76.1]];
 
 export default class Sea extends Area {
-  build() { const { N, w, L } = this, F = () => this.f; this.region = 'pier'; this.boat = { x: 5.5, z: -20.42, a: PI, vx: 0, vz: 0, w: 0, y: 0, roll: 0, tip: 0, hit: 0 }; this.dims = {}; this.afloat = {}; this.lean = 0; this.leanTo = 0; this.open = 0; this.q = V(); this.rowed = [];
+  build() { const { N, w, L } = this, F = () => this.f; for (const c of w.list.filter(c => c.id === 'end' && c.z1 < 2)) w.add({ ...c, z0: c.z1, z1: 3.4, id: 'rail', climb: 0, air: () => true });          /* (nobody goes over the rail off the top of a trunk) */
+    this.region = 'pier'; this.boat = { x: 5.5, z: -20.42, a: PI, vx: 0, vz: 0, w: 0, y: 0, roll: 0, tip: 0, hit: 0 }; this.dims = {}; this.afloat = {}; this.lean = 0; this.leanTo = 0; this.open = 0; this.q = V(); this.rowed = [];
     for (const id of ['boards', 'gap_e', 'gap_w', 'piece']) this['c_' + id] = w.byId(id); this.gone = w.list.filter(c => c.id === 'gone');
     // nobody walks off the bottom step
     for (const [x, z, hw, hd] of [[5.5, -18.78, .95, .08], [4.52, -18, .06, .80], [6.48, -18, .06, .80], [3.8, -66.72, .95, .08], [2.86, -67.3, .06, .55], [4.74, -67.3, .06, .55]]) w.add({ t: 'b', x, z, hw, hd, a: 0, z0: -1, z1: 1.25, m: 'wood', id: 'end' }); this.deck = w.add({ t: 'b', x: 0, z: 0, hw: .92, hd: 1.6, a: 0, z0: -.4, z1: .19, m: 'wood', id: 'ferry', on: false });
@@ -101,6 +102,8 @@ export default class Sea extends Area {
   where(x, z) { for (const k in DRY) for (const [a, b, c, d] of DRY[k]) if (x > a - .05 && x < b + .05 && z > c - .05 && z < d + .05) return k; return 'sea'; }
   wake(p) { if (!p) return null; return this.where(p.x, p.z) === 'sea' ? this.spot(this.f.se_boat ? 'landing' : 'berth') : p; }
   safe() { return this.spot(this.where(this.G.pl.p.x, this.G.pl.p.z) === 'row' || this.f.se_boat ? 'landing' : 'start'); }
+  goal() { const f = this.f, i = c => this.is(c), to = (side, g) => { if (this.aboard) { const b = BERTH[side].step; return { do: 'go', id: 'land_' + side, p: b.clone(), over: 1, near: .1 }; } return (this.region === 'row') === (side === 'row') ? g : this.use('ferry'); };
+    if (f.back) return this.use('lift'); if (i('route:lantern')) return to('row', this.walk(-19.9, -73.1, .6, { over: this.G.pl.p.x < -9.8 })); if (f.se_call) return to('row', this.tap('m_tram')); if (f.plan) return to('pier', this.use(i('heard:lantern') ? 'hello_morrow' : 'lift')); if (i('clue:receipt')) return to('pier', this.use('hello_docket')); return f.se_docket ? to('row', this.use('pike')) : to('pier', this.use('hello_docket')); }
   aim() { const f = this.f, W = this.words.aims, i = c => this.is(c); if (f.back) return W.gone; if (i('route:lantern')) return W.arch; if (f.se_call) return this.region === 'row' ? W.stop : W.over; if (i('heard:lantern') && f.plan) return W.call; if (f.plan) return W.lift; if (i('clue:receipt')) return W.back; if (this.region === 'row') return W.pike; if (this.aboard) return W.steps; if (f.se_docket) return W.ferry; return W.docket; }
   hint() { return this.aim(); }
 

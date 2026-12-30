@@ -30,6 +30,11 @@ export class Area {
   lines(g) { return this.speak(g.id, this.words.people?.[g.id]); }                 // what somebody has to say
   hint() { return null; }                                 // what a friend would say if she asked
   aim() { return this.words.objective; }                  // the note on the back of her hand
+  get told() { const w = this.G.way; return !!w.told && w.told === w.k; }          // has she been shown? then the note can say it outright
+  goal() { return null; }                                 // and where that is (way.js): one of the three below. null: nowhere in particular
+  use(id, o) { const l = this.actions.filter(a => a.id === id), a = l.find(a => !a.on || a.on()) || l[0], q = a.at ? a.at() : a.p; return { do: 'act', id, a, p: V(q.x, q.y, q.z), r: a.r, tall: a.tall, ...o }; }          // something that says what it does when she is near it
+  tap(m, o) { const M = this.marks[m] || m, [x, y, z] = M.p, n = M.n, k = n[1] > .5 ? .5 : .62; return { do: 'knock', id: typeof m === 'string' ? m : m.id, p: V(x, y, z), at: V(x + n[0] * k, M.y ?? Math.max(0, y - 1.2), z + n[2] * k), n, near: .42, tall: 1.5, ...o }; }          // something to knock on
+  walk(x, z, y = 0, o) { return { do: 'go', p: V(x, y, z), ...o }; }          // just somewhere to be
   markCam() { return false; }
   // ---- common to all of them
   get f() { return this.G.state.flags; }

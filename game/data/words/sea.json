@@ -1,15 +1,15 @@
 {
  "aims": {
-  "docket": "somebody’s writing, at the end of the pier, with a lamp on",
-  "ferry": "that’s the Row, out there. the ferry says please steer it yourself",
+  "docket": "somebody’s writing, at the end of the pier, with a lamp on. ask her",
+  "ferry": "that’s the Row, out there. the ferry’s tied up at the end. it says please steer it yourself",
   "steps": "it goes where I point it. there are steps in the middle of the Row",
-  "pike": "Mr. Pike, number three, first floor. he’s got something to say about it",
-  "back": "back to Miss Docket. if I put it there, I can take it out",
-  "lift": "up in the filing lift. then find Pell. he’s got a map from before",
+  "pike": "Mr. Pike, number three, first floor. call up to him",
+  "back": "back over to Miss Docket, on the pier. if I put it there, I can take it out",
+  "lift": "up in the filing lift, at the end of the pier. then find Pell. he’s got a map from before",
   "wait": "it has to be knocked for at both ends. the other one’s in the town",
   "call": "Morrow, at the end of the pier, with his coat full of bottles",
-  "over": "they heard! back over the water",
-  "stop": "two slow, three quick. it’s coming from under the tram stop",
+  "over": "they heard! over the water again, in the ferry",
+  "stop": "two slow, three quick. it’s coming from under the tram stop. knock there",
   "arch": "straight on, past the tram stop, and through",
   "gone": "they’ve gone home. up in the lift, then"
  },

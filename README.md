@@ -22,8 +22,9 @@ Then open <http://localhost:5173>. You need Node 18 or later, and nothing has to
 Any other static file server works too, pointed at the `game` folder. Opening `index.html` straight from disk will not work,
 because browsers block modules loaded that way.
 
-**First thing to do:** walk home. You won't get there. From then on, if you don't know what to do next, look at Nell's map: she
-writes it along the bottom. And knock on things.
+**First thing to do:** walk home. You won't get there. From then on, what Nell means to do next is written at the top of the
+screen. If you don't know where that is, press **H** (or tap **Which way?**) and she chalks an arrow on the ground, with a plain line beside it: which side, how many steps, and what to press when you get there. One turns up by
+itself, too, if you've been going round in circles. And knock on things.
 
 ## Controls
 
@@ -34,6 +35,7 @@ writes it along the bottom. And knock on things.
 | Look | Mouse | Right stick | Drag |
 | **Knock** | F or left click | X | Knock |
 | Talk, read, lift, sit, climb in | E | A | The button that appears |
+| **Which way?** | H | LB | Which way? |
 | Nell's map | M | Y | Map |
 | Turn the map over, once there are two | E | A | The button on it |
 | Pause | Esc | Start | Pause |
@@ -42,7 +44,9 @@ If a page won't let the game hold the mouse, drag to look and click to knock. Lo
 you hold something, move the mouse or stick to turn it over. If somebody asks Nell something, there are up to four answers: keys
 1 to 4, or up and down and E.
 
-Settings has rebindable keys, caption size and speed, sound descriptions, bolder reply rings, reduced motion, look speed and
+All of this is in the game as well, under **How to play**, on the title page and in the pause menu.
+
+Settings has rebindable keys, how often the chalk arrow helps (always, when you're lost, or only when asked), caption size and speed, sound descriptions, bolder reply rings, reduced motion, look speed and
 inversion, volume, and how sharp the picture is (turn that down first if it's slow). Nothing depends on hearing or on timing.
 
 The game saves by itself, in this browser. **Start again** is in the pause menu, and asks first. So is **I'm stuck**.
@@ -65,11 +69,14 @@ each expression and a blink. Stills are in [docs/nell](docs/nell).
 npm run test:rules    the route rules and the walls. No browser, a few seconds
 npm test              every place, from the way in to the way out, four times: at the keyboard, on a gamepad, and by thumb on a
                       phone held upright and sideways. Then once more by somebody nosy, who tries everything there is a
-                      button for and knocks at the rest, by somebody on a slow connection, and twice round the
+                      button for and knocks at the rest, by somebody who only goes where the arrow points, by somebody on a slow connection, and twice round the
                       whole kingdom to see that nothing is left lying about. Needs Playwright with Chromium, and
                       about 25 minutes on four cores
 npm run test:whole    the whole game on one save, first street to credits. THUMB=1 plays it on a phone,
                       PAD=1 on a gamepad
+npm run test:way      somebody who knows nothing, and only goes where the chalk arrow points, from every place
+                      the story can leave her, and from anywhere else she could have wandered off to
+npm run test:door     the front page as a visitor finds it: does it say how to walk, and does she?
 ```
 
 ## Put it on the web
