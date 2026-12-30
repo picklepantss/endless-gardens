@@ -12,7 +12,7 @@ async function open() {
   addEventListener('resize', () => G.resize()); r.compile(G.scene, G.c3);
   document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play') G.pauseGame(); }); addEventListener('pagehide', () => G.checkpoint()); document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) { if (G.mode === 'play' && G.hadLock && !G.released && document.hasFocus()) G.pauseGame(); G.released = false; } G.hadLock = !!document.pointerLockElement; });
   window.claude?.hot?.snapshot?.(() => ({ save: Save.load() })); G.ui.wait(null);
-  if (Q.has('test')) { window.G = G; window.THREE = THREE; G.tick(1 / 60); G.render(); window.READY = true; return; }      // tests turn the handle themselves
+  if (Q.has('test')) { Object.defineProperty(window, 'G', { get() { if (/\/src\//.test(new Error().stack.split('\n')[2])) throw new ReferenceError('G is not defined (it only seems to be, in tests)'); return G; } }); window.THREE = THREE; G.tick(1 / 60); G.render(); window.READY = true; return; }      // tests turn the handle themselves
   let last = performance.now(), slow = 0; const step = now => { requestAnimationFrame(step); const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; G.ui.pad(dt); r.info.reset(); G.tick(dt); G.render(); slow = raw > .030 && raw < .3 && G.mode === 'play' ? slow + 1 : Math.max(0, slow - 2); if (slow > 90 && G.post.lines > 480) { slow = 0; G.post.msaa = 0; G.post.lines = G.S.lines = G.post.lines > 720 ? 720 : 480; G.resize(); } }; requestAnimationFrame(step);
 }
 open();
