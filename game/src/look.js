@@ -152,13 +152,14 @@ export function puppetMaterial(name, gain, probe, plain) {
         #include <begin_vertex>
         #include <skinning_vertex>
         vec4 w = modelMatrix * vec4(transformed, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * objectNormal); gl_Position = projectionMatrix * viewMatrix * w; }`,
-    fragmentShader: /* glsl */`varying vec2 vUv; centroid varying vec3 vC, vN; varying vec3 vW; uniform sampler2D map; uniform float uGain, uSunny, uNear; uniform vec3 uAmb, uTint, uSunC, uRimC, uLampC; ${FOG} ${SHADOW}
+    fragmentShader: /* glsl */`varying vec2 vUv; centroid varying vec3 vC, vN; varying vec3 vW; uniform sampler2D map; uniform float uGain, uSunny, uNear; uniform vec3 uNell, uAmb, uTint, uSunC, uRimC, uLampC; ${FOG} ${SHADOW}
       #ifdef NELL_EYE
         uniform vec4 uGaze;
       #endif
       void main(){ vec2 uv = vUv;
       #ifdef STEPS_ASIDE
-        if (uNear > 0. && distance(vW, cameraPosition) < uNear * (.55 + .5 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))))) discard;          // nobody but Nell may fill the lens while she is walking about
+        if (uNear > 0.) { float dh = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))); vec3 b = vW - cameraPosition; if (length(b) < uNear * (.55 + .5 * dh)) discard;          // nobody but Nell may fill the lens while she is walking about
+          vec3 a = uNell + vec3(0., .78, 0.) - cameraPosition; float k = dot(b, a) / dot(a, a); if (k > 0. && k < .84) { vec3 q = b / k - a; q.y *= .62; if (dh < .86 * (1. - smoothstep(.42, .88, length(q))) * smoothstep(.84, .70, k)) discard; } }          // or stand between it and her: one sees her through them
       #endif
       #ifdef NELL_EYE
         uv = uv.x > 1.5 ? uv - vec2(2., 0.) - uGaze.zw : uv - uGaze.xy;       // the eye keeps still and the iris slides in it, so the lids can cast a shade that stays put

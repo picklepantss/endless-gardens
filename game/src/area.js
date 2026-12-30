@@ -49,7 +49,8 @@ export class Area {
     for (const id in this.marks) { const M = this.marks[id]; T.push({ kind: 'mark', id, p: V(...M.p), n: V(...M.n), r: D[id]?.reach || 1.4, m: D[id]?.material || 'stone', pri: .5, wide: 0, stand: .36, on: () => this.markOn(id) }); }
     for (const w of this.windows.list) T.push({ kind: 'window', w, m: 'wood', p: V(w.p[0] + w.N.x * .06, Math.min(w.p[1], 1.5), w.p[2] + w.N.z * .06), n: w.N, r: 1.5, pri: .1 });
     for (const k in this.crew) T.push(...this.crewTarget(this.crew[k])); }
-  crewTarget(g) { const G = this.G; return [{ kind: 'crew', g, m: 'cloth', r: .95, pri: -.12, follow: 1, on: () => !g.gone, at: () => { const p = G.pl.p, d = Math.hypot(p.x - g.p.x, p.z - g.p.z) || 1; return V(g.p.x + (p.x - g.p.x) / d * .2, g.p.y + g.rest.chest.y * g.s + .30, g.p.z + (p.z - g.p.z) / d * .2); }, nAt: p => V(p.x - g.p.x, 0, p.z - g.p.z).normalize() }]; }
+  faced(g) { const p = this.G.pl.p, f = this.G.pl.forward(), dx = g.p.x - p.x, dz = g.p.z - p.z; return dx * f.x + dz * f.z > .72 * Math.hypot(dx, dz); }          // a friend at her elbow is only knocked on if that is where she is looking
+  crewTarget(g) { const G = this.G; return [{ kind: 'crew', g, m: 'cloth', r: .95, get pri() { return g.pal ? -.75 : -.12; }, follow: 1, on: () => !g.gone && !(g.pal && !this.faced(g)), at: () => { const p = G.pl.p, d = Math.hypot(p.x - g.p.x, p.z - g.p.z) || 1; return V(g.p.x + (p.x - g.p.x) / d * .2, g.p.y + g.rest.chest.y * g.s + .30, g.p.z + (p.z - g.p.z) / d * .2); }, nAt: p => V(p.x - g.p.x, 0, p.z - g.p.z).normalize() }]; }
   markOn() { return true; }
   // a named spot: one of the place's ways in, or one the set was built with
   spot(n) { const e = this.def.at?.[n]; if (e) return e; const q = this.L.at?.[n]; return q && { x: q.p[0], y: q.p[1], z: q.p[2], f: q.f }; }

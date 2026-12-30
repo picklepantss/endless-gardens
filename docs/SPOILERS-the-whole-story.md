@@ -109,4 +109,4 @@ Small private flags of a place start with its first letters (`bo_kettle`, `va_hi
 11. borough, once `back`: the Row is in its gap; she turns round and here comes the tram; the mark on the doorframe; Pell's map → `G.go('home', 'start')`. 12. home → credits.
 
 ## Progress
-- [x] engine split, one file per place · [x] set kit (`art/place.py`) · [x] street · [x] shop · [x] garden part two · [x] maze · [x] borough · [x] archive · [x] valley · [x] tram · [x] palace · [x] sea · [x] home and credits · [x] music per place · [x] whole-game playthrough test · [ ] docs, pictures, playable link
+- [x] engine split, one file per place · [x] set kit (`art/place.py`) · [x] street · [x] shop · [x] garden part two · [x] maze · [x] borough · [x] archive · [x] valley · [x] tram · [x] palace · [x] sea · [x] home and credits · [x] music per place · [x] whole-game playthrough test · [x] docs, pictures, playable link
