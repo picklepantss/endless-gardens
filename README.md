@@ -10,6 +10,10 @@ whispers in, a palace nobody finished, and the sea. Nothing in it can hurt you a
 
 ## Play
 
+**In the browser: <https://picklepantss.github.io/endless-gardens/>**
+
+Or on your own computer:
+
 ```
 npm start
 ```
